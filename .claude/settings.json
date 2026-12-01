@@ -1,0 +1,7 @@
+{
+  "extraKnownMarketplaces": {
+    "cariblanco-labs": { "source": { "source": "github", "repo": "cariblanco-labs/agent-kit" } }
+  },
+  "enabledPlugins": { "cariblanco@cariblanco-labs": true },
+  "attribution": { "commit": "", "pr": "" }
+}
