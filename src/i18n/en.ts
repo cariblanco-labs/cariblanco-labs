@@ -14,7 +14,11 @@ export const en = {
     /** Fallback for a founder without a listed title. */
     founderJobTitle: 'Co-founder',
     /** Same order as `site.founders`. */
-    founderJobTitles: ['Co-founder · Software engineer', 'Co-founder · Mechatronics engineer'],
+    founderJobTitles: [
+      'Co-founder · Software engineer',
+      'Co-founder · Mechatronics engineer',
+      'Co-founder · Software engineer',
+    ],
     knowsAbout: [
       'Web development',
       'Process automation',
@@ -75,8 +79,8 @@ export const en = {
       description:
         'A website with a Google profile, a store or bookings that take card and SINPE Móvil, an assistant and automation, redesign, professional email, custom systems, analytics, security, AI training, and monthly care. For companies and organizations in Costa Rica.',
       eyebrow: 'Services',
-      heading: 'What we build, connect, and look after.',
-      lede: 'The main services, the ones that build on them, and the care that keeps them going. For companies, businesses, and organizations; every job starts with a conversation and a written scope.',
+      heading: 'Get found, get paid, and never leave a customer without an answer.',
+      lede: 'Three main services, the ones that build on them, and the monthly care that keeps them running. Every job starts with a free conversation and a written scope.',
     },
     automatizacion: {
       title: 'Automation and AI for your business',
@@ -91,7 +95,7 @@ export const en = {
     proceso: {
       title: 'How we work',
       description:
-        'A conversation, a written proposal, the build, launch, and month-to-month work. The domain, accounts, and code are in your name from day one.',
+        'A conversation, a written proposal, the build, launch, and month-to-month work.',
       eyebrow: 'Process',
       heading: 'No surprises: a conversation, a written proposal, and work every month.',
       lede: 'The build gets the site ready. Monthly care keeps it, improves it, and reports on it.',
@@ -99,10 +103,10 @@ export const en = {
     nosotros: {
       title: 'About Cariblanco Labs',
       description:
-        'Cariblanco Labs looks after websites for businesses in Costa Rica. The work is technical, and it stays in your name. We are not a marketing agency.',
+        'Cariblanco Labs builds and looks after websites and automations for businesses in Costa Rica. The work is technical, and it stays in your name. We are not a marketing agency.',
       eyebrow: 'About',
-      heading: "We look after your business's website.",
-      lede: 'For businesses and organizations in Costa Rica. The site stays in your name.',
+      heading: 'A team of engineers, not an agency.',
+      lede: 'We build and look after websites and automations for businesses and organizations in Costa Rica.',
       closeTitle: "Let's talk about your business.",
     },
     contacto: {
@@ -111,7 +115,7 @@ export const en = {
         'Tell us how your operation works. The conversation has no cost and no commitment. If we continue, you receive a written proposal: the scope, the timing, and what is billed separately.',
       eyebrow: 'Contact',
       heading: 'Tell us how your operation works today.',
-      lede: 'The conversation has no cost and no commitment. If we continue, you receive a written proposal: the scope, the timing, and what is billed separately.',
+      lede: 'Message us on WhatsApp. The first conversation has no cost and no commitment.',
     },
   },
   notFound: {
@@ -126,11 +130,12 @@ export const en = {
   hero: {
     place: 'Costa Rica',
     offer: 'Websites · Automation · Monthly care',
-    title: 'We transform your business for a new era of',
-    titleEm: 'artificial intelligence.',
-    lede: 'A studio based in Costa Rica, with the mission of delivering modern digital infrastructure to businesses.',
+    title: 'A website that sells, books',
+    titleEm: 'and answers for you.',
+    lede: 'For businesses in Costa Rica: your site and Google profile, card or SINPE Móvil payments, and an AI assistant on WhatsApp. We build it and look after it every month.',
     startConversation: "Let's talk",
     writeWhatsApp: "Let's talk",
+    seeServices: 'See the services',
     cueSite: 'Website',
     cueAuto: 'Automation',
     cueCare: 'Care',
@@ -155,18 +160,7 @@ export const en = {
     eyebrow: 'Where we start',
     statement: 'Many businesses serve people on WhatsApp, with a loose catalog and a website that is not current.',
     statementEm: 'We put that in order.',
-    p1: 'Hours, contact, and replies tend to live in different places.',
-    p2: 'Payment gets settled by hand: a SINPE Móvil transfer and a screenshot in the chat.',
-    p3: 'We are not a marketing agency, and we do not run your social media or work with influencers.',
-    audienceTitle: 'A few examples',
-    audiences: [
-      'Businesses and organizations',
-      'Shops and stores',
-      'Restaurants and cafés',
-      'Clinics and practices',
-      'Professional services',
-      'Workshops and technical trades',
-    ],
+    audience: 'For shops and stores, restaurants, clinics and practices, workshops, and professional services.',
     outcomesLabel: 'Concrete outcomes',
     outcomes: [
       'Reply to customers while you are busy or closed.',
@@ -202,17 +196,19 @@ export const en = {
     label: 'Services',
     title: 'What we do for your business.',
     seeAll: 'See the services',
-    /** Technical tags on each lead card, by service id. */
-    tags: {
-      sitio: ['Local SEO', 'Google Business', 'Structured data'],
-      tienda: ['SINPE Móvil', 'Card payments', 'Bookings'],
-      asistente: ['AI', 'Appointments and invoicing', 'Billing and reports'],
-    } as Record<string, string[]>,
   },
   homeProcess: {
     label: 'How we work',
     title: 'From the conversation to the work of each month.',
     seeProcess: 'See the process',
+    /** One line per step for the home page; same order as `process.steps`. */
+    steps: [
+      'A video call to understand your business.',
+      'Scope, timing, and limits, before we start.',
+      'You review real progress, not mockups.',
+      'Everything live, and your team trained.',
+      'Upkeep, changes, and a monthly report.',
+    ],
   },
   cta: {
     eyebrow: "Let's begin",
@@ -477,26 +473,6 @@ export const en = {
         },
       ],
     },
-    workLabel: 'How it comes together',
-    workTitle: 'Four steps, for any of them.',
-    work: [
-      {
-        title: 'Understand',
-        text: 'We look at how you work today: what repeats, what gets lost, and what takes up your time.',
-      },
-      {
-        title: 'Choose',
-        text: 'We mark what is done by hand and could run on its own, and start with what weighs most.',
-      },
-      {
-        title: 'Connect',
-        text: 'We write it, connect it to your site and your tools, and turn it on.',
-      },
-      {
-        title: 'Adjust',
-        text: 'We review how it works day to day and refine what is written.',
-      },
-    ],
     hours: {
       label: 'The assistant, after hours',
       title: 'Your business closes. The conversation goes on.',
@@ -535,9 +511,6 @@ export const en = {
       'Appointment or order',
       'Reminder and review',
     ],
-    planTitle: 'Alongside your site.',
-    planText: 'Every automation is written before it is turned on and stays in your name. It works alongside your site and your tools; it does not replace them.',
-    planLink: 'See the service',
     doesItems: [
       'Answers frequent questions you define: hours, location, services, and ways to pay.',
       'Takes messages after hours, confirms to the customer they were received, and notifies you.',
@@ -576,12 +549,6 @@ export const en = {
       rings: 'Each month, one more ring.',
       monthly: ['Maintenance', 'Changes', 'SEO', 'Report'],
     },
-    own: {
-      label: 'From day one',
-      stamp: 'In your name',
-      items: ['Domain', 'Accounts', 'Code', 'Access'],
-    },
-    note: 'Everything we build is yours: the domain, the accounts, the code, and the access stay in your name from day one.',
     steps: [
       {
         title: 'Conversation',
@@ -607,7 +574,7 @@ export const en = {
   },
   about: {
     statementTitle: 'Work done closely.',
-    origin: 'Cariblanco Labs was founded by {name}, engineers who graduated from the Tecnológico de Costa Rica.',
+    origin: 'Cariblanco Labs was founded by {name}, software and mechatronics engineers.',
     and: 'and',
     statement: 'We talk, we put the scope in writing, and you see real progress.',
     statementMore:
@@ -636,10 +603,6 @@ export const en = {
     principlesLabel: 'Commitments',
     principlesTitle: 'This is the agreement.',
     principles: [
-      {
-        title: 'In your name',
-        text: 'The domain, the accounts, the code, and the access stay in your name from day one.',
-      },
       {
         title: 'Technical work',
         text: 'So people can find you, pay, and get an answer.',
@@ -673,5 +636,11 @@ export const en = {
     hint: 'Sending opens WhatsApp with your message ready. This site does not store what you write.',
     error: 'Tell us a little more: at least 20 characters.',
     submit: 'Send on WhatsApp',
+    nextTitle: 'What happens next',
+    nextSteps: [
+      'You message us with a few lines on what you want to solve.',
+      'We meet on a video call to see how your business works today.',
+      'If we continue, you get a written proposal: scope, timing, and what is billed separately.',
+    ],
   },
 } satisfies typeof es;

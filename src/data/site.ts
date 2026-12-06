@@ -53,6 +53,7 @@ export const site: SiteConfig = {
   founders: [
     { name: 'Erick Alpízar Prendas', alumniOf: 'Tecnológico de Costa Rica' },
     { name: 'Ernesto Pocasangre', alumniOf: 'Tecnológico de Costa Rica' },
+    { name: 'Sam Cheang' },
   ],
   contact: {
     whatsappNumber: '50684047487',

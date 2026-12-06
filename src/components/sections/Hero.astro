@@ -63,6 +63,7 @@ const tribeStyle = [
         ) : (
           <Button href={path(routes.contacto)} onDark>{t.hero.startConversation}</Button>
         )}
+        <Button href={path(routes.servicios)} variant="text" onDark>{t.hero.seeServices}</Button>
       </div>
     </div>
 
@@ -157,6 +158,10 @@ const tribeStyle = [
   }
 
   .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3) var(--space-6);
     margin-top: var(--space-7);
   }
 

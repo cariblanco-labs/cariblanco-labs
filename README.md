@@ -101,7 +101,7 @@ src/
   components/
     sections/               page sections; long ones split into folders
                             (`about/`, `automation/`)
-    scenes/process/         the five process scenes and the ownership deed
+    scenes/process/         the five process scenes
     visuals/                drawings (Contours inline, Terrain as cached file)
     ui/                     buttons, headers, labels
   styles/                   tokens and global CSS
@@ -129,7 +129,7 @@ and posed by `Cariblanco.astro`:
 Supporting motifs: `Vine.astro` (a drape across a width, or a hanging
 liana) replaces plain connector lines and is what the monkeys hang from,
 walk on and sit on; `glyphs.ts` has the vine leaf (breadcrumb separator)
-and the hand print (ownership stamp, founders' mark); the rule in
+and the hand print (founders' mark); the rule in
 `Plate.astro` section labels is a vine tendril.
 
 The cariblanco keeps its own colours on every ground: fur

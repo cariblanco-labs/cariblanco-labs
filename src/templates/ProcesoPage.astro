@@ -2,6 +2,7 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import CtaBand from '@/components/CtaBand.astro';
 import Process from '@/components/sections/Process.astro';
+import Button from '@/components/ui/Button.astro';
 import PageHeader from '@/components/ui/PageHeader.astro';
 import { breadcrumbJsonLd } from '@/data/structured-data';
 import { routes, useI18n } from '@/i18n';
@@ -19,7 +20,9 @@ const meta = t.pages.proceso;
   description={meta.description}
   extraJsonLd={[breadcrumbJsonLd(Astro.site, [{ name: meta.eyebrow, path: path(routes.proceso) }], locale)]}
 >
-  <PageHeader eyebrow={meta.eyebrow} title={meta.heading} lede={meta.lede} hideLedeOnSmall />
+  <PageHeader eyebrow={meta.eyebrow} title={meta.heading} lede={meta.lede} hideLedeOnSmall>
+    <Button slot="actions" href={path(routes.contacto)}>{t.nav.letsTalk}</Button>
+  </PageHeader>
   <Process />
   <CtaBand />
 </BaseLayout>

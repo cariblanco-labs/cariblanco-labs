@@ -1,7 +1,7 @@
 ---
 /**
- * Home: where we start. A statement, the situation in three lines, who it
- * is for, and four outcomes, each with a drawn glyph.
+ * Home: where we start. A statement, who it is for in one line, and four
+ * outcomes, each with a drawn glyph.
  */
 import Plate from '@/components/ui/Plate.astro';
 import LineGlyph, { type GlyphName } from '@/components/visuals/LineGlyph.astro';
@@ -13,7 +13,7 @@ const outcomeGlyphs: GlyphName[] = ['night', 'pin', 'calendar', 'card'];
 ---
 
 <section class="section positioning" aria-labelledby="positioning-title">
-  <div class="container positioning__grid">
+  <div class="container">
     <div class="positioning__head reveal">
       <Plate label={t.positioning.eyebrow} />
       <h2 class="positioning__statement" id="positioning-title">
@@ -21,23 +21,8 @@ const outcomeGlyphs: GlyphName[] = ['night', 'pin', 'calendar', 'card'];
         {' '}
         <em>{t.positioning.statementEm}</em>
       </h2>
+      <p class="positioning__audience">{t.positioning.audience}</p>
     </div>
-
-    <div class="positioning__body reveal">
-      <p class="positioning__aside">{t.positioning.p1}</p>
-      <p>{t.positioning.p2}</p>
-      <p class="positioning__aside">{t.positioning.p3}</p>
-    </div>
-
-    <aside class="positioning__index reveal" aria-labelledby="positioning-audience">
-      <h3 class="label positioning__index-title" id="positioning-audience">{t.positioning.audienceTitle}</h3>
-      <ul class="positioning__index-list">
-        {t.positioning.audiences.map((audience) => <li>{audience}</li>)}
-      </ul>
-    </aside>
-  </div>
-
-  <div class="container">
     <ol class="outcomes reveal" aria-label={t.positioning.outcomesLabel}>
       {t.positioning.outcomes.map((outcome, index) => (
         <li style={`--i:${index}`}>
@@ -54,18 +39,10 @@ const outcomeGlyphs: GlyphName[] = ['night', 'pin', 'calendar', 'card'];
 </section>
 
 <style>
-  .positioning__grid {
-    display: grid;
-    grid-template-columns: repeat(12, 1fr);
-    column-gap: var(--col-gap);
-    row-gap: var(--space-7);
-    align-items: start;
-  }
-
   .positioning__head {
-    grid-column: 1 / 11;
     display: grid;
     gap: var(--space-4);
+    max-width: 52rem;
   }
 
   .positioning__statement {
@@ -78,42 +55,17 @@ const outcomeGlyphs: GlyphName[] = ['night', 'pin', 'calendar', 'card'];
     color: var(--color-clay);
   }
 
-  .positioning__body {
-    grid-column: 1 / 7;
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-4);
-    color: var(--color-text-soft);
-  }
-
-  .positioning__body p {
+  .positioning__audience {
     max-width: 48ch;
     font-size: var(--text-md);
-  }
-
-  .positioning__index {
-    grid-column: 8 / 13;
-  }
-
-  .positioning__index-title {
-    margin-bottom: var(--space-3);
-  }
-
-  .positioning__index-list {
-    border-top: 1px solid var(--color-rule-strong);
-    font-size: var(--text-sm);
-  }
-
-  .positioning__index-list li {
-    padding-block: 0.5rem;
-    border-bottom: 1px solid var(--color-rule);
+    color: var(--color-text-soft);
   }
 
   /* Four outcomes, each led by its glyph. */
   .outcomes {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    margin-top: var(--space-7);
+    margin-top: var(--space-6);
     border: 1px solid var(--color-rule);
     border-radius: var(--radius-lg);
     background: var(--color-wash-leaf);
@@ -146,18 +98,6 @@ const outcomeGlyphs: GlyphName[] = ['night', 'pin', 'calendar', 'card'];
   }
 
   @media (max-width: 1100px) {
-    .positioning__head {
-      grid-column: 1 / -1;
-    }
-
-    .positioning__body {
-      grid-column: 1 / 7;
-    }
-
-    .positioning__index {
-      grid-column: 7 / 13;
-    }
-
     .outcomes {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
@@ -172,11 +112,6 @@ const outcomeGlyphs: GlyphName[] = ['night', 'pin', 'calendar', 'card'];
   }
 
   @media (max-width: 700px) {
-    .positioning__body,
-    .positioning__index {
-      grid-column: 1 / -1;
-    }
-
     .outcomes {
       grid-template-columns: minmax(0, 1fr);
     }
