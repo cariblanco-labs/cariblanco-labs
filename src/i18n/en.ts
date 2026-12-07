@@ -30,6 +30,7 @@ export const en = {
   },
   footer: {
     write: 'Message us on WhatsApp',
+    privacy: 'Privacy',
   },
   nav: {
     primaryLabel: 'Primary',
@@ -673,5 +674,42 @@ export const en = {
     hint: 'Sending opens WhatsApp with your message ready. This site does not store what you write.',
     error: 'Tell us a little more: at least 20 characters.',
     submit: 'Send on WhatsApp',
+  },
+  privacy: {
+    title: 'Privacy policy',
+    description:
+      'What data Cariblanco Labs uses, what for, and how it is removed: this website and Monkey, the internal assistant that works with the company’s Google account.',
+    eyebrow: 'Privacy',
+    heading: 'Privacy policy',
+    lede: 'What data we use, what for, and how you can remove access.',
+    updated: 'Updated December 2026.',
+    whoTitle: 'Who we are',
+    who: 'Cariblanco Labs is a Costa Rica studio that builds and looks after websites for businesses and organizations. It is run by its two founders.',
+    legalNameLabel: 'Legal name',
+    siteTitle: 'This website',
+    site: 'This website has no accounts and no forms that store data. It only keeps the language you chose in your browser, so it shows you the same one next time. If you message us on WhatsApp, the message goes straight to WhatsApp.',
+    monkeyTitle: 'Monkey, our internal assistant',
+    monkey: [
+      'Monkey is an assistant used only by the founders. It does not serve clients or the public.',
+      'With our permission, Monkey signs in to the company’s own Google account through Google’s API, with access to Gmail, Calendar, Drive, Docs, Sheets and Contacts. It uses this to help us with the company’s email, calendar and files. It does not sign in to anyone else’s account.',
+    ],
+    useTitle: 'How we use this data',
+    use: [
+      'Only to help the founders with the company’s email, calendar and files.',
+      'We do not sell it or share it with third parties.',
+      'We do not use it to train artificial intelligence models.',
+      'It is stored on our own server.',
+      'To read and draft, Monkey sends the text each task needs to an AI model through OpenRouter, set to zero data retention: the provider does not keep that text or use it for training.',
+    ],
+    revokeTitle: 'How to remove access',
+    revoke: 'Access can be removed at any time from the Google account, under Third-party connections:',
+    googleTitle: 'Data from Google APIs',
+    googleBefore: 'Use and transfer to any other app of information received from Google APIs will adhere to the ',
+    googleLink: 'Google API Services User Data Policy',
+    googleAfter: ', including the Limited Use requirements.',
+    /** TODO(business): confirm the Ley 8968 wording, or leave null to hide. */
+    lawNote: null as string | null,
+    contactTitle: 'Contact',
+    contact: 'For questions about this policy, or to ask us to delete any data, write to',
   },
 } satisfies typeof es;

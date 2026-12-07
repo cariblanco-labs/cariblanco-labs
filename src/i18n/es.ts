@@ -30,6 +30,7 @@ export const es = {
   },
   footer: {
     write: 'Escribir por WhatsApp',
+    privacy: 'Privacidad',
   },
   nav: {
     primaryLabel: 'Principal',
@@ -674,5 +675,42 @@ export const es = {
     hint: 'Al enviar se abre WhatsApp con su mensaje listo. Este sitio no guarda lo que escribe.',
     error: 'Cuéntenos un poco más: al menos 20 caracteres.',
     submit: 'Enviar por WhatsApp',
+  },
+  privacy: {
+    title: 'Política de privacidad',
+    description:
+      'Qué datos usa Cariblanco Labs, para qué y cómo se borran: este sitio y Monkey, el asistente interno que trabaja con la cuenta de Google de la empresa.',
+    eyebrow: 'Privacidad',
+    heading: 'Política de privacidad',
+    lede: 'Qué datos usamos, para qué y cómo puede quitar el acceso.',
+    updated: 'Actualizada en diciembre de 2026.',
+    whoTitle: 'Quiénes somos',
+    who: 'Cariblanco Labs es un estudio de Costa Rica que construye y cuida sitios web para negocios y organizaciones. Lo dirigen sus dos fundadores.',
+    legalNameLabel: 'Razón social',
+    siteTitle: 'Este sitio',
+    site: 'Este sitio no tiene cuentas ni formularios que guarden datos. Solo guarda en su navegador el idioma que eligió, para mostrarle el mismo la próxima vez. Si nos escribe por WhatsApp, el mensaje va directo a WhatsApp.',
+    monkeyTitle: 'Monkey, nuestro asistente interno',
+    monkey: [
+      'Monkey es un asistente que usamos solo los fundadores. No atiende a clientes ni al público.',
+      'Con nuestro permiso, Monkey inicia sesión en la cuenta de Google de la propia empresa por medio de la API de Google, con acceso a Gmail, Calendar, Drive, Docs, Sheets y Contactos. Lo usa para ayudarnos con el correo, la agenda y los archivos de la empresa. No inicia sesión en cuentas de nadie más.',
+    ],
+    useTitle: 'Cómo usamos esos datos',
+    use: [
+      'Solo para ayudar a los fundadores con el correo, la agenda y los archivos de la empresa.',
+      'No los vendemos ni los compartimos con terceros.',
+      'No los usamos para entrenar modelos de inteligencia artificial.',
+      'Se guardan en nuestro propio servidor.',
+      'Para leer y redactar, Monkey envía el texto necesario de cada tarea a un modelo de inteligencia artificial por medio de OpenRouter, configurado sin retención de datos: el proveedor no guarda ese texto ni lo usa para entrenar.',
+    ],
+    revokeTitle: 'Cómo quitar el acceso',
+    revoke: 'El acceso se puede quitar en cualquier momento desde la cuenta de Google, en Conexiones con terceros:',
+    googleTitle: 'Datos de las API de Google',
+    googleBefore: 'El uso y la transferencia a cualquier otra aplicación de la información recibida de las API de Google se rige por la ',
+    googleLink: 'Política de datos de usuario de los servicios de las API de Google',
+    googleAfter: ', incluidos los requisitos de uso limitado.',
+    /** TODO(business): confirm the Ley 8968 (Protección de la Persona frente al Tratamiento de sus Datos Personales) wording, or leave null to hide. */
+    lawNote: null as string | null,
+    contactTitle: 'Contacto',
+    contact: 'Para preguntas sobre esta política o para pedir que borremos un dato, escríbanos a',
   },
 };

@@ -56,6 +56,7 @@ Every page lives under `/es/…` or `/en/…`. Public slugs follow the language:
 | Process | `/es/proceso/` | `/en/process/` |
 | About | `/es/nosotros/` | `/en/about/` |
 | Contact | `/es/contacto/` | `/en/contact/` |
+| Privacy | `/es/privacidad/` | `/en/privacy/` |
 
 Copy lives in `src/i18n/es.ts` (Costa Rican *usted*) and `src/i18n/en.ts`.
 
@@ -165,6 +166,8 @@ Anything the business has not confirmed is `null` in `src/data/site.ts` (or the 
 - **Social** (`social.linkedin`, `social.instagram`, `social.facebook`).
 - **Official logo**: text wordmark (`Wordmark.astro`) and `public/favicon.svg`.
 - **Street address**: omitted from JSON-LD until a public location is confirmed.
+- **Legal name** (`legalName`): the "Legal name" line on the privacy page.
+- **Ley 8968 note** (`privacy.lawNote` in both i18n dictionaries): the Costa Rica data-protection line on the privacy page.
 
 The services shown on the home and services pages are listed in `src/data/services.ts` (`serviceFacts`: order, which three are lead services with a drawing); their copy is under `services.items` in each dictionary. No prices are published.
 
