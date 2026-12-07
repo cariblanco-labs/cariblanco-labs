@@ -92,8 +92,11 @@ const email = site.contact.privacyEmail;
     margin-top: var(--space-2);
   }
 
+  /* Links in running text need more than colour to be seen as links. */
   .privacy__body a {
     overflow-wrap: anywhere;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
   }
 
   .privacy__updated {
