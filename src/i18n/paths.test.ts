@@ -21,6 +21,7 @@ describe('localizePath', () => {
     assert.equal(localizePath(routes.proceso, 'en'), '/en/process/');
     assert.equal(localizePath(routes.nosotros, 'en'), '/en/about/');
     assert.equal(localizePath(routes.contacto, 'en'), '/en/contact/');
+    assert.equal(localizePath(routes.privacidad, 'en'), '/en/privacy/');
   });
 
   it('keeps Spanish slugs on Spanish pages', () => {

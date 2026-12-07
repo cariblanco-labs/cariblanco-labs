@@ -1,0 +1,105 @@
+---
+/**
+ * Privacy policy. Google's OAuth consent screen links here for Monkey, the
+ * founders' internal assistant on the company Google account.
+ */
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHeader from '@/components/ui/PageHeader.astro';
+import { breadcrumbJsonLd } from '@/data/structured-data';
+import { site } from '@/data/site';
+import { routes, useI18n } from '@/i18n';
+
+if (!Astro.site) {
+  throw new Error('`site` must be set in astro.config.ts to build canonical URLs.');
+}
+
+const { locale, t, path } = useI18n(Astro);
+const p = t.privacy;
+const email = site.contact.privacyEmail;
+---
+
+<BaseLayout
+  title={p.title}
+  description={p.description}
+  extraJsonLd={[breadcrumbJsonLd(Astro.site, [{ name: p.eyebrow, path: path(routes.privacidad) }], locale)]}
+>
+  <PageHeader eyebrow={p.eyebrow} title={p.heading} lede={p.lede} />
+
+  <section class="section section--page privacy">
+    <div class="container privacy__body">
+      <p class="privacy__updated">{p.updated}</p>
+
+      <h2>{p.whoTitle}</h2>
+      <p>{p.who}</p>
+      {site.legalName !== null && <p>{p.legalNameLabel}: {site.legalName}</p>}
+
+      <h2>{p.siteTitle}</h2>
+      <p>{p.site}</p>
+
+      <h2>{p.monkeyTitle}</h2>
+      {p.monkey.map((text) => <p>{text}</p>)}
+
+      <h2>{p.useTitle}</h2>
+      <ul>
+        {p.use.map((text) => <li>{text}</li>)}
+      </ul>
+
+      <h2>{p.revokeTitle}</h2>
+      <p>
+        {p.revoke}{' '}
+        <a class="link-underline" href="https://myaccount.google.com/connections">myaccount.google.com/connections</a>
+      </p>
+
+      <h2>{p.googleTitle}</h2>
+      <p>
+        {p.googleBefore}<a
+          class="link-underline"
+          href="https://developers.google.com/terms/api-services-user-data-policy">{p.googleLink}</a
+        >{p.googleAfter}
+      </p>
+      {p.lawNote !== null && <p>{p.lawNote}</p>}
+
+      <h2>{p.contactTitle}</h2>
+      <p>{p.contact} <a class="link-underline" href={`mailto:${email}`}>{email}</a>.</p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .privacy__body {
+    max-width: 46rem;
+    margin-inline: auto;
+  }
+
+  .privacy__body h2 {
+    margin-top: var(--space-7);
+    font-size: var(--text-xl);
+    line-height: var(--leading-snug);
+  }
+
+  .privacy__body p,
+  .privacy__body ul {
+    margin-top: var(--space-4);
+    color: var(--color-text-soft);
+  }
+
+  .privacy__body ul {
+    padding-left: 1.25em;
+    list-style: disc;
+  }
+
+  .privacy__body li + li {
+    margin-top: var(--space-2);
+  }
+
+  /* Links in running text need more than colour to be seen as links. */
+  .privacy__body a {
+    overflow-wrap: anywhere;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .privacy__updated {
+    font-size: var(--text-sm);
+  }
+</style>

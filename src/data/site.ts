@@ -17,6 +17,8 @@ export interface ContactInfo {
   readonly whatsappNumber: string | null;
   /** TODO(business): confirm the public contact email. */
   readonly email: string | null;
+  /** Where privacy questions go (the privacy page). The company's shared Google account. */
+  readonly privacyEmail: string;
   /**
    * Unused for UI. Opening hours belong in `src/i18n` as `contact.hoursValue`.
    * TODO(business): confirm response/opening hours, then set hoursValue in both languages.
@@ -39,6 +41,11 @@ export interface Founder {
 
 export interface SiteConfig {
   readonly name: string;
+  /**
+   * Registered legal name, shown on the privacy page.
+   * TODO(business): confirm the legal entity name, or leave null to hide.
+   */
+  readonly legalName: string | null;
   /** ISO 3166-1 alpha-2. */
   readonly country: 'CR';
   /** In the order they are named on the site. */
@@ -49,6 +56,7 @@ export interface SiteConfig {
 
 export const site: SiteConfig = {
   name: 'Cariblanco Labs',
+  legalName: null,
   country: 'CR',
   founders: [
     { name: 'Erick Alpízar Prendas', alumniOf: 'Tecnológico de Costa Rica' },
@@ -57,6 +65,7 @@ export const site: SiteConfig = {
   contact: {
     whatsappNumber: '50684047487',
     email: null,
+    privacyEmail: 'cariblancolabs@gmail.com',
     hours: null,
   },
   social: {

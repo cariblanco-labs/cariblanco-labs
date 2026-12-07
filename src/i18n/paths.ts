@@ -8,6 +8,7 @@ export const routes = {
   proceso: '/proceso/',
   nosotros: '/nosotros/',
   contacto: '/contacto/',
+  privacidad: '/privacidad/',
 } as const;
 
 export type RouteKey = keyof typeof routes;
@@ -22,6 +23,7 @@ export const routeSlugs: Record<PageKey, Record<Locale, string>> = {
   proceso: { es: '/proceso/', en: '/process/' },
   nosotros: { es: '/nosotros/', en: '/about/' },
   contacto: { es: '/contacto/', en: '/contact/' },
+  privacidad: { es: '/privacidad/', en: '/privacy/' },
 };
 
 const LOCALE_PREFIX = /^\/(es|en)(?=\/|$)/;
