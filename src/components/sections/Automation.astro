@@ -3,23 +3,18 @@
  * Automation page body, in the order a visitor asks: what can be
  * automated (a catalog of solutions); the intelligent assistant, the first
  * of them, in detail (when it works, on a 24-hour dial, and what it does,
- * each capability with a two-line exchange); then what holds for all of
- * them: how one comes together (four glyphs on one stem), what none of
- * them does, and where they sit among the services. Each fact appears once; each part
- * is its own component in `./automation/`.
+ * each capability with a two-line exchange); then what none of them does.
+ * How the work comes together is on the process page. Each part is its own
+ * component in `./automation/`.
  */
 import AutomationCatalog from './automation/AutomationCatalog.astro';
 import AutomationFlow from './automation/AutomationFlow.astro';
 import AutomationHours from './automation/AutomationHours.astro';
-import AutomationPlan from './automation/AutomationPlan.astro';
 import AutomationScope from './automation/AutomationScope.astro';
-import AutomationWork from './automation/AutomationWork.astro';
 import './automation/block.css';
 ---
 
 <AutomationCatalog />
 <AutomationHours />
 <AutomationFlow />
-<AutomationWork />
 <AutomationScope />
-<AutomationPlan />

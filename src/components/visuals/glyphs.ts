@@ -10,7 +10,7 @@ export const LEAF_VIEWBOX = '-7.5 -10 15 18';
 
 /**
  * A capuchin's hand print: palm, four fingers and a thumb set apart,
- * fingers up. For the ownership stamp and the founders' mark.
+ * fingers up. For the founders' mark.
  */
 export const HAND_PRINT =
   '<path d="M-4.6 1 C-5 -2 -2.5 -3.4 0 -3.4 C2.5 -3.4 5 -2 4.6 1 C4.6 5 2.4 7.4 0 7.4 C-2.4 7.4 -4.6 5 -4.6 1 Z"/>' +

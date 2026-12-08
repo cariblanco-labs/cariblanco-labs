@@ -34,7 +34,9 @@ const start = services.find((service) => service.id === 'diagnostico');
     servicesJsonLd(Astro.site, locale),
   ]}
 >
-  <PageHeader eyebrow={meta.eyebrow} title={meta.heading} lede={meta.lede} />
+  <PageHeader eyebrow={meta.eyebrow} title={meta.heading} lede={meta.lede}>
+    <Button slot="actions" href={path(routes.contacto)}>{t.nav.letsTalk}</Button>
+  </PageHeader>
 
   <ServiceDetails tier="lead" />
   <ServiceMore />
@@ -123,7 +125,7 @@ const start = services.find((service) => service.id === 'diagnostico');
     padding-left: 1.6rem;
   }
 
-  /* A small tick in clay, like the deed on the process page. */
+  /* A small tick in clay. */
   .plan-close__includes li::before {
     content: '';
     position: absolute;

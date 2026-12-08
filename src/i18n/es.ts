@@ -14,7 +14,11 @@ export const es = {
     /** Fallback for a founder without a listed title. */
     founderJobTitle: 'Cofundador',
     /** Same order as `site.founders`. */
-    founderJobTitles: ['Cofundador · Ingeniero en software', 'Cofundador · Ingeniero en mecatrónica'],
+    founderJobTitles: [
+      'Cofundador · Ingeniero en software',
+      'Cofundador · Ingeniero en mecatrónica',
+      'Cofundador · Ingeniero en software',
+    ],
     knowsAbout: [
       'Desarrollo web',
       'Automatización de procesos',
@@ -76,8 +80,8 @@ export const es = {
       description:
         'Sitio web con perfil de Google, tienda o reservas con tarjeta y SINPE Móvil, asistente y automatización, rediseño, correo profesional, sistemas a la medida, analítica, seguridad, capacitación en IA y cuidado mensual. Para empresas y organizaciones en Costa Rica.',
       eyebrow: 'Servicios',
-      heading: 'Lo que construimos, conectamos y cuidamos.',
-      lede: 'Los servicios principales, los que se suman y el cuidado que los sostiene. Para empresas, negocios y organizaciones; cada trabajo empieza con una conversación y un alcance por escrito.',
+      heading: 'Que lo encuentren, que le paguen y que nadie se quede sin respuesta.',
+      lede: 'Tres servicios principales, los que se suman y el cuidado mensual que los mantiene. Cada trabajo empieza con una conversación sin costo y un alcance por escrito.',
     },
     automatizacion: {
       title: 'Automatización e IA para su negocio',
@@ -92,7 +96,7 @@ export const es = {
     proceso: {
       title: 'Cómo trabajamos',
       description:
-        'Conversación, propuesta por escrito, construcción, puesta en marcha y trabajo mes a mes. El dominio, las cuentas y el código quedan a su nombre desde el primer día.',
+        'Conversación, propuesta por escrito, construcción, puesta en marcha y trabajo mes a mes.',
       eyebrow: 'Proceso',
       heading: 'Sin sorpresas: una conversación, una propuesta por escrito y trabajo mes a mes.',
       lede: 'La construcción deja el sitio listo. El cuidado mensual lo mantiene, lo mejora y le reporta.',
@@ -100,10 +104,10 @@ export const es = {
     nosotros: {
       title: 'Sobre Cariblanco Labs',
       description:
-        'Cariblanco Labs cuida el sitio de negocios en Costa Rica. El trabajo es técnico y queda a su nombre. No somos una agencia de mercadeo.',
+        'Cariblanco Labs construye y cuida sitios web y automatizaciones para negocios en Costa Rica. El trabajo es técnico y queda a su nombre. No somos una agencia de mercadeo.',
       eyebrow: 'Nosotros',
-      heading: 'Cuidamos el sitio de su negocio.',
-      lede: 'Para empresas y organizaciones en Costa Rica. El sitio queda a su nombre.',
+      heading: 'Un equipo de ingenieros, no una agencia.',
+      lede: 'Construimos y cuidamos sitios y automatizaciones para empresas y organizaciones en Costa Rica.',
       closeTitle: 'Conversemos sobre su negocio.',
     },
     contacto: {
@@ -112,7 +116,7 @@ export const es = {
         'Cuéntenos cómo funciona su operación. La conversación no tiene costo ni compromiso. Si seguimos, recibe una propuesta por escrito: el alcance, los tiempos y lo que se paga aparte.',
       eyebrow: 'Contacto',
       heading: 'Cuéntenos cómo funciona su operación hoy.',
-      lede: 'La conversación no tiene costo ni compromiso. Si seguimos, recibe una propuesta por escrito: el alcance, los tiempos y lo que se paga aparte.',
+      lede: 'Escríbanos por WhatsApp. La primera conversación no tiene costo ni compromiso.',
     },
   },
   notFound: {
@@ -127,11 +131,12 @@ export const es = {
   hero: {
     place: 'Costa Rica',
     offer: 'Sitios web · Automatización · Cuidado mensual',
-    title: 'Transformamos su negocio para una nueva era de',
-    titleEm: 'inteligencia artificial',
-    lede: 'Un estudio basado en Costa Rica con la misión de entregar infraestructura digital moderna a negocios.',
+    title: 'Un sitio web que vende, agenda',
+    titleEm: 'y responde por usted.',
+    lede: 'Para negocios en Costa Rica: su sitio y su perfil de Google, cobros con tarjeta o SINPE Móvil y un asistente con IA en WhatsApp. Lo construimos y lo cuidamos cada mes.',
     startConversation: 'Conversemos',
     writeWhatsApp: 'Conversemos',
+    seeServices: 'Ver los servicios',
     cueSite: 'Sitio web',
     cueAuto: 'Automatización',
     cueCare: 'Cuidado',
@@ -157,18 +162,8 @@ export const es = {
     statement:
       'Muchos negocios atienden por WhatsApp, con un catálogo suelto y sin un sitio al día.',
     statementEm: 'Nosotros lo ordenamos.',
-    p1: 'El horario, el contacto y la respuesta suelen vivir en lugares distintos.',
-    p2: 'El cobro se resuelve a mano: un SINPE Móvil y una captura de pantalla en el chat.',
-    p3: 'No somos una agencia de mercadeo, ni llevamos sus redes ni trabajamos con influencers.',
-    audienceTitle: 'Algunos ejemplos',
-    audiences: [
-      'Empresas y organizaciones',
-      'Comercios y tiendas',
-      'Restaurantes y cafeterías',
-      'Clínicas y consultorios',
-      'Servicios profesionales',
-      'Talleres y servicios técnicos',
-    ],
+    audience:
+      'Para comercios y tiendas, restaurantes, clínicas y consultorios, talleres y servicios profesionales.',
     outcomesLabel: 'Resultados concretos',
     outcomes: [
       'Responda a sus clientes mientras está ocupado o cerrado.',
@@ -204,17 +199,19 @@ export const es = {
     label: 'Servicios',
     title: 'Lo que hacemos por su negocio.',
     seeAll: 'Ver los servicios',
-    /** Technical tags on each lead card, by service id. */
-    tags: {
-      sitio: ['SEO local', 'Google Business', 'Datos estructurados'],
-      tienda: ['SINPE Móvil', 'Pago con tarjeta', 'Reservas'],
-      asistente: ['IA', 'Citas y facturación', 'Cobros y reportes'],
-    } as Record<string, string[]>,
   },
   homeProcess: {
     label: 'Cómo trabajamos',
     title: 'De la conversación al trabajo de cada mes.',
     seeProcess: 'Ver el proceso',
+    /** One line per step for the home page; same order as `process.steps`. */
+    steps: [
+      'Una reunión virtual para entender su negocio.',
+      'Alcance, tiempos y límites, antes de empezar.',
+      'Usted revisa avances reales, no maquetas.',
+      'Todo en línea y su equipo capacitado.',
+      'Mantenimiento, cambios y un reporte mensual.',
+    ],
   },
   cta: {
     eyebrow: 'Empecemos',
@@ -479,26 +476,6 @@ export const es = {
         },
       ],
     },
-    workLabel: 'Cómo se arma',
-    workTitle: 'Cuatro pasos, para cualquiera de ellas.',
-    work: [
-      {
-        title: 'Entender',
-        text: 'Vemos cómo trabaja hoy: qué se repite, qué se pierde y qué le quita tiempo.',
-      },
-      {
-        title: 'Elegir',
-        text: 'Marcamos lo que se hace a mano y puede hacerse solo, y empezamos por lo que más pesa.',
-      },
-      {
-        title: 'Conectar',
-        text: 'Lo escribimos, lo conectamos a su sitio y sus herramientas, y lo encendemos.',
-      },
-      {
-        title: 'Ajustar',
-        text: 'Revisamos cómo funciona en el día a día y afinamos lo escrito.',
-      },
-    ],
     hours: {
       label: 'El asistente, fuera de horario',
       title: 'Su negocio cierra. La conversación sigue.',
@@ -537,9 +514,6 @@ export const es = {
       'Cita o pedido',
       'Recordatorio y reseña',
     ],
-    planTitle: 'Junto a su sitio.',
-    planText: 'Cada automatización se escribe antes de encenderse y queda a su nombre. Funciona junto a su sitio y sus herramientas; no las reemplaza.',
-    planLink: 'Ver el servicio',
     doesItems: [
       'Responde preguntas frecuentes que usted define: horario, ubicación, servicios y formas de pago.',
       'Recibe mensajes fuera de horario, confirma al cliente que fueron recibidos y se los notifica a usted.',
@@ -578,12 +552,6 @@ export const es = {
       rings: 'Cada mes, un anillo más.',
       monthly: ['Mantenimiento', 'Cambios', 'SEO', 'Reporte'],
     },
-    own: {
-      label: 'Desde el primer día',
-      stamp: 'A su nombre',
-      items: ['Dominio', 'Cuentas', 'Código', 'Accesos'],
-    },
-    note: 'Todo lo que construimos es suyo: el dominio, las cuentas, el código y los accesos quedan a su nombre desde el primer día.',
     steps: [
       {
         title: 'Conversación',
@@ -609,7 +577,7 @@ export const es = {
   },
   about: {
     statementTitle: 'Un trabajo de cerca.',
-    origin: 'Cariblanco Labs fue fundada por {name}, ingenieros graduados del Tecnológico de Costa Rica.',
+    origin: 'Cariblanco Labs fue fundada por {name}, ingenieros en software y mecatrónica.',
     and: 'y',
     statement: 'Conversamos, dejamos el alcance por escrito y usted ve avances reales.',
     statementMore:
@@ -638,10 +606,6 @@ export const es = {
     principlesLabel: 'Compromisos',
     principlesTitle: 'Así queda el acuerdo.',
     principles: [
-      {
-        title: 'A su nombre',
-        text: 'El dominio, las cuentas, el código y los accesos quedan a su nombre desde el primer día.',
-      },
       {
         title: 'Trabajo técnico',
         text: 'Que lo encuentren, que puedan pagar y que reciban respuesta.',
@@ -675,6 +639,12 @@ export const es = {
     hint: 'Al enviar se abre WhatsApp con su mensaje listo. Este sitio no guarda lo que escribe.',
     error: 'Cuéntenos un poco más: al menos 20 caracteres.',
     submit: 'Enviar por WhatsApp',
+    nextTitle: 'Qué pasa después',
+    nextSteps: [
+      'Nos escribe y nos cuenta, en pocas líneas, qué quiere resolver.',
+      'Conversamos en una reunión virtual sobre cómo funciona su negocio hoy.',
+      'Si seguimos, le enviamos una propuesta por escrito: alcance, tiempos y lo que se paga aparte.',
+    ],
   },
   privacy: {
     title: 'Política de privacidad',

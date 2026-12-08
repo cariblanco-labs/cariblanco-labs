@@ -68,6 +68,12 @@ if (whatsapp === null && email === null) {
             <Button href={whatsapp} external>{t.contact.writeWhatsApp}</Button>
           </div>
         )}
+        <div class="contact-next">
+          <h2 class="label" id="contact-next-title">{t.contact.nextTitle}</h2>
+          <ol class="contact-next__steps" aria-labelledby="contact-next-title">
+            {t.contact.nextSteps.map((step) => <li>{step}</li>)}
+          </ol>
+        </div>
       </div>
     )}
 
@@ -113,6 +119,36 @@ if (whatsapp === null && email === null) {
 </section>
 
 <style>
+  /* What happens after the first message: three numbered lines. */
+  .contact-next {
+    margin-top: var(--space-7);
+  }
+
+  .contact-next__steps {
+    counter-reset: next;
+    margin-top: var(--space-3);
+    border-top: 1px solid var(--color-rule-strong);
+  }
+
+  .contact-next__steps li {
+    counter-increment: next;
+    display: grid;
+    grid-template-columns: 2rem minmax(0, 1fr);
+    gap: var(--space-2);
+    padding-block: var(--space-3);
+    border-bottom: 1px solid var(--color-rule);
+    font-size: var(--text-md);
+    color: var(--color-text-soft);
+  }
+
+  .contact-next__steps li::before {
+    content: counter(next, decimal-leading-zero);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    line-height: 2;
+    color: var(--color-clay);
+  }
+
   .contact-panel__grid {
     display: grid;
     grid-template-columns: repeat(12, 1fr);
