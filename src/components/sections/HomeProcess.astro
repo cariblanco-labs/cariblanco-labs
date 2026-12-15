@@ -1,0 +1,196 @@
+---
+import Plate from '@/components/ui/Plate.astro';
+import { routes, useI18n } from '@/i18n';
+
+const { t, path } = useI18n(Astro);
+---
+
+<section class="section home-process" aria-labelledby="home-process-title">
+  <div class="container">
+    <header class="home-process__head reveal">
+      <Plate label={t.homeProcess.label} />
+      <h2 id="home-process-title">{t.homeProcess.title}</h2>
+      <p>{t.homeProcess.intro}</p>
+    </header>
+
+    <ol class="home-process__steps">
+      {t.homeProcess.steps.map((step, index) => (
+        <li class="home-process__step reveal" style={`--i:${index}`}>
+          <span class="home-process__number" aria-hidden="true">0{index + 1}</span>
+          <h3>{step.title}</h3>
+          <p>{step.text}</p>
+        </li>
+      ))}
+    </ol>
+
+    <div class="home-process__footer reveal">
+      <p>{t.homeProcess.closing}</p>
+      <a href={path(routes.contacto)}>
+        {t.homeProcess.cta}<span aria-hidden="true">→</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .home-process {
+    position: relative;
+    overflow: hidden;
+    border-block: 1px solid var(--color-rule);
+    background:
+      radial-gradient(ellipse at 100% 0%, rgb(197 208 99 / 0.18), transparent 42%),
+      var(--color-wash-leaf);
+  }
+
+  .home-process__head {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: var(--space-4) var(--col-gap);
+    align-items: end;
+  }
+
+  .home-process__head :global(.plate) {
+    grid-column: 1 / -1;
+  }
+
+  .home-process__head h2 {
+    grid-column: 1 / 8;
+    max-width: 16ch;
+    font-size: var(--text-3xl);
+    line-height: var(--leading-tight);
+  }
+
+  .home-process__head > p {
+    grid-column: 8 / -1;
+    justify-self: end;
+    max-width: 38ch;
+    color: var(--color-text-soft);
+    font-size: var(--text-md);
+  }
+
+  .home-process__steps {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--col-gap);
+    margin-top: var(--space-7);
+  }
+
+  .home-process__step {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-height: 15rem;
+    padding: var(--space-5);
+    border: 1px solid rgb(23 27 18 / 0.12);
+    border-radius: var(--radius-lg);
+    background: rgb(246 243 232 / 0.78);
+    transition:
+      translate var(--duration-base) var(--ease-out),
+      box-shadow var(--duration-base) var(--ease-out);
+  }
+
+  .home-process__step:hover {
+    translate: 0 -3px;
+    box-shadow: 0 1rem 2rem rgb(24 28 18 / 0.08);
+  }
+
+  .home-process__number {
+    margin-bottom: var(--space-7);
+    color: var(--color-clay);
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+  }
+
+  .home-process__step h3 {
+    margin-bottom: var(--space-3);
+    font-size: var(--text-xl);
+    line-height: 1.15;
+  }
+
+  .home-process__step > p {
+    color: var(--color-text-soft);
+    font-size: var(--text-sm);
+  }
+
+  .home-process__footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-5);
+    margin-top: var(--space-6);
+  }
+
+  .home-process__footer > p {
+    max-width: 42ch;
+    color: var(--color-text-soft);
+    font-size: var(--text-sm);
+  }
+
+  .home-process__footer a {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding-bottom: 0.3rem;
+    border-bottom: 1px solid var(--color-primary);
+    color: var(--color-primary-strong);
+    font-weight: var(--weight-medium);
+    white-space: nowrap;
+  }
+
+  .home-process__footer a span {
+    transition: translate var(--duration-base) var(--ease-out);
+  }
+
+  .home-process__footer a:hover span,
+  .home-process__footer a:focus-visible span {
+    translate: 4px 0;
+  }
+
+  @media (max-width: 900px) {
+    .home-process__steps {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .home-process__step {
+      min-height: 13rem;
+    }
+  }
+
+  @media (max-width: 700px) {
+    .home-process__head {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .home-process__head h2,
+    .home-process__head > p {
+      grid-column: 1;
+      justify-self: start;
+    }
+
+    .home-process__steps {
+      grid-template-columns: minmax(0, 1fr);
+      margin-top: var(--space-6);
+    }
+
+    .home-process__step {
+      min-height: 0;
+    }
+
+    .home-process__number {
+      margin-bottom: var(--space-4);
+    }
+
+    .home-process__footer {
+      align-items: flex-start;
+      flex-direction: column;
+      gap: var(--space-4);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .home-process__step,
+    .home-process__footer a span {
+      transition: none;
+    }
+  }
+</style>
