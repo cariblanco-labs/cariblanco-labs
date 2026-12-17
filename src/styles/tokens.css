@@ -5,6 +5,18 @@
    ========================================================================== */
 
 :root {
+  /* ---- The palette: morning sky ----
+     Seven roles. Anything else on the page is the cariblanco's own colours
+     in the drawings (fur, hood, face, leaf), never a ground.
+       Ground   #dbe8ee  morning sky: every light section
+       Band     #cbdce4  the same sky, one step deeper: alternate sections
+       Surface  #f7fbfc  cloud: cards, panels, the header
+       Ink      #171b12  text, in three strengths (ink, soft, muted)
+       Deep     #181c12  hero, footer and dark panels; #252c18, one step
+                         lighter, for the closing band and the launch panel
+       Accent   #c5d063  lichen: the action on Deep, and the leaves
+       Signal   #a03f26  poró: small emphasis only, never a ground */
+
   /* ---- Colour: primitives ----
      The cariblanco in its forest. The page is the morning sky behind the
      canopy, a pale blue that its white hood and the leaves both stand out
@@ -43,8 +55,8 @@
   --color-surface: var(--color-paper);
   --color-wash: var(--color-mist-100);
   --color-wash-leaf: var(--color-lichen-100);
-  /* Blush for whole bands; muted text stays above 5:1 on it. */
-  --color-wash-face: #f5d5c8;
+  /* Alternate sections; one colour per palette. */
+  --color-band: var(--color-mist-100);
   --color-text: var(--color-ink);
   --color-text-soft: var(--color-soft-700);
   --color-text-muted: var(--color-muted-500);
