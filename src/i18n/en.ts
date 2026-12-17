@@ -102,6 +102,7 @@ export const en = {
     title: 'We transform your business for a new era of',
     titleEm: 'artificial intelligence',
     lede: 'We are an AI-native consultancy based in Costa Rica. We provide a premium, hands-on service to help your business grow.',
+    rootGeo: 'AI optimization',
     startConversation: "Let's talk",
     writeWhatsApp: "Let's talk",
   },
@@ -213,6 +214,10 @@ export const en = {
     faqTitle: 'What people usually ask us.',
     faq: [
       {
+        q: 'What are SEO and GEO?',
+        a: 'SEO is what makes your business show up when someone searches for it on Google. GEO (Generative Engine Optimization) is the same for artificial intelligence: when someone asks ChatGPT, Gemini, or an AI agent for a business like yours, the AI knows about you and has what it needs to recommend you. Both come with your website: clear copy, structured data, an up-to-date Google profile, and real reviews.',
+      },
+      {
         q: 'How much does it cost?',
         a: 'It depends on the scope. After we talk, we send you a written proposal with the price, the timeline, and what is paid separately. No surprises later.',
       },
@@ -244,7 +249,7 @@ export const en = {
           'Design and build for mobile and desktop',
           'A verified Google Business Profile: hours, photos, services, and location',
           'A button and form that reach your WhatsApp or email',
-          'Local SEO and copy an AI tool can read',
+          'SEO and GEO: your business shows up on Google, and AI assistants like ChatGPT or Gemini understand it and can recommend it',
         ],
         separate: ['The .cr or .com domain, registered in your name'],
       },

@@ -102,6 +102,8 @@ export const es = {
     title: 'Transformamos su negocio para una nueva era de',
     titleEm: 'inteligencia artificial',
     lede: 'Somos una consultora nativa en IA con sede en Costa Rica. Brindamos un servicio premium y cercano para que su negocio crezca.',
+    /** The extra root in the hero diagram: SEO and GEO, part of every website. */
+    rootGeo: 'Optimización para IA',
     startConversation: 'Conversemos',
     writeWhatsApp: 'Conversemos',
   },
@@ -214,6 +216,10 @@ export const es = {
     faqTitle: 'Lo que suelen preguntarnos.',
     faq: [
       {
+        q: '¿Qué es SEO y GEO?',
+        a: 'SEO es lo que hace que su negocio aparezca cuando alguien lo busca en Google. GEO (Generative Engine Optimization) es lo mismo para la inteligencia artificial: que cuando alguien le pide a ChatGPT, Gemini o a un agente de IA un negocio como el suyo, la IA lo conozca y tenga con qué recomendarlo. Ambos vienen con su sitio: texto claro, datos estructurados, su perfil de Google al día y reseñas reales.',
+      },
+      {
         q: '¿Cuánto cuesta?',
         a: 'Depende del alcance. Después de la conversación le enviamos una propuesta por escrito con el precio, los tiempos y lo que se paga aparte. Sin sorpresas después.',
       },
@@ -245,7 +251,7 @@ export const es = {
           'Diseño y construcción para celular y computadora',
           'Perfil de Google Business verificado: horario, fotos, servicios y ubicación',
           'Botón y formulario que llegan a su WhatsApp o a su correo',
-          'SEO local y un texto que una herramienta de IA puede leer',
+          'SEO y GEO: que su negocio aparezca en Google y que asistentes de IA como ChatGPT o Gemini lo entiendan y puedan recomendarlo',
         ],
         separate: ['El dominio .cr o .com, registrado a su nombre'],
       },

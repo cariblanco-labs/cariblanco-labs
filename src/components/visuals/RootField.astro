@@ -1,7 +1,8 @@
 ---
 /**
  * Root network for the hero: one seed, and a root for each service with its
- * name at the tip, like the places on a survey map. Once the roots have
+ * name at the tip, like the places on a survey map, plus one for the
+ * optimization for AI that every site gets (`geo`). Once the roots have
  * grown, a pulse of data travels along each one, out from the centre or
  * back to it, and the map comes to rest. Decorative: the hero's text
  * carries the meaning. Reduced motion shows it still.
@@ -10,6 +11,8 @@ import type { ServiceId } from '@/data/services';
 
 interface Props {
   services: readonly { readonly id: ServiceId; readonly name: string }[];
+  /** The name of the extra root: SEO and GEO, part of every website. */
+  geo: string;
 }
 
 interface Root {
@@ -26,21 +29,22 @@ interface Root {
   readonly inbound?: boolean;
 }
 
-const { services } = Astro.props;
+const { services, geo } = Astro.props;
 
 const WIDTH = 520;
 const HEIGHT = 440;
 const SEED = { x: 188, y: 236 };
 
-const roots: Record<ServiceId, Root> = {
+const roots: Record<ServiceId | 'geo', Root> = {
   sitio: { x: 108, y: 118, bend: '164 196 134 158', delay: 1.8, time: 1.6 },
   lealtad: { x: 404, y: 78, bend: '236 178 318 116', delay: 2.7, time: 2.1, inbound: true },
   reservas: { x: 470, y: 218, bend: '270 198 376 196', below: true, delay: 2.1, time: 2.1 },
   tienda: { x: 392, y: 352, bend: '206 296 286 344', below: true, delay: 3, time: 1.9, inbound: true },
   marketing: { x: 126, y: 366, bend: '184 286 162 332', below: true, delay: 2.4, time: 1.6 },
+  geo: { x: 30, y: 270, bend: '138 238 82 262', below: true, delay: 3.4, time: 1.5, inbound: true },
 };
 
-const nodes = services.map(({ id, name }) => {
+const nodes = [...services, { id: 'geo' as const, name: geo }].map(({ id, name }) => {
   const root = roots[id];
   return { ...root, name, d: `M${SEED.x} ${SEED.y} C ${root.bend} ${root.x} ${root.y}` };
 });
@@ -62,7 +66,6 @@ const percent = (part: number, whole: number): string => `${((part / whole) * 10
     <path class="root-field__hair" pathLength="100" d="M149 177 C 120 164 98 174 72 160" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" />
     <path class="root-field__hair" pathLength="100" d="M250 175 C 246 152 238 132 228 114" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" />
     <path class="root-field__hair" pathLength="100" d="M246 314 C 247 334 240 352 228 370" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" />
-    <path class="root-field__hair" pathLength="100" d="M179 290 C 148 292 122 282 96 296" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" />
     <circle cx={SEED.x} cy={SEED.y} r="11" fill="none" stroke="currentColor" stroke-width="1" opacity="0.4" />
     <circle cx={SEED.x} cy={SEED.y} r="4.5" fill="currentColor" />
     {nodes.map((node) => <circle cx={node.x} cy={node.y} r="3.5" fill="currentColor" />)}
