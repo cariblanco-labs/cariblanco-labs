@@ -1,16 +1,17 @@
 ---
 /**
- * About page, part 3: the four commitments, as the clauses of one sheet.
+ * About page, part 3: the commitments, as the clauses of one sheet.
  */
 import LineGlyph, { type GlyphName } from '@/components/visuals/LineGlyph.astro';
 import { useI18n } from '@/i18n';
 
 const { t } = useI18n(Astro);
 const about = t.about;
-const principleGlyphs: GlyphName[] = ['key', 'square', 'ledger', 'megaphone'];
+/** Same order as `about.principles`. */
+const principleGlyphs: GlyphName[] = ['square', 'ledger', 'megaphone'];
 const principles = about.principles.map((item, index) => ({
   ...item,
-  glyph: principleGlyphs[index] ?? 'key',
+  glyph: principleGlyphs[index] ?? 'square',
 }));
 ---
 
@@ -32,7 +33,7 @@ const principles = about.principles.map((item, index) => ({
 </section>
 
 <style>
-  /* ---- Commitments: one agreement, four clauses ---- */
+  /* ---- Commitments: one agreement, one clause each ---- */
   .story-terms {
     padding-top: var(--space-section-gap);
     /* The face wash: this band is about people and what they agree. */

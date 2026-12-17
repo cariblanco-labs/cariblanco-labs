@@ -9,7 +9,7 @@
  * motion script, shows them finished.
  */
 export type GlyphName =
-  | 'key' | 'square' | 'ledger' | 'megaphone'
+  | 'square' | 'ledger' | 'megaphone'
   | 'site' | 'tag' | 'stamps' | 'video' | 'booking';
 
 interface Props {
@@ -24,17 +24,12 @@ const { name, class: className, delay = 0 } = Astro.props;
 /** A leaf-filled shape under the line work, if any, then the lines, then the
     one accent mark (drawn last, in clay). */
 const glyphs: Record<GlyphName, { leaf?: string; lines: string[]; accent?: string }> = {
-  // A key: In your name.
-  key: {
-    lines: ['M5 24 A8.5 8.5 0 1 0 22 24 A8.5 8.5 0 1 0 5 24', 'M22 24 H43', 'M37 24 V31', 'M42 24 V29'],
-    accent: 'M10.5 24 A3 3 0 1 0 16.5 24 A3 3 0 1 0 10.5 24',
-  },
   // A set square with its scale: Technical work.
   square: {
     lines: ['M8 41 V7 L42 41 Z', 'M15 34 V24 L25 34 Z', 'M8 14 H12', 'M8 20 H12', 'M8 26 H12'],
     accent: 'M8 32 H14',
   },
-  // A receipt: Costs in the open.
+  // A receipt: Monthly care.
   ledger: {
     lines: [
       'M12 5 H36 V43 L32 40 L28 43 L24 40 L20 43 L16 40 L12 43 Z',
