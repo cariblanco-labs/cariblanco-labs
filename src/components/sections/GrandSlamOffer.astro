@@ -1,12 +1,14 @@
 ---
 /**
  * The offer. Its centre is what we solve: each problem is tied by a vine to
- * the thing that solves it, and cariblancos use the vines to get across.
+ * the thing that solves it, dry at the problem's end and alive at the
+ * other, and cariblancos use the vines to get across.
  * Then the package (the base, and what each industry adds) and the launch.
  */
 import Plate from '@/components/ui/Plate.astro';
 import Button from '@/components/ui/Button.astro';
 import Cariblanco from '@/components/visuals/Cariblanco.astro';
+import GrowthStage from '@/components/visuals/GrowthStage.astro';
 import LineGlyph, { type GlyphName } from '@/components/visuals/LineGlyph.astro';
 import { LEAF_ID } from '@/components/visuals/cariblanco-parts';
 import { ropePath, ropeY, type RopeShape } from '@/lib/vine';
@@ -28,6 +30,11 @@ interface Crossing {
   monkey?: { pose: 'walk' | 'hang' | 'sit'; at: number };
 }
 
+/** Where the walking one sets out, as a fraction of the way across. */
+const WALK_FROM = 0.1;
+/** A leaf this close to the problem is a dry one. */
+const DRY_UNTIL = 0.35;
+
 /** Same order as `grandSlam.problems`. */
 const crossings: readonly Crossing[] = [
   { glyph: 'site', sag: 12, phase: 0.4, leaves: [0.16, 0.86], monkey: { pose: 'walk', at: 0.54 } },
@@ -43,53 +50,79 @@ const items = offer.problems.map((item, index) => {
   /** A point on the rope, as offsets in its box. */
   const at = (t: number): string =>
     `--x:${t * 100}%;--y:${((ropeY(t, shape) / ROPE_HEIGHT) * 100).toFixed(1)}%`;
+  /** The walk to where it stands, following the rope: offsets from there,
+      as shares of the vine's box, at each third of the way. */
+  const walkTo = (end: number): string =>
+    [0, 1, 2]
+      .map((step) => {
+        const t = WALK_FROM + ((end - WALK_FROM) * step) / 3;
+        const dy = ((ropeY(t, shape) - ropeY(end, shape)) / ROPE_HEIGHT) * 100;
+        return `--w${step}:${((t - end) * 100).toFixed(1)}% ${dy.toFixed(1)}%`;
+      })
+      .join(';');
   return {
     ...item,
     glyph: crossing.glyph,
     strands: [ropePath(shape, { samples: 8 }), ropePath(shape, { dy: 2, dPhase: 0.9, samples: 8 })],
-    leaves: crossing.leaves.map((t, i) => `${at(t)};--turn:${i % 2 === 0 ? 142 : 214}deg`),
-    monkey: crossing.monkey && { pose: crossing.monkey.pose, style: at(crossing.monkey.at) },
+    leaves: crossing.leaves.map((t, i) => ({
+      dry: t < DRY_UNTIL,
+      style: `${at(t)};--turn:${i % 2 === 0 ? 142 : 214}deg;--grow:${(0.25 + t * 0.6).toFixed(2)}s`,
+    })),
+    monkey: crossing.monkey && {
+      pose: crossing.monkey.pose,
+      style: at(crossing.monkey.at),
+      path: crossing.monkey.pose === 'walk' ? walkTo(crossing.monkey.at) : undefined,
+    },
   };
 });
 ---
 
 <section class="section offer" aria-labelledby="offer-title">
   <div class="container">
-    <header class="offer__head reveal">
+    <header class="offer__head">
       <Plate label={offer.eyebrow} />
       <h2 class="offer__title" id="offer-title">{offer.title}</h2>
       <p class="offer__text">{offer.text}</p>
     </header>
 
-    <div class="offer__promise reveal">
+    <div class="offer__promise">
       <p class="label">{offer.promiseLabel}</p>
       <p>{offer.promise}</p>
     </div>
 
     <div class="offer__problems">
-      <h3 class="offer__problems-title reveal">{offer.outcomesLabel}</h3>
+      <h3 class="offer__problems-title">{offer.outcomesLabel}</h3>
+      {/* The vines' colour: one gradient for all five. */}
+      <svg class="offer__defs" aria-hidden="true" focusable="false">
+        <linearGradient id="vine-comes-alive" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1000" y2="0">
+          <stop class="vine-dry" offset="0" />
+          <stop class="vine-live" offset="0.6" />
+        </linearGradient>
+      </svg>
       <ul>
         {items.map((item) => (
-          <li class="crossing reveal">
+          <li class="crossing reveal reveal--still">
             <p class="crossing__problem">{item.problem}</p>
             <div class="crossing__vine" aria-hidden="true">
               <svg class="crossing__rope" viewBox={`0 0 1000 ${ROPE_HEIGHT}`} preserveAspectRatio="none" fill="none" focusable="false">
                 {item.strands.map((d) => <path d={d} />)}
               </svg>
-              {item.leaves.map((style) => (
-                <svg class="crossing__leaf" viewBox="-8 -15 16 15" style={style} focusable="false">
+              {item.leaves.map(({ style, dry }) => (
+                <svg class:list={['crossing__leaf', { 'crossing__leaf--dry': dry }]} viewBox="-8 -15 16 15" style={style} focusable="false">
                   <use href={`#${LEAF_ID}`} />
                 </svg>
               ))}
               {item.monkey && (
-                <div class={`crossing__monkey crossing__monkey--${item.monkey.pose}`} style={item.monkey.style}>
-                  <Cariblanco
-                    pose={item.monkey.pose}
-                    vine={false}
-                    swing={item.monkey.pose === 'hang'}
-                    stride={item.monkey.pose === 'walk'}
-                    curious={item.monkey.pose === 'sit'}
-                  />
+                <div class={`crossing__mover crossing__mover--${item.monkey.pose}`} style={item.monkey.path}>
+                  <div class={`crossing__monkey crossing__monkey--${item.monkey.pose}`} style={item.monkey.style}>
+                    <Cariblanco
+                      pose={item.monkey.pose}
+                      vine={false}
+                      swing={item.monkey.pose === 'hang'}
+                      stride={item.monkey.pose === 'walk'}
+                      curious={item.monkey.pose === 'sit'}
+                    />
+                  </div>
                 </div>
               )}
             </div>
@@ -101,17 +134,18 @@ const items = offer.problems.map((item, index) => {
     </div>
 
     <div class="offer__package">
-      <header class="offer__package-head reveal">
+      <header class="offer__package-head">
         <p class="label">{offer.packageLabel}</p>
         <h3>{offer.packageTitle}</h3>
       </header>
 
-      <div class="offer__package-grid reveal">
+      <div class="offer__package-grid">
         <div class="offer__core">
           <p class="label">{offer.coreLabel}</p>
           <ul>
             {offer.core.map((item) => <li>{item}</li>)}
           </ul>
+          <div class="offer__core-plant reveal reveal--still" aria-hidden="true"><GrowthStage stage={2} /></div>
         </div>
 
         <div class="offer__modules">
@@ -127,7 +161,7 @@ const items = offer.problems.map((item, index) => {
         </div>
       </div>
 
-      <div class="offer__launch reveal">
+      <div class="offer__launch">
         <div class="offer__launch-head">
           <p class="label">{offer.setupLabel}</p>
           <h3>{offer.setupTitle}</h3>
@@ -173,6 +207,7 @@ const items = offer.problems.map((item, index) => {
     max-width: 38ch;
     color: var(--color-text-soft);
     font-size: var(--text-md);
+    line-height: var(--leading-lead);
   }
 
   /* The offer in one line, set on the page between two rules. */
@@ -211,6 +246,15 @@ const items = offer.problems.map((item, index) => {
     line-height: var(--leading-tight);
   }
 
+  .offer__defs {
+    position: absolute;
+    width: 0;
+    height: 0;
+  }
+
+  .vine-dry { stop-color: var(--color-fern-400); }
+  .vine-live { stop-color: var(--color-moss-600); }
+
   /* ---- What we solve: problem, vine, solution ----
      The vine takes whatever width the problem's words leave, so each one
      is a different length. */
@@ -247,7 +291,7 @@ const items = offer.problems.map((item, index) => {
   }
 
   .crossing__rope path {
-    stroke: currentColor;
+    stroke: url('#vine-comes-alive');
     stroke-width: 2.2;
     stroke-linecap: round;
     vector-effect: non-scaling-stroke;
@@ -271,6 +315,16 @@ const items = offer.problems.map((item, index) => {
     fill: var(--color-lichen-300);
     stroke: currentColor;
     stroke-width: 0.8;
+  }
+
+  .crossing__leaf--dry {
+    fill: var(--color-blush-200);
+  }
+
+  /* As large as the vine's box, so the walk is measured in shares of it. */
+  .crossing__mover {
+    position: absolute;
+    inset: 0;
   }
 
   /* Each pose meets the rope where it holds it: feet, hand or seat. */
@@ -310,8 +364,9 @@ const items = offer.problems.map((item, index) => {
     text-wrap: balance;
   }
 
-  /* The vine grows across from the problem; what is on it, and what it
-     reaches, come after. */
+  /* The vine grows across from the problem, its leaves open as it passes,
+     and one cariblanco walks over on it towards the solution. The words
+     never wait: only the drawing does. */
   @media (prefers-reduced-motion: no-preference) {
     .crossing.reveal--wait .crossing__rope {
       clip-path: inset(-1rem 100% -1rem 0);
@@ -326,7 +381,29 @@ const items = offer.problems.map((item, index) => {
     }
 
     .crossing.reveal--wait.is-in .crossing__leaf {
-      animation: crossing-leaf 0.4s var(--ease-out) 0.8s forwards;
+      animation: crossing-leaf 0.4s var(--ease-out) var(--grow) forwards;
+    }
+
+    .crossing.reveal--wait .crossing__mover {
+      opacity: 0;
+    }
+
+    .crossing.reveal--wait.is-in .crossing__mover {
+      animation: crossing-arrive 0.4s var(--ease-out) 0.6s forwards;
+    }
+
+    .crossing.reveal--wait.is-in .crossing__mover--walk {
+      animation: crossing-walk 2.6s linear 0.45s both;
+    }
+
+    /* Its steps last as long as its walk. */
+    .crossing.reveal--wait .crossing__mover--walk :global(.cb__leg) {
+      animation-duration: 0.65s;
+      animation-delay: 0.45s;
+    }
+
+    .crossing.reveal--wait:not(.is-in) .crossing__mover :global(*) {
+      animation-play-state: paused;
     }
   }
 
@@ -334,6 +411,20 @@ const items = offer.problems.map((item, index) => {
     to {
       clip-path: inset(-1rem 0 -1rem 0);
     }
+  }
+
+  @keyframes crossing-arrive {
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes crossing-walk {
+    0% { opacity: 0; translate: var(--w0); }
+    10% { opacity: 1; }
+    30% { translate: var(--w1); }
+    60% { translate: var(--w2); animation-timing-function: cubic-bezier(0.33, 0.6, 0.6, 1); }
+    100% { opacity: 1; translate: 0% 0%; }
   }
 
   @keyframes crossing-leaf {
@@ -376,6 +467,8 @@ const items = offer.problems.map((item, index) => {
   }
 
   .offer__core {
+    display: flex;
+    flex-direction: column;
     background: var(--color-dark-bg);
     color: var(--color-dark-text);
   }
@@ -390,12 +483,25 @@ const items = offer.problems.map((item, index) => {
     margin-top: var(--space-4);
   }
 
+  /* Rooted in the panel's lower edge, in the room the short list leaves. */
+  .offer__core-plant {
+    flex: none;
+    align-self: flex-end;
+    height: 9rem;
+    margin-top: auto;
+    margin-bottom: calc(var(--panel-inset) * -1);
+    --growth-ink: var(--color-fern-400);
+    --growth-bloom: var(--color-dark-emphasis);
+    --growth-ground: var(--color-dark-bg);
+  }
+
   .offer__core li {
     padding-block: var(--space-4);
     border-top: 1px solid var(--color-dark-rule);
     font-family: var(--font-serif);
     font-size: var(--text-xl);
     line-height: 1.2;
+    letter-spacing: var(--tracking-display);
   }
 
   .offer__modules li {
@@ -412,6 +518,7 @@ const items = offer.problems.map((item, index) => {
     font-size: var(--text-lg);
     font-weight: var(--weight-heading);
     line-height: 1.25;
+    letter-spacing: var(--tracking-display);
   }
 
   .offer__modules li span {
@@ -540,6 +647,11 @@ const items = offer.problems.map((item, index) => {
     .offer__package-grid,
     .offer__launch {
       grid-template-columns: minmax(0, 1fr);
+    }
+
+    /* Stacked, the list leaves no room to fill. */
+    .offer__core-plant {
+      display: none;
     }
 
     .offer__launch-head {

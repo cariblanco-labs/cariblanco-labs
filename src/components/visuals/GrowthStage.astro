@@ -5,7 +5,9 @@
  * order shows in the drawing, so the steps need no numbers. The seed and
  * the flower are the poró's, both red. Ground line at y = 120 (the parent
  * draws it). Grows once, when its `.reveal` block is seen; reduced motion
- * shows it grown. Decorative: the step's title carries the meaning.
+ * shows it grown. Leaves open as the stem passes them, then the flowers.
+ * On another ground, set `--growth-ink`, `--growth-bloom` and
+ * `--growth-ground`. Decorative: the step's title carries the meaning.
  */
 import { LEAF_ID } from './cariblanco-parts';
 
@@ -36,6 +38,8 @@ const plants: readonly { stems: readonly string[]; leaves: readonly Mark[]; flow
 ];
 
 const plant = plants[stage]!;
+/** When the growing stem reaches a height, in seconds. */
+const reached = (y: number): string => `--at:${(((120 - y) / 120) * 0.9).toFixed(2)}s`;
 const place = ([x, y, turn, scale]: Mark): string => `translate(${x} ${y}) rotate(${turn}) scale(${scale})`;
 /** One petal of the poró flower, curved like a claw, from its base up. */
 const PETAL = 'M0 0 C-4 -4 -4 -11 1 -15 C3 -10 4 -4 0 0 Z';
@@ -45,12 +49,14 @@ const PETAL = 'M0 0 C-4 -4 -4 -11 1 -15 C3 -10 4 -4 0 0 Z';
   {stage === 0 && <path class="growth__seed" d="M17 114 C16 107 24 103 33 105 C42 106 48 111 45 117 C43 121 37 120 33 118 C28 116 25 120 21 119 C18 118 17 117 17 114 Z" />}
   {plant.stems.map((d) => <path class="growth__stem" pathLength="100" d={d} />)}
   <g class="growth__leaves">
-    {plant.leaves.map((leaf) => <use href={`#${LEAF_ID}`} transform={place(leaf)} />)}
+    {plant.leaves.map((leaf) => (
+      <g transform={place(leaf)}><use class="growth__opens" href={`#${LEAF_ID}`} style={reached(leaf[1])} /></g>
+    ))}
   </g>
   <g class="growth__flowers">
     {plant.flowers.map((flower) => (
       <g transform={place(flower)}>
-        {[-42, 34, -4].map((turn) => <path d={PETAL} transform={`rotate(${turn})`} />)}
+        {[-42, 34, -4].map((turn) => <g transform={`rotate(${turn})`}><path class="growth__opens" d={PETAL} style={`--at:${turn === -4 ? 0.95 : 1.1}s`} /></g>)}
       </g>
     ))}
   </g>
@@ -61,7 +67,7 @@ const PETAL = 'M0 0 C-4 -4 -4 -11 1 -15 C3 -10 4 -4 0 0 Z';
     display: block;
     height: 100%;
     overflow: visible;
-    color: var(--color-moss-800);
+    color: var(--growth-ink, var(--color-moss-800));
   }
 
   .growth__seed {
@@ -81,29 +87,29 @@ const PETAL = 'M0 0 C-4 -4 -4 -11 1 -15 C3 -10 4 -4 0 0 Z';
   }
 
   .growth__flowers {
-    fill: var(--color-clay);
-    stroke: var(--color-wash-leaf);
+    fill: var(--growth-bloom, var(--color-clay));
+    stroke: var(--growth-ground, var(--color-wash-leaf));
     stroke-width: 0.6;
   }
 
   @media (prefers-reduced-motion: no-preference) {
     :global(.reveal--wait) .growth__stem {
-      stroke-dasharray: 100;
-      stroke-dashoffset: 100;
+      /* The gap overshoots the line, or its round cap shows as a dot. */
+      stroke-dasharray: 100 110;
+      stroke-dashoffset: 105;
     }
 
-    :global(.reveal--wait) .growth__leaves,
-    :global(.reveal--wait) .growth__flowers {
-      opacity: 0;
+    /* Each one opens from its own stalk (the origin of its drawing). */
+    :global(.reveal--wait) .growth__opens {
+      scale: 0;
     }
 
     :global(.reveal--wait.is-in) .growth__stem {
       animation: growth-stem 1.1s var(--ease-out) calc(var(--i, 0) * 0.15s) forwards;
     }
 
-    :global(.reveal--wait.is-in) .growth__leaves,
-    :global(.reveal--wait.is-in) .growth__flowers {
-      animation: growth-open 0.5s var(--ease-out) calc(0.6s + var(--i, 0) * 0.15s) forwards;
+    :global(.reveal--wait.is-in) .growth__opens {
+      animation: growth-open 0.6s var(--ease-out) calc(var(--at) + var(--i, 0) * 0.15s) forwards;
     }
   }
 
@@ -115,7 +121,7 @@ const PETAL = 'M0 0 C-4 -4 -4 -11 1 -15 C3 -10 4 -4 0 0 Z';
 
   @keyframes growth-open {
     to {
-      opacity: 1;
+      scale: 1;
     }
   }
 </style>

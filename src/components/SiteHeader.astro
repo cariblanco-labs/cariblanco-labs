@@ -573,7 +573,7 @@ const pages = primaryNav(locale).filter((item) => item.href !== contact);
     }
 
     .site-menu:popover-open :global(.site-menu__cariblanco) {
-      animation: menu-peek 0.6s cubic-bezier(0.3, 1.4, 0.5, 1) 0.45s both;
+      animation: menu-peek 0.6s var(--ease-out) 0.45s both;
     }
 
     /* Links rise in one after another, each under a rule that draws across. */

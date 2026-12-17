@@ -13,7 +13,7 @@ const stages = [0, 1, 2, 3] as const;
 
 <section class="section home-process" aria-labelledby="home-process-title">
   <div class="container">
-    <header class="home-process__head reveal">
+    <header class="home-process__head">
       <Plate label={t.homeProcess.label} />
       <h2 id="home-process-title">{t.homeProcess.title}</h2>
       <p>{t.homeProcess.intro}</p>
@@ -21,7 +21,7 @@ const stages = [0, 1, 2, 3] as const;
 
     <ol class="home-process__steps" role="list">
       {t.homeProcess.steps.map((step, index) => (
-        <li class="home-process__step reveal" style={`--i:${index}`}>
+        <li class="home-process__step reveal reveal--still" style={`--i:${index}`}>
           <div class="home-process__plant"><GrowthStage stage={stages[index] ?? 3} /></div>
           <h3>{step.title}</h3>
           <p>{step.text}</p>
@@ -29,7 +29,7 @@ const stages = [0, 1, 2, 3] as const;
       ))}
     </ol>
 
-    <div class="home-process__footer reveal">
+    <div class="home-process__footer">
       <p>{t.homeProcess.closing}</p>
       <a href={path(routes.contacto)}>
         {t.homeProcess.cta}<span aria-hidden="true">→</span>
@@ -70,6 +70,7 @@ const stages = [0, 1, 2, 3] as const;
     max-width: 38ch;
     color: var(--color-text-soft);
     font-size: var(--text-md);
+    line-height: var(--leading-lead);
   }
 
   .home-process__steps {
@@ -92,8 +93,8 @@ const stages = [0, 1, 2, 3] as const;
 
   .home-process__step h3 {
     margin-bottom: var(--space-3);
-    font-size: var(--text-xl);
-    line-height: 1.15;
+    font-size: var(--text-lg);
+    line-height: 1.2;
   }
 
   .home-process__step > p {
@@ -172,7 +173,7 @@ const stages = [0, 1, 2, 3] as const;
     .home-process__step {
       display: grid;
       grid-template-columns: 5rem minmax(0, 1fr);
-      grid-template-rows: 1fr auto;
+      grid-template-rows: auto 1fr;
       column-gap: var(--space-4);
       padding-right: 0;
       padding-bottom: var(--space-5);

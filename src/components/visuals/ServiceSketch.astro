@@ -389,10 +389,10 @@ const [gx, gy, grx, gry] = art.ground;
       animation: sketch-bud 0.35s var(--ease-out) 1.05s forwards;
     }
 
-    /* The cariblanco arrives last, with a small hop. */
+    /* The cariblanco arrives last, rising into place. */
     .sketch :global(.plan__monkey) {
       opacity: 0;
-      animation: sketch-monkey 0.5s cubic-bezier(0.3, 1.4, 0.5, 1) 1.2s forwards;
+      animation: sketch-monkey 0.5s var(--ease-out) 1.2s forwards;
     }
 
     /* Below the fold the motion script holds the drawing until it is seen. */

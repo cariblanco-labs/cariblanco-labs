@@ -133,10 +133,17 @@ const glyph = glyphs[name];
 
   @media (prefers-reduced-motion: no-preference) {
     .glyph--draw .glyph__line {
-      stroke-dasharray: 100;
-      stroke-dashoffset: 100;
+      /* The gap overshoots the line, or its round cap shows as a dot. */
+      stroke-dasharray: 100 110;
+      stroke-dashoffset: 105;
       animation: glyph-draw 0.7s var(--ease-out) forwards;
       animation-delay: calc(var(--glyph-delay, 0s) + var(--glyph-step, 0) * 0.12s);
+    }
+
+    /* The fill waits for its outline. */
+    .glyph--draw .glyph__leaf {
+      fill-opacity: 0;
+      animation-name: glyph-draw, glyph-fill;
     }
 
     /* Below the fold the motion script holds the drawing until it is seen. */
@@ -148,6 +155,12 @@ const glyph = glyphs[name];
   @keyframes glyph-draw {
     to {
       stroke-dashoffset: 0;
+    }
+  }
+
+  @keyframes glyph-fill {
+    to {
+      fill-opacity: 1;
     }
   }
 </style>
