@@ -1,6 +1,6 @@
 ---
 /**
- * About page, part 3: the four commitments, as field-guide cards.
+ * About page, part 3: the four commitments, as the clauses of one sheet.
  */
 import LineGlyph, { type GlyphName } from '@/components/visuals/LineGlyph.astro';
 import { useI18n } from '@/i18n';
@@ -19,33 +19,20 @@ const principles = about.principles.map((item, index) => ({
     <p class="eyebrow">{about.principlesLabel}</p>
     <h2 id="story-terms-title">{about.principlesTitle}</h2>
 
-    <ol class="story-terms__grid">
+    <ul class="story-terms__sheet">
       {principles.map((item, index) => (
-        <li class="story-card reveal" style={`--i:${index}`}>
-          <div class="story-card__head">
-            <LineGlyph name={item.glyph} class="glyph--draw story-card__glyph" delay={0.2} />
-          </div>
+        <li class="clause reveal" style={`--i:${index}`}>
+          <LineGlyph name={item.glyph} class="glyph--draw clause__glyph" delay={0.2} />
           <h3>{item.title}</h3>
           <p>{item.text}</p>
         </li>
       ))}
-    </ol>
+    </ul>
   </div>
 </section>
 
 <style>
-  .story__copy h2,
-  .story-terms h2 {
-    font-size: var(--text-2xl);
-    line-height: var(--leading-snug);
-  }
-
-  .story__copy h2,
-  .story-terms h2 {
-    max-width: 22ch;
-  }
-
-  /* ---- Commitments: four field-guide cards ---- */
+  /* ---- Commitments: one agreement, four clauses ---- */
   .story-terms {
     padding-top: var(--space-section-gap);
     /* The face wash: this band is about people and what they agree. */
@@ -57,70 +44,59 @@ const principles = about.principles.map((item, index) => ({
     margin-bottom: var(--space-4);
   }
 
-  .story-terms__grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--col-gap);
-    margin-top: var(--space-7);
+  .story-terms h2 {
+    max-width: 22ch;
+    font-size: var(--text-3xl);
+    line-height: var(--leading-tight);
   }
 
-  .story-card {
-    display: grid;
-    align-content: start;
-    gap: var(--space-3);
-    padding: var(--space-inset-lg);
+  .story-terms__sheet {
+    margin-top: var(--space-7);
+    padding-inline: var(--space-inset-lg);
     background: var(--color-surface);
     border: 1px solid var(--color-rule-strong);
     border-radius: var(--radius-lg);
-    transition:
-      transform var(--duration-base) var(--ease-out),
-      border-color var(--duration-fast) var(--ease-out);
   }
 
-  .story-card:hover {
-    transform: translateY(-4px);
-    border-color: var(--color-moss-700);
+  .clause {
+    display: grid;
+    grid-template-columns: 3rem minmax(0, 1fr) minmax(0, 1.4fr);
+    column-gap: var(--space-6);
+    align-items: center;
+    padding-block: var(--space-inset-lg);
   }
 
-  .story-card__head {
-    display: flex;
-    align-items: start;
-    justify-content: space-between;
-    margin-bottom: var(--space-3);
+  .clause + .clause {
+    border-top: 1px solid var(--color-rule);
   }
 
-  .story-card :global(.story-card__glyph) {
-    --glyph-size: 3.25rem;
-    transition: transform var(--duration-base) var(--ease-out);
+  .clause h3 {
+    font-size: var(--text-xl);
+    line-height: 1.15;
   }
 
-  .story-card:hover :global(.story-card__glyph) {
-    transform: rotate(-6deg) scale(1.06);
-  }
-
-  .story-card h3 {
-    font-size: var(--text-lg);
-    line-height: 1.2;
-  }
-
-  .story-card p {
-    max-width: 40ch;
-    font-size: var(--text-base);
+  .clause p {
+    max-width: 52ch;
     color: var(--color-text-soft);
   }
 
-  /* Two by two from tablet up; one column on phones. */
-  @media (max-width: 599px) {
-    .story-terms__grid {
-      grid-template-columns: minmax(0, 1fr);
+  /* Phones: the text goes under its title, beside the drawing. */
+  @media (max-width: 699px) {
+    .story-terms__sheet {
       margin-top: var(--space-6);
     }
-  }
 
-  @media (prefers-reduced-motion: no-preference) {
-    /* The cards arrive with the site-wide reveal, a beat apart. */
-    .story-card.reveal--wait.is-in {
-      animation-delay: calc(var(--i, 0) * 0.12s);
+    .clause {
+      grid-template-columns: 2.5rem minmax(0, 1fr);
+      gap: var(--space-2) var(--space-4);
+    }
+
+    .clause :global(.clause__glyph) {
+      --glyph-size: 2.5rem;
+    }
+
+    .clause p {
+      grid-column: 2;
     }
   }
 </style>

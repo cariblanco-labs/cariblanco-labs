@@ -1,8 +1,7 @@
 ---
 /**
  * The promise as the headline, one supporting line, one primary action, on
- * moss. Behind it, a contour survey under a drafting grid; beside it, the
- * root network that maps the services, one root each. A strip with the
+ * moss. Behind it, a contour survey; beside it, the root network that maps the services, one root each. A strip with the
  * place closes the hero, and along its top runs a branch where a troop of
  * cariblancos lives: a mother turning over a leaf with her young one, one
  * hanging underneath that leaps further along as the page opens, one
@@ -14,7 +13,6 @@ import Cariblanco from '@/components/visuals/Cariblanco.astro';
 import RootField from '@/components/visuals/RootField.astro';
 import Vine from '@/components/visuals/Vine.astro';
 import { ropeBottom, ropeY, type RopeShape } from '@/lib/vine';
-import TechGrid from '@/components/visuals/TechGrid.astro';
 import { getServices } from '@/data/services';
 import { whatsappUrl } from '@/data/site';
 import { routes, useI18n } from '@/i18n';
@@ -48,7 +46,6 @@ const tribeStyle = [
   <div class="hero__terrain" aria-hidden="true">
     <Contours preset="hero" />
   </div>
-  <TechGrid focus="72% 42%" />
 
   <div class="container hero__layout">
     <div class="hero__copy">
@@ -169,11 +166,7 @@ const tribeStyle = [
     /* The branch is the top rule; room above it for the troop to sit, and
        below it for tails and the one hanging under it. */
     padding-block: 2.4rem clamp(4.25rem, 5.6vw, 5.25rem);
-    font-family: var(--font-mono);
-    font-size: var(--text-xs);
-    font-weight: 400;
-    letter-spacing: var(--tracking-mono);
-    text-transform: uppercase;
+    font-size: var(--text-sm);
     color: var(--color-dark-text-faint);
   }
 

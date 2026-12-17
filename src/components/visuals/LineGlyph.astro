@@ -8,7 +8,9 @@
  * The lines grow once when that block is seen; reduced motion, or no
  * motion script, shows them finished.
  */
-export type GlyphName = 'key' | 'square' | 'ledger' | 'megaphone';
+export type GlyphName =
+  | 'key' | 'square' | 'ledger' | 'megaphone'
+  | 'site' | 'tag' | 'stamps' | 'video' | 'booking';
 
 interface Props {
   name: GlyphName;
@@ -19,8 +21,9 @@ interface Props {
 
 const { name, class: className, delay = 0 } = Astro.props;
 
-/** Line work first, then the one accent mark (drawn last, in clay). */
-const glyphs: Record<GlyphName, { lines: string[]; accent?: string }> = {
+/** A leaf-filled shape under the line work, if any, then the lines, then the
+    one accent mark (drawn last, in clay). */
+const glyphs: Record<GlyphName, { leaf?: string; lines: string[]; accent?: string }> = {
   // A key: In your name.
   key: {
     lines: ['M5 24 A8.5 8.5 0 1 0 22 24 A8.5 8.5 0 1 0 5 24', 'M22 24 H43', 'M37 24 V31', 'M42 24 V29'],
@@ -46,6 +49,42 @@ const glyphs: Record<GlyphName, { lines: string[]; accent?: string }> = {
     lines: ['M7 20 V29 H14 L29 37 V12 L14 20 Z', 'M14 20 V29', 'M34 19 C 36.5 21.5 36.5 27.5 34 30'],
     accent: 'M38.5 15 C 43 19.5 43 29.5 38.5 34',
   },
+  // A page and a map pin: website and Google Business Profile.
+  site: {
+    leaf: 'M33 45 C27 38 23.5 33.5 23.5 28.5 A9.5 9.5 0 0 1 42.5 28.5 C42.5 33.5 39 38 33 45 Z',
+    lines: ['M22 35 H5 V7 H35 V16', 'M5 14 H35', 'M10 21 H20', 'M10 27 H18'],
+    accent: 'M29.8 28.5 A3.2 3.2 0 1 0 36.2 28.5 A3.2 3.2 0 1 0 29.8 28.5',
+  },
+  // A tag to tap, and the star it asks for: the review NFC tag.
+  tag: {
+    leaf: 'M8 8 H26 A3 3 0 0 1 29 11 V39 A3 3 0 0 1 26 42 H8 A3 3 0 0 1 5 39 V11 A3 3 0 0 1 8 8 Z',
+    lines: ['M34 19 A9 9 0 0 1 34 31', 'M39 14 A16 16 0 0 1 39 36'],
+    accent: 'M17 19 L18.8 23 L23.2 23.4 L19.9 26.3 L20.9 30.6 L17 28.3 L13.1 30.6 L14.1 26.3 L10.8 23.4 L15.2 23 Z',
+  },
+  // A card with places to stamp: the loyalty card.
+  stamps: {
+    leaf: 'M6 10 H42 A3 3 0 0 1 45 13 V36 A3 3 0 0 1 42 39 H6 A3 3 0 0 1 3 36 V13 A3 3 0 0 1 6 10 Z',
+    lines: [
+      'M9.5 19 A3.5 3.5 0 1 0 16.5 19 A3.5 3.5 0 1 0 9.5 19',
+      'M20.5 19 A3.5 3.5 0 1 0 27.5 19 A3.5 3.5 0 1 0 20.5 19',
+      'M31.5 19 A3.5 3.5 0 1 0 38.5 19 A3.5 3.5 0 1 0 31.5 19',
+      'M9.5 30 A3.5 3.5 0 1 0 16.5 30 A3.5 3.5 0 1 0 9.5 30',
+      'M20.5 30 A3.5 3.5 0 1 0 27.5 30 A3.5 3.5 0 1 0 20.5 30',
+    ],
+    accent: 'M31.5 30 A3.5 3.5 0 1 0 38.5 30 A3.5 3.5 0 1 0 31.5 30',
+  },
+  // A video on the phone: short marketing videos.
+  video: {
+    leaf: 'M15 3 H33 A4 4 0 0 1 37 7 V41 A4 4 0 0 1 33 45 H15 A4 4 0 0 1 11 41 V7 A4 4 0 0 1 15 3 Z',
+    lines: ['M21 8 H27', 'M17 38 H31'],
+    accent: 'M20.5 17 L30 23 L20.5 29 Z',
+  },
+  // A calendar with a day taken: bookings and sales online.
+  booking: {
+    leaf: 'M8 9 H40 A3 3 0 0 1 43 12 V40 A3 3 0 0 1 40 43 H8 A3 3 0 0 1 5 40 V12 A3 3 0 0 1 8 9 Z',
+    lines: ['M5 18 H43', 'M15 5 V12', 'M33 5 V12', 'M12 26 H17', 'M12 34 H17', 'M22 26 H27'],
+    accent: 'M25 34 L29 38 L37 28',
+  },
 };
 
 const glyph = glyphs[name];
@@ -59,6 +98,7 @@ const glyph = glyphs[name];
   focusable="false"
   style={`--glyph-delay:${delay}s`}
 >
+  {glyph.leaf && <path class="glyph__line glyph__leaf" pathLength="100" d={glyph.leaf} style="--glyph-step:0" />}
   {glyph.lines.map((d, index) => (
     <path class="glyph__line" pathLength="100" d={d} style={`--glyph-step:${index}`} />
   ))}
@@ -74,12 +114,17 @@ const glyph = glyphs[name];
     overflow: visible;
   }
 
+  /* No non-scaling-stroke: Chrome then ignores pathLength, and a glyph drawn
+     larger than its viewBox never closes its lines (see Vine.astro). */
   .glyph__line {
     stroke: currentColor;
     stroke-width: var(--glyph-stroke, 1.5);
     stroke-linecap: round;
     stroke-linejoin: round;
-    vector-effect: non-scaling-stroke;
+  }
+
+  .glyph__leaf {
+    fill: var(--glyph-leaf, var(--color-lichen-100));
   }
 
   .glyph__accent {

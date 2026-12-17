@@ -192,17 +192,14 @@ main > .section--page:first-of-type {
   display: flex;
   align-items: center;
   gap: var(--space-3);
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
-  font-weight: 500;
-  letter-spacing: var(--tracking-mono);
-  text-transform: uppercase;
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  line-height: 1.4;
   color: var(--color-text-muted);
 }
 
 .eyebrow__num {
   color: var(--color-primary);
-  letter-spacing: 0.08em;
   font-variant-numeric: tabular-nums;
 }
 
@@ -273,13 +270,11 @@ main > .section--page:first-of-type {
   top: var(--space-2);
 }
 
-/* ---------- Shared label style (small caps heading inside components) ---------- */
+/* ---------- Shared label style (names a field or a group inside components) ---------- */
 .label {
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
-  font-weight: 500;
-  letter-spacing: var(--tracking-mono);
-  text-transform: uppercase;
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  line-height: 1.4;
   color: var(--color-text-muted);
 }
 
