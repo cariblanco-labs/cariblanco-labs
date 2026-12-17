@@ -1,15 +1,27 @@
 ---
 /**
- * The offer: what it does, the promise, then the plan (the base, and the
+ * The offer: what it does, the promise and its four pillars (outcome,
+ * certainty, time, effort: Hormozi's value equation), then the plan (the base, and the
  * modules that add to it) and the launch.
  */
 import Plate from '@/components/ui/Plate.astro';
 import Button from '@/components/ui/Button.astro';
+import Cariblanco from '@/components/visuals/Cariblanco.astro';
 import GrowthStage from '@/components/visuals/GrowthStage.astro';
 import { routes, useI18n } from '@/i18n';
 
 const { t, path } = useI18n(Astro);
 const offer = t.grandSlam;
+
+/** One cariblanco per pillar, same order as `grandSlam.pillars`: it reaches
+    for the result, holds on to something solid, is on its way, and rests. */
+const pillarMonkeys = [
+  { pose: 'leap', look: true },
+  { pose: 'sit', hold: 'stone' },
+  { pose: 'walk', stride: true },
+  { pose: 'sit', hold: 'leaf', curious: true },
+] as const;
+const pillars = offer.pillars.map((item, index) => ({ ...item, monkey: pillarMonkeys[index % pillarMonkeys.length]! }));
 
 ---
 
@@ -25,6 +37,19 @@ const offer = t.grandSlam;
       <p class="label">{offer.promiseLabel}</p>
       <p>{offer.promise}</p>
     </div>
+
+    <ol class="pitch">
+      {pillars.map(({ label, title, text, monkey }) => (
+        <li class="pitch__item">
+          <div class={`pitch__perch pitch__perch--${monkey.pose}`} aria-hidden="true">
+            <Cariblanco {...monkey} vine={false} class="pitch__monkey" />
+          </div>
+          <p class="label">{label}</p>
+          <h3>{title}</h3>
+          <p>{text}</p>
+        </li>
+      ))}
+    </ol>
 
     <div class="offer__package">
       <header class="offer__package-head">
@@ -130,6 +155,55 @@ const offer = t.grandSlam;
 
   .offer__package {
     margin-top: var(--space-section);
+  }
+
+  /* ---- The pitch: four pillars, a cariblanco on each ---- */
+  .pitch {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-7) var(--col-gap);
+    margin: var(--space-7) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .pitch__perch {
+    display: flex;
+    align-items: flex-end;
+    height: 8rem;
+    margin-bottom: var(--space-5);
+    border-bottom: 1px solid var(--color-rule-strong);
+  }
+
+  .pitch__perch :global(.pitch__monkey) {
+    width: auto;
+    height: 7.25rem;
+    margin-left: var(--space-2);
+  }
+
+  .pitch__perch--walk :global(.pitch__monkey) {
+    height: 4.6rem;
+  }
+
+  .pitch__perch--leap :global(.pitch__monkey) {
+    height: 6.25rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .pitch__item .label {
+    margin-bottom: var(--space-2);
+  }
+
+  .pitch__item h3 {
+    font-size: var(--text-xl);
+    line-height: 1.15;
+    letter-spacing: var(--tracking-display);
+  }
+
+  .pitch__item p:last-child {
+    max-width: 34ch;
+    margin-top: var(--space-3);
+    color: var(--color-text-soft);
   }
 
   /* ---- The package ---- */
@@ -276,6 +350,10 @@ const offer = t.grandSlam;
     .offer__modules li {
       grid-template-columns: minmax(0, 1fr);
     }
+
+    .pitch {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
   }
 
   @media (max-width: 700px) {
@@ -301,6 +379,16 @@ const offer = t.grandSlam;
     .offer__package-grid,
     .offer__launch {
       grid-template-columns: minmax(0, 1fr);
+    }
+
+    .pitch {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-6);
+    }
+
+    .pitch__perch {
+      height: 6.5rem;
+      margin-bottom: var(--space-4);
     }
 
     /* Stacked, the list leaves no room to fill. */

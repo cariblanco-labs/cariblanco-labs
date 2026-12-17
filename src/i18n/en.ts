@@ -108,9 +108,15 @@ export const en = {
   grandSlam: {
     eyebrow: 'Business on autopilot',
     title: 'Get found, booked and chosen again.',
-    text: 'We bring your digital presence into one simple system. We write, configure and connect everything; you only approve.',
+    text: 'One team for your website, reviews, bookings and regulars, built for the age of artificial intelligence.',
     promiseLabel: 'The offer',
-    promise: 'A modern digital presence and an easier way to collect reviews.',
+    promise: 'Your customers now ask Google and AI assistants where to go. We make your business the answer.',
+    pillars: [
+      { label: 'The outcome', title: 'Recommended by AI', text: 'A clear website, an up-to-date Google profile and real reviews: what Google and AI assistants read before they recommend a business.' },
+      { label: 'The certainty', title: 'Everything in writing', text: 'Before we start, you get the scope and the timing in writing. Then you see real progress.' },
+      { label: 'The time', title: 'Ready in 14 days', text: 'Your website and modules working in two weeks, not months.' },
+      { label: 'Your effort', title: 'You only approve', text: 'We write, configure and connect. You never touch anything technical.' },
+    ],
     packageLabel: 'How your plan is built',
     packageTitle: 'One base plan. Modules for what your business needs.',
     coreLabel: 'Base plan',
@@ -123,8 +129,8 @@ export const en = {
       { name: 'Marketing videos', text: 'Short videos every month for your social media. For restaurants, hotels and gyms.' },
     ],
     setupLabel: 'Launch',
-    setupTitle: 'Ready in 14 days.',
-    setupText: 'We use one clear structure: initial setup plus monthly care. Care covers hosting and ongoing maintenance.',
+    setupTitle: 'Initial setup, then monthly care.',
+    setupText: 'One clear structure: an initial setup, then a monthly plan that covers hosting and maintenance.',
   },
   positioning: {
     eyebrow: 'Where we start',

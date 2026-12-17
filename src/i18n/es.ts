@@ -108,9 +108,16 @@ export const es = {
   grandSlam: {
     eyebrow: 'Negocio en piloto automático',
     title: 'Que lo encuentren, le reserven y lo vuelvan a elegir.',
-    text: 'Centralizamos su presencia digital en un sistema sencillo. Nosotros escribimos, configuramos y conectamos todo; usted solo aprueba.',
+    text: 'Un solo equipo para su sitio, sus reseñas, sus reservas y sus clientes frecuentes, pensado para la era de la inteligencia artificial.',
     promiseLabel: 'La oferta',
-    promise: 'Presencia digital moderna y reseñas más fáciles de recibir.',
+    promise: 'Hoy sus clientes le preguntan a Google y a la IA dónde ir. Hacemos que su negocio sea la respuesta.',
+    /** The four parts of the offer's value, each with its cariblanco. */
+    pillars: [
+      { label: 'El resultado', title: 'Que la IA lo recomiende', text: 'Un sitio claro, su perfil de Google al día y reseñas reales: lo que Google y los asistentes de IA leen antes de recomendar un negocio.' },
+      { label: 'La certeza', title: 'Todo por escrito', text: 'Antes de empezar recibe el alcance y los tiempos por escrito. Después ve avances reales.' },
+      { label: 'El tiempo', title: 'Listo en 14 días', text: 'Su sitio y sus módulos funcionando en dos semanas, no en meses.' },
+      { label: 'Su esfuerzo', title: 'Usted solo aprueba', text: 'Nosotros escribimos, configuramos y conectamos. Usted no toca nada técnico.' },
+    ],
     packageLabel: 'Cómo se arma su plan',
     packageTitle: 'Un plan base. Módulos según lo que necesite su negocio.',
     coreLabel: 'Plan base',
@@ -123,8 +130,8 @@ export const es = {
       { name: 'Videos de marketing', text: 'Videos cortos cada mes para sus redes. Para restaurantes, hoteles y gimnasios.' },
     ],
     setupLabel: 'Puesta en marcha',
-    setupTitle: 'Todo listo en 14 días.',
-    setupText: 'Trabajamos con una sola estructura: configuración inicial más cuidado mensual. El cuidado incluye el alojamiento y el mantenimiento.',
+    setupTitle: 'Configuración inicial y cuidado mensual.',
+    setupText: 'Una sola estructura: una configuración inicial y luego un plan mensual que incluye el alojamiento y el mantenimiento.',
   },
   positioning: {
     eyebrow: 'El punto de partida',
