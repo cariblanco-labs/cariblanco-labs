@@ -127,7 +127,7 @@ strong {
 
 .section--wash {
   position: relative;
-  background-color: var(--color-wash-leaf);
+  background-color: var(--color-band);
   border-block: 1px solid var(--color-rule);
 }
 

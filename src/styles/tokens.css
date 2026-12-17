@@ -5,6 +5,18 @@
    ========================================================================== */
 
 :root {
+  /* ---- The palette: white and leaf ----
+     Seven roles. Anything else on the page is the cariblanco's own colours
+     in the drawings (fur, hood, face, leaf), never a ground.
+       Ground   #ffffff  white: every light section
+       Band     #d3e07f  young leaf: the one coloured field, for alternate sections
+       Surface  #f2f7f3  a breath of green: cards, panels, the header
+       Ink      #171b12  text, in three strengths (ink, soft, muted)
+       Deep     #181c12  hero, footer and dark panels; #252c18, one step
+                         lighter, for the closing band and the launch panel
+       Accent   #c5d063  lichen: the action on Deep
+       Signal   #a8442a  poró: small emphasis only, never a ground */
+
   /* ---- Colour: primitives ----
      The cariblanco in its forest. The page is plain white, so the
      colour is all in the drawings and the bands; sheets are a breath of
@@ -43,8 +55,8 @@
   --color-surface: var(--color-paper);
   --color-wash: var(--color-mist-100);
   --color-wash-leaf: var(--color-lichen-100);
-  /* Blush for whole bands; muted text stays above 4.5:1 on it. */
-  --color-wash-face: #fbd9cd;
+  /* Alternate sections; one colour per palette. */
+  --color-band: var(--color-lichen-100);
   --color-text: var(--color-ink);
   --color-text-soft: var(--color-soft-700);
   --color-text-muted: var(--color-muted-500);
