@@ -108,9 +108,9 @@ export const es = {
   grandSlam: {
     eyebrow: 'Negocio en piloto automático',
     title: 'Que lo encuentren, le reserven y lo vuelvan a elegir.',
-    text: 'Un solo equipo para su sitio, sus reseñas, sus reservas y sus clientes frecuentes, pensado para la era de la inteligencia artificial.',
+    text: 'Un solo equipo para su sitio, sus reseñas, sus reservas y sus clientes frecuentes.',
     promiseLabel: 'La oferta',
-    promise: 'Hoy sus clientes le preguntan a Google y a la IA dónde ir. Hacemos que su negocio sea la respuesta.',
+    promise: 'Nos encargamos de que su negocio prospere en la era de la inteligencia artificial, con soluciones integrales que le atraen más clientes.',
     /** The four parts of the offer's value, each with its cariblanco. */
     pillars: [
       { label: 'El resultado', title: 'Que la IA lo recomiende', text: 'Un sitio claro, su perfil de Google al día y reseñas reales: lo que Google y los asistentes de IA leen antes de recomendar un negocio.' },

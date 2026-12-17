@@ -108,9 +108,9 @@ export const en = {
   grandSlam: {
     eyebrow: 'Business on autopilot',
     title: 'Get found, booked and chosen again.',
-    text: 'One team for your website, reviews, bookings and regulars, built for the age of artificial intelligence.',
+    text: 'One team for your website, reviews, bookings and regulars.',
     promiseLabel: 'The offer',
-    promise: 'Your customers now ask Google and AI assistants where to go. We make your business the answer.',
+    promise: 'We make sure your business thrives in the age of artificial intelligence, with end-to-end solutions that bring you more customers.',
     pillars: [
       { label: 'The outcome', title: 'Recommended by AI', text: 'A clear website, an up-to-date Google profile and real reviews: what Google and AI assistants read before they recommend a business.' },
       { label: 'The certainty', title: 'Everything in writing', text: 'Before we start, you get the scope and the timing in writing. Then you see real progress.' },
