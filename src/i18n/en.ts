@@ -101,7 +101,7 @@ export const en = {
     /** One sentence in two parts: `titleEm` is the accent, on its own line. */
     title: 'We transform your business for a new era of',
     titleEm: 'artificial intelligence',
-    lede: 'A boutique, AI-native consultancy based in Costa Rica. We give every business a premium, hands-on service.',
+    lede: 'We are an AI-native consultancy based in Costa Rica. We provide a premium, hands-on service to help your business grow.',
     startConversation: "Let's talk",
     writeWhatsApp: "Let's talk",
   },

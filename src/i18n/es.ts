@@ -101,7 +101,7 @@ export const es = {
     /** One sentence in two parts: `titleEm` is the accent, on its own line. */
     title: 'Transformamos su negocio para una nueva era de',
     titleEm: 'inteligencia artificial',
-    lede: 'Una consultora boutique nativa en IA, con sede en Costa Rica. Damos a cada negocio un servicio premium y de cerca.',
+    lede: 'Somos una consultora nativa en IA con sede en Costa Rica. Brindamos un servicio premium y cercano para que su negocio crezca.',
     startConversation: 'Conversemos',
     writeWhatsApp: 'Conversemos',
   },
