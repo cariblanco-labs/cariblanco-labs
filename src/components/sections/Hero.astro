@@ -158,7 +158,6 @@ const tribeStyle = [
     font-size: var(--text-lg);
     line-height: 1.4;
     color: var(--color-dark-text-muted);
-    text-wrap: pretty;
   }
 
   .hero__actions {
@@ -427,6 +426,8 @@ const tribeStyle = [
       grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
       column-gap: var(--space-6);
       align-items: center;
+      /* The button ends right over the mother: more room for her head. */
+      padding-bottom: calc(var(--space-section-gap) + var(--space-7));
     }
 
     .hero__title {

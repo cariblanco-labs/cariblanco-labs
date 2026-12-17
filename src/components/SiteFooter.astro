@@ -132,6 +132,11 @@ const nav = primaryNav(locale);
     color: var(--color-dark-text-faint);
   }
 
+  /* Level with the underlined link beside it, too. */
+  .site-footer__legal > span {
+    padding-bottom: 2px;
+  }
+
   .site-footer__legal :global(.lang-switch) {
     border-color: rgb(255 255 255 / 0.12);
     background: rgb(255 255 255 / 0.04);
@@ -229,6 +234,14 @@ const nav = primaryNav(locale);
     .site-footer__legal > span {
       order: 1;
       flex-basis: 100%;
+    }
+
+    /* From the text's left edge, so the cariblanco stands beside the name
+       and not on its last letter. */
+    .site-footer__giant {
+      margin-left: var(--gutter);
+      font-size: 15vw;
+      text-align: left;
     }
   }
 </style>

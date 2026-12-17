@@ -31,6 +31,8 @@ body {
   font-feature-settings: 'kern' 1, 'liga' 1;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+  /* No word left alone on a paragraph's last line. Titles balance instead. */
+  text-wrap: pretty;
 }
 
 img,

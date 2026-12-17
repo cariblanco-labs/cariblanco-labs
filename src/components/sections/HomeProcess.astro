@@ -42,27 +42,29 @@ const { t, path } = useI18n(Astro);
       var(--color-wash-leaf);
   }
 
+  /* Set like the offer's: the text starts on the closing band's column and
+     ends on the title's last line. */
   .home-process__head {
     display: grid;
     grid-template-columns: repeat(12, minmax(0, 1fr));
     gap: var(--space-4) var(--col-gap);
-    align-items: end;
+    align-items: last baseline;
   }
 
   .home-process__head :global(.plate) {
     grid-column: 1 / -1;
+    margin-bottom: var(--space-2);
   }
 
   .home-process__head h2 {
     grid-column: 1 / 8;
-    max-width: 16ch;
+    max-width: 22ch;
     font-size: var(--text-3xl);
     line-height: var(--leading-tight);
   }
 
   .home-process__head > p {
     grid-column: 8 / -1;
-    justify-self: end;
     max-width: 38ch;
     color: var(--color-text-soft);
     font-size: var(--text-md);
@@ -75,23 +77,33 @@ const { t, path } = useI18n(Astro);
     margin-top: var(--space-7);
   }
 
+  /* Number, title and text are rows shared by the cards beside each other:
+     the titles end, and the texts start, on the same line. */
   .home-process__step {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    min-height: 15rem;
+    display: grid;
+    grid-row: span 3;
+    grid-template-rows: subgrid;
+    row-gap: 0;
     padding: var(--space-5);
-    border: 1px solid rgb(23 27 18 / 0.12);
+    border: 1px solid var(--color-rule);
     border-radius: var(--radius-lg);
     background: rgb(246 243 232 / 0.78);
     transition:
       translate var(--duration-base) var(--ease-out),
+      border-color var(--duration-fast) var(--ease-out),
       box-shadow var(--duration-base) var(--ease-out);
   }
 
   .home-process__step:hover {
-    translate: 0 -3px;
-    box-shadow: 0 1rem 2rem rgb(24 28 18 / 0.08);
+    border-color: rgb(59 69 39 / 0.3);
+    box-shadow: 0 1.25rem 2.5rem rgb(24 28 18 / 0.09);
+  }
+
+  /* Only under a real pointer: a tap would leave the card raised. */
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .home-process__step:hover {
+      translate: 0 -4px;
+    }
   }
 
   .home-process__number {
@@ -102,6 +114,7 @@ const { t, path } = useI18n(Astro);
   }
 
   .home-process__step h3 {
+    align-self: end;
     margin-bottom: var(--space-3);
     font-size: var(--text-xl);
     line-height: 1.15;
@@ -115,18 +128,18 @@ const { t, path } = useI18n(Astro);
   .home-process__footer {
     display: flex;
     justify-content: space-between;
-    align-items: center;
+    align-items: baseline;
     gap: var(--space-5);
     margin-top: var(--space-6);
   }
 
   .home-process__footer > p {
-    max-width: 42ch;
     color: var(--color-text-soft);
     font-size: var(--text-sm);
   }
 
   .home-process__footer a {
+    position: relative;
     display: inline-flex;
     align-items: center;
     gap: var(--space-3);
@@ -135,6 +148,18 @@ const { t, path } = useI18n(Astro);
     color: var(--color-primary-strong);
     font-weight: var(--weight-medium);
     white-space: nowrap;
+  }
+
+  /* Tall enough for a thumb, with the rule still under the words. */
+  .home-process__footer a::before {
+    content: '';
+    position: absolute;
+    inset: -0.4rem 0;
+  }
+
+  /* Room inside the ring for the arrow's step to the right. */
+  .home-process__footer a:focus-visible {
+    outline-offset: 6px;
   }
 
   .home-process__footer a span {
@@ -150,10 +175,6 @@ const { t, path } = useI18n(Astro);
     .home-process__steps {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
-
-    .home-process__step {
-      min-height: 13rem;
-    }
   }
 
   @media (max-width: 700px) {
@@ -164,16 +185,11 @@ const { t, path } = useI18n(Astro);
     .home-process__head h2,
     .home-process__head > p {
       grid-column: 1;
-      justify-self: start;
     }
 
     .home-process__steps {
       grid-template-columns: minmax(0, 1fr);
       margin-top: var(--space-6);
-    }
-
-    .home-process__step {
-      min-height: 0;
     }
 
     .home-process__number {
