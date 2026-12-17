@@ -98,9 +98,10 @@ export const en = {
   },
   hero: {
     place: 'Costa Rica',
-    title: 'We transform your business for a new era of',
-    titleEm: 'artificial intelligence.',
-    lede: 'A studio based in Costa Rica, with the mission of delivering modern digital infrastructure to businesses.',
+    /** The services, one phrase each, so a name is not split between lines. */
+    title: ['Webpages,', 'loyalty cards,', 'reservations,', 'e-commerce,', 'and marketing'],
+    titleEm: 'for your business.',
+    lede: 'We are a studio in Costa Rica. Take one service or several; everything stays in your name.',
     startConversation: "Let's talk",
     writeWhatsApp: "Let's talk",
   },
@@ -212,7 +213,6 @@ export const en = {
     title: 'The next step is a conversation.',
     text: 'We talk about your operation. If we continue, the proposal is in writing.',
     goContact: 'Go to contact',
-    otherContact: 'Other ways to reach us',
     writeWhatsApp: 'Write to us on WhatsApp',
   },
   services: {
@@ -326,8 +326,6 @@ export const en = {
     statement: 'We talk, we put the scope in writing, and you see real progress.',
     statementMore:
       'We prefer a few tools, well connected, made to last and for the people who use them every day.',
-    /** Tag on each founder portrait until real photos are added. */
-    portraitPending: 'Photo coming soon',
     cariblanco: {
       label: 'The name',
       title: 'Why a cariblanco?',

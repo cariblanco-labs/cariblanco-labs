@@ -72,7 +72,6 @@ const sitters = founders.map((_, index) =>
           focusable="false"
           set:html={sitters[index]}
         />
-        <span class="portrait__pending">{t.about.portraitPending}</span>
       </div>
       <figcaption class="portrait__caption">
         <span class="portrait__position">{founder.position}</span>
@@ -163,23 +162,6 @@ const sitters = founders.map((_, index) =>
     fill: var(--color-paper);
   }
 
-  /* A small tag in the corner, on paper so it reads over the drawing. */
-  .portrait__pending {
-    position: absolute;
-    top: 0.5rem;
-    left: 0.5rem;
-    padding: 0.2rem 0.4rem;
-    border-radius: var(--radius-sm);
-    background: rgb(246 243 232 / 0.85);
-    font-family: var(--font-mono);
-    font-size: 0.625rem;
-    letter-spacing: var(--tracking-mono);
-    text-align: center;
-    text-transform: uppercase;
-    white-space: nowrap;
-    color: var(--color-text-muted);
-  }
-
   .portrait__caption {
     display: grid;
     gap: 0.3rem;
@@ -223,11 +205,6 @@ const sitters = founders.map((_, index) =>
 
     .portrait__caption {
       padding: var(--space-3);
-    }
-
-    .portrait__pending {
-      font-size: 0.5rem;
-      letter-spacing: 0;
     }
   }
 

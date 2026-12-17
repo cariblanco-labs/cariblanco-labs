@@ -340,6 +340,7 @@ const pages = primaryNav(locale).filter((item) => item.href !== contact);
     -webkit-backdrop-filter: var(--glass-blur-strong);
     backdrop-filter: var(--glass-blur-strong);
     color: var(--color-dark-text);
+    --color-focus: var(--color-dark-accent);
     display: none;
     overflow-x: hidden;
     overflow-y: auto;
@@ -659,9 +660,9 @@ const pages = primaryNav(locale).filter((item) => item.href !== contact);
     }
   }
 
-  /* The full nav needs ~940px in Spanish beside the wordmark, language
-     switch and Contacto button; below that, the menu button. */
-  @media (max-width: 959px) {
+  /* Below 1000px, the menu button instead of the links. Today's two links
+     fit from about 700px; the rest is room for longer labels and more pages. */
+  @media (max-width: 999px) {
     .site-nav {
       display: none;
     }
@@ -723,7 +724,7 @@ const pages = primaryNav(locale).filter((item) => item.href !== contact);
       display: none;
     }
 
-    @media (max-width: 900px) {
+    @media (max-width: 999px) {
       .site-menu {
         position: static;
         display: block;

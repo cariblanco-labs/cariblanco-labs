@@ -9,7 +9,7 @@
  *  - sit:   sitting, tail hanging off the front edge and curling. Seat
  *           line at y = 116 of 150. `hold` puts a leaf or a stone in its
  *           hands; `think` has it scratching its head; `curious` tilts
- *           its head now and then.
+ *           its head once.
  *  - hang:  hanging from a vine by its tail and one hand; the vine is at
  *           y = 10. `look` shades its eyes with the free hand; `vine`
  *           draws its own stretch of vine. `swing` rocks it.
@@ -20,8 +20,8 @@
  *  - head:  the head alone, for the wordmark.
  *
  * Colours: `color` (fur), `--cb-hood`, `--cb-face`, `--cb-ring` (outline),
- * `--cb-vine` and `--cb-leaf`. Decorative: aria-hidden. The eyes blink
- * now and then; nothing moves under reduced motion.
+ * `--cb-vine` and `--cb-leaf`. Decorative: aria-hidden. It moves for a few
+ * seconds and then sits still; nothing moves under reduced motion.
  */
 import { body, core, head, headAt, limb } from './cariblanco-parts';
 
@@ -183,74 +183,82 @@ const viewBox = {
   }
 
 
+  /* Every move starts and ends at rest, and ends by itself within 5
+     seconds, delay included: motion that goes on needs a pause button
+     (WCAG 2.2.2). */
   @media (prefers-reduced-motion: no-preference) {
-    /* Now and then, a blink. */
+    /* Two blinks. */
     .cariblanco :global(.cb__eyes) {
       transform-box: fill-box;
       transform-origin: center;
-      animation: cb-blink 5.5s ease-in-out infinite;
+      animation: cb-blink 2.2s ease-in-out 2;
     }
 
-    /* Curious: a tilt of the head, held a moment, every few seconds. */
+    /* Curious: a tilt of the head, held a moment. */
     .cariblanco--curious :global(.cb__head) {
       transform-box: fill-box;
       transform-origin: 50% 85%;
-      animation: cb-tilt 7s ease-in-out 2s infinite;
+      animation: cb-tilt 0.9s ease-in-out 2s;
     }
 
     /* Walking: diagonal pairs of legs swing together. */
     .cariblanco--stride :global(.cb__leg) {
       transform-box: fill-box;
       transform-origin: 50% 0;
-      animation: cb-step 0.5s ease-in-out infinite alternate;
+      animation: cb-step 1s 4;
     }
 
     .cariblanco--stride :global(.cb__leg--b) {
-      animation-direction: alternate-reverse;
+      animation-direction: reverse;
     }
 
     .cariblanco--walk :global(.cb__tail) {
       transform-box: view-box;
       transform-origin: 24px 50px;
-      animation: cb-tail 3s ease-in-out infinite;
+      animation: cb-tail 3s ease-in-out;
     }
 
     /* Rocks on its tail, pivoting where tail and hand hold the vine. */
     .cariblanco--swing :global(.cb__body) {
       transform-box: view-box;
       transform-origin: 52px 11px;
-      animation: cb-swing 3.6s ease-in-out infinite;
+      animation: cb-swing 3.6s ease-in-out;
     }
 
     .cariblanco--sit :global(.cb__tail) {
       transform-box: view-box;
       transform-origin: 38px 108px;
-      animation: cb-tail 4s ease-in-out infinite;
+      animation: cb-tail 4s ease-in-out;
     }
   }
 
   @keyframes cb-blink {
-    0%, 94%, 100% { scale: 1 1; }
-    96% { scale: 1 0.1; }
+    0%, 85%, 100% { scale: 1 1; }
+    90% { scale: 1 0.1; }
   }
 
   @keyframes cb-tilt {
-    0%, 12%, 100% { rotate: 0deg; }
-    4%, 9% { rotate: -11deg; }
+    0%, 100% { rotate: 0deg; }
+    33%, 75% { rotate: -11deg; }
   }
 
   @keyframes cb-step {
-    from { rotate: -13deg; }
-    to { rotate: 13deg; }
+    0%, 100% { rotate: 0deg; animation-timing-function: ease-out; }
+    25% { rotate: -13deg; animation-timing-function: ease-in-out; }
+    75% { rotate: 13deg; animation-timing-function: ease-in; }
   }
 
+  /* Each swing smaller than the last, until it hangs still. */
   @keyframes cb-swing {
-    0%, 100% { rotate: -7deg; }
-    50% { rotate: 7deg; }
+    0%, 100% { rotate: 0deg; }
+    22% { rotate: -7deg; }
+    50% { rotate: 6deg; }
+    76% { rotate: -3deg; }
   }
 
   @keyframes cb-tail {
-    0%, 100% { rotate: -6deg; }
-    50% { rotate: 6deg; }
+    0%, 100% { rotate: 0deg; }
+    28% { rotate: -6deg; }
+    66% { rotate: 6deg; }
   }
 </style>

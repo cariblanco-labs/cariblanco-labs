@@ -138,6 +138,11 @@ const externalAttrs = external ? { target: '_blank', rel: 'noopener noreferrer' 
     border-bottom: 1px solid transparent;
   }
 
+  /* Room inside the ring for the arrow's step to the right. */
+  .btn--text:focus-visible {
+    outline-offset: 6px;
+  }
+
   .btn--text .btn__arrow {
     color: var(--color-primary);
   }

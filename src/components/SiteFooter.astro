@@ -70,6 +70,7 @@ const nav = primaryNav(locale);
     padding-top: clamp(var(--space-7), 4vw, var(--space-8));
     background: var(--color-dark-bg);
     color: var(--color-dark-text-muted);
+    --color-focus: var(--color-dark-accent);
     border-top: 1px solid var(--color-dark-rule);
     font-size: var(--text-sm);
   }
@@ -140,6 +141,11 @@ const nav = primaryNav(locale);
     color: var(--color-dark-text-muted);
   }
 
+  .site-footer__legal :global(a.lang-switch__opt:hover),
+  .site-footer__legal :global(a.lang-switch__opt:focus-visible) {
+    color: var(--color-dark-text);
+  }
+
   .site-footer__legal :global(.lang-switch__opt[aria-current='true']) {
     color: var(--color-dark-bg);
     background: var(--color-dark-accent);
@@ -171,17 +177,17 @@ const nav = primaryNav(locale);
   @media (prefers-reduced-motion: no-preference) {
     .site-footer :global(.site-footer__cariblanco) {
       transform-origin: 50% 100%;
-      animation: footer-peek 9s var(--ease-out) infinite;
+      animation: footer-peek 4.4s var(--ease-out) both;
     }
   }
 
-  /* Up, a look around, and back down behind the edge. */
+  /* Up from behind the edge, a look around, and there it stays. */
   @keyframes footer-peek {
-    0%, 8% { translate: 0 100%; }
-    18%, 30% { translate: 0 0; rotate: 0deg; }
-    36%, 50% { translate: 0 0; rotate: -4deg; }
-    58%, 66% { translate: 0 0; rotate: 2deg; }
-    76%, 100% { translate: 0 100%; rotate: 0deg; }
+    0%, 6% { translate: 0 100%; }
+    26%, 44% { translate: 0 0; rotate: 0deg; }
+    56%, 74% { rotate: -4deg; }
+    88% { rotate: 2deg; }
+    100% { translate: 0 0; rotate: 0deg; }
   }
 
   .site-footer a {

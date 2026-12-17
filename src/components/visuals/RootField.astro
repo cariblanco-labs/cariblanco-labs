@@ -2,9 +2,9 @@
 /**
  * Root network for the hero: one seed, and a root for each service with its
  * name at the tip, like the places on a survey map. Once the roots have
- * grown, small pulses of data travel along them, out from the centre and
- * back. Decorative: the hero's text carries the meaning. Reduced motion
- * shows it still.
+ * grown, a pulse of data travels along each one, out from the centre or
+ * back to it, and the map comes to rest. Decorative: the hero's text
+ * carries the meaning. Reduced motion shows it still.
  */
 import type { ServiceId } from '@/data/services';
 
@@ -20,7 +20,7 @@ interface Root {
   readonly bend: string;
   /** The name sits under the node instead of over it. */
   readonly below?: boolean;
-  /** Its pulse: when it first leaves, how long it takes, which way it goes. */
+  /** Its pulse: when it leaves, how long it takes, which way it goes. */
   readonly delay: number;
   readonly time: number;
   readonly inbound?: boolean;
@@ -33,11 +33,11 @@ const HEIGHT = 440;
 const SEED = { x: 188, y: 236 };
 
 const roots: Record<ServiceId, Root> = {
-  sitio: { x: 108, y: 118, bend: '164 196 134 158', delay: 2, time: 2.6 },
-  lealtad: { x: 404, y: 78, bend: '236 178 318 116', delay: 3.9, time: 3.2, inbound: true },
-  reservas: { x: 470, y: 218, bend: '270 198 376 196', below: true, delay: 2.5, time: 3.2 },
-  tienda: { x: 392, y: 352, bend: '206 296 286 344', below: true, delay: 4.6, time: 2.9, inbound: true },
-  marketing: { x: 126, y: 366, bend: '184 286 162 332', below: true, delay: 3.1, time: 2.6 },
+  sitio: { x: 108, y: 118, bend: '164 196 134 158', delay: 1.8, time: 1.6 },
+  lealtad: { x: 404, y: 78, bend: '236 178 318 116', delay: 2.7, time: 2.1, inbound: true },
+  reservas: { x: 470, y: 218, bend: '270 198 376 196', below: true, delay: 2.1, time: 2.1 },
+  tienda: { x: 392, y: 352, bend: '206 296 286 344', below: true, delay: 3, time: 1.9, inbound: true },
+  marketing: { x: 126, y: 366, bend: '184 286 162 332', below: true, delay: 2.4, time: 1.6 },
 };
 
 const nodes = services.map(({ id, name }) => {
@@ -160,7 +160,7 @@ const percent = (part: number, whole: number): string => `${((part / whole) * 10
     }
 
     .root-field__pulse {
-      animation: root-pulse var(--pulse-time, 3s) ease-in-out var(--pulse-delay, 2s) infinite;
+      animation: root-pulse var(--pulse-time) ease-in-out var(--pulse-delay);
     }
 
     .root-field__pulse--in {
@@ -177,20 +177,15 @@ const percent = (part: number, whole: number): string => `${((part / whole) * 10
     to { opacity: 1; }
   }
 
-  /* Travel the root, then rest a beat before the next packet. */
   @keyframes root-pulse {
     0% { offset-distance: 0%; opacity: 0; }
-    8% { opacity: 1; }
-    62% { opacity: 1; }
-    70% { offset-distance: 100%; opacity: 0; }
+    12%, 88% { opacity: 1; }
     100% { offset-distance: 100%; opacity: 0; }
   }
 
   @keyframes root-pulse-in {
     0% { offset-distance: 100%; opacity: 0; }
-    8% { opacity: 1; }
-    62% { opacity: 1; }
-    70% { offset-distance: 0%; opacity: 0; }
+    12%, 88% { opacity: 1; }
     100% { offset-distance: 0%; opacity: 0; }
   }
 </style>

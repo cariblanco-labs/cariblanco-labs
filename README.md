@@ -116,7 +116,7 @@ and posed by `Cariblanco.astro`:
 |---|---|
 | `head` | Wordmark (tilts on hover) and `public/favicon.svg` |
 | `hang` (`swing`, `look`) | Under the hero's branch (two hold points), 404, About troop, the reservations drawing |
-| `leap` | Between the hero's two hold points: wind-up, arc over the branch, catch and swing |
+| `leap` | Between the hero's two hold points, once as the page opens: wind-up, arc over the branch, catch and swing |
 | `walk` | Not placed on a page today |
 | `sit` (`hold`, `think`, `curious`) | The hero troop (mother and young, thinker, one with a stone), on the contact form, the troop on `CtaBand`'s liana, three service drawings, About traits |
 | `peek` | Footer, mobile menu, the e-commerce drawing's bag |
@@ -133,10 +133,10 @@ The cariblanco keeps its own colours on every ground: fur
 outline round every body part: the ground colour on light, and a pale
 line on dark (pass `onDark`), which is what makes black fur read on moss.
 `--cb-edge` outlines the hood where cream would sit on cream. All of it
-is `aria-hidden`; animations stop under reduced motion and pause
-off-screen. The head and the vine leaf are defined once per page
-(`CariblancoDefs.astro`) and referenced with `<use>`, to keep the HTML
-inside the size budget.
+is `aria-hidden`. It moves for a few seconds and then sits still, and not
+at all under reduced motion. The head and the vine leaf are defined once
+per page (`CariblancoDefs.astro`) and referenced with `<use>`, to keep the
+HTML inside the size budget.
 
 The palette comes from the animal (see `src/styles/tokens.css`): fur for
 dark sections, hood cream for the page and its sheets, face blush as the
@@ -147,7 +147,7 @@ accent on dark, poró for emphasis.
 ### Performance notes
 
 - **Contour lines.** `src/lib/contours.ts` computes them at build time. The hero draws them inline (`Contours.astro`) so they can animate. The footer, mobile menu and closing band repeat on every page, so they use `Terrain.astro`, which points at a static `/decor/contours-*.svg` file the browser caches once.
-- **Looping animations** pause while their section is off-screen (`src/scripts/motion.ts`), and none run under reduced motion.
+- **Animations** start by themselves, so each one ends within five seconds, its delay included: anything longer needs a pause control (WCAG 2.2.2). They wait while their section is off-screen (`src/scripts/motion.ts`), and none run under reduced motion.
 - **Caching.** `public/_headers` marks `/_astro/*` (hashed file names) as immutable. The worker only runs for page URLs (`run_worker_first` in `wrangler.jsonc`), so assets are served straight from the edge.
 - **Fonts.** Only weights that some page renders are configured. Check before adding a weight: the build downloads and ships every configured file.
 

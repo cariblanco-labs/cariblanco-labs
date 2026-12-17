@@ -44,7 +44,7 @@ const mobileRest = splitAt === -1 ? '' : text.slice(splitAt + 2);
           <Button href={path(routes.contacto)} onDark>{t.cta.goContact}</Button>
         )}
         {whatsapp !== null && (
-          <Button href={path(routes.contacto)} variant="text" onDark>{t.cta.otherContact}</Button>
+          <Button href={path(routes.contacto)} variant="text" onDark>{t.cta.goContact}</Button>
         )}
       </div>
     </div>
@@ -65,6 +65,7 @@ const mobileRest = splitAt === -1 ? '' : text.slice(splitAt + 2);
     overflow: hidden;
     background: var(--color-moss-800);
     color: var(--color-dark-text);
+    --color-focus: var(--color-dark-accent);
     /* Extra room at the foot for the troop on its liana. */
     padding-block: var(--space-section) calc(var(--space-section) + 6.5rem);
   }
@@ -118,11 +119,11 @@ const mobileRest = splitAt === -1 ? '' : text.slice(splitAt + 2);
 
   /* Out of step: each looks up at a different moment. */
   .cta-band__branch :global(.cta-band__monkey--c .cb__head) {
-    animation-delay: 5.5s;
+    animation-delay: 3.2s;
   }
 
   .cta-band__branch :global(.cta-band__monkey--b .cb__tail) {
-    animation-delay: -1.5s;
+    animation-delay: 0.6s;
   }
 
   @media (max-width: 600px) {

@@ -98,9 +98,10 @@ export const es = {
   },
   hero: {
     place: 'Costa Rica',
-    title: 'Transformamos su negocio para una nueva era de',
-    titleEm: 'inteligencia artificial',
-    lede: 'Un estudio basado en Costa Rica con la misión de entregar infraestructura digital moderna a negocios.',
+    /** The services, one phrase each, so a name is not split between lines. */
+    title: ['Páginas web,', 'tarjetas de lealtad,', 'reservas,', 'e-commerce', 'y marketing'],
+    titleEm: 'para su negocio.',
+    lede: 'Somos un estudio de Costa Rica. Puede contratar un servicio o varios; todo queda a su nombre.',
     startConversation: 'Conversemos',
     writeWhatsApp: 'Conversemos',
   },
@@ -213,7 +214,6 @@ export const es = {
     title: 'El siguiente paso es una conversación.',
     text: 'Hablamos de su operación. Si seguimos, la propuesta va por escrito.',
     goContact: 'Ir a contacto',
-    otherContact: 'Otras formas de contacto',
     writeWhatsApp: 'Escríbanos por WhatsApp',
   },
   services: {
@@ -327,8 +327,6 @@ export const es = {
     statement: 'Conversamos, dejamos el alcance por escrito y usted ve avances reales.',
     statementMore:
       'Preferimos pocas herramientas, bien conectadas, hechas para durar y para quien las usa cada día.',
-    /** Tag on each founder portrait until real photos are added. */
-    portraitPending: 'Foto próximamente',
     cariblanco: {
       label: 'El nombre',
       title: '¿Por qué cariblanco?',
