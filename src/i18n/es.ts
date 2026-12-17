@@ -110,14 +110,9 @@ export const es = {
     title: 'Que lo encuentren, le reserven y lo vuelvan a elegir.',
     text: 'Un solo equipo para su sitio, sus reseñas, sus reservas y sus clientes frecuentes.',
     promiseLabel: 'La oferta',
-    promise: 'Nos encargamos de que su negocio prospere en la era de la inteligencia artificial, con soluciones integrales que le atraen más clientes.',
-    /** The four parts of the offer's value, each with its cariblanco. */
-    pillars: [
-      { label: 'El resultado', title: 'Que la IA lo recomiende', text: 'Un sitio claro, su perfil de Google al día y reseñas reales: lo que Google y los asistentes de IA leen antes de recomendar un negocio.' },
-      { label: 'La certeza', title: 'Todo por escrito', text: 'Antes de empezar recibe el alcance y los tiempos por escrito. Después ve avances reales.' },
-      { label: 'El tiempo', title: 'Listo en 14 días', text: 'Su sitio y sus módulos funcionando en dos semanas, no en meses.' },
-      { label: 'Su esfuerzo', title: 'Usted solo aprueba', text: 'Nosotros escribimos, configuramos y conectamos. Usted no toca nada técnico.' },
-    ],
+    /** One sentence: `promiseEm` ends it, underlined by a growing vine. */
+    promise: 'Nos encargamos de que su negocio prospere en la era de la inteligencia artificial, con soluciones integrales que le atraen',
+    promiseEm: 'más clientes.',
     packageLabel: 'Cómo se arma su plan',
     packageTitle: 'Un plan base. Módulos según lo que necesite su negocio.',
     coreLabel: 'Plan base',

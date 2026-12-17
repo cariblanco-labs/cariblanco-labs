@@ -1,9 +1,8 @@
 ---
 /**
- * The offer: what it does, the promise (a cariblanco holds it out) and its
- * four pillars (outcome, certainty, time, effort: Hormozi's value equation),
- * then the plan (the base, and the
- * modules that add to it) and the launch.
+ * The offer: what it does; the promise, set large, with a vine that grows
+ * under its last words and a cariblanco sitting at the vine's end; then the plan (the
+ * base, and the modules that add to it) and the launch.
  */
 import Plate from '@/components/ui/Plate.astro';
 import Button from '@/components/ui/Button.astro';
@@ -13,8 +12,6 @@ import { routes, useI18n } from '@/i18n';
 
 const { t, path } = useI18n(Astro);
 const offer = t.grandSlam;
-
-
 ---
 
 <section class="section offer" aria-labelledby="offer-title">
@@ -25,23 +22,21 @@ const offer = t.grandSlam;
       <p class="offer__text">{offer.text}</p>
     </header>
 
-    <div class="offer__promise">
+    <div class="offer__promise reveal reveal--still">
       <p class="label">{offer.promiseLabel}</p>
-      <div class="offer__presenter" aria-hidden="true">
-        <Cariblanco pose="sit" hold="leaf" look vine={false} class="offer__presenter-monkey" />
-      </div>
-      <p>{offer.promise}</p>
+      <p class="offer__promise-line">
+        {offer.promise}{' '}
+        <span class="offer__promise-em">
+          {offer.promiseEm}
+          <svg class="offer__vine" viewBox="0 0 200 24" preserveAspectRatio="none" fill="none" aria-hidden="true" focusable="false">
+            <path pathLength="100" d="M3 14 C 30 4, 58 22, 92 13 S 150 5, 197 12" />
+          </svg>
+          <span class="offer__presenter" aria-hidden="true">
+            <Cariblanco pose="sit" hold="leaf" look vine={false} class="offer__presenter-monkey" />
+          </span>
+        </span>
+      </p>
     </div>
-
-    <ol class="pitch">
-      {offer.pillars.map(({ label, title, text }) => (
-        <li class="pitch__item">
-          <p class="label">{label}</p>
-          <h3>{title}</h3>
-          <p>{text}</p>
-        </li>
-      ))}
-    </ol>
 
     <div class="offer__package">
       <header class="offer__package-head">
@@ -120,75 +115,107 @@ const offer = t.grandSlam;
     line-height: var(--leading-lead);
   }
 
-  /* The offer in one line, set on the page between two rules. */
+  /* ---- The offer: one sentence, set large between two rules ---- */
   .offer__promise {
+    position: relative;
     display: grid;
     grid-template-columns: repeat(12, minmax(0, 1fr));
-    gap: var(--space-3) var(--col-gap);
+    gap: var(--space-4) var(--col-gap);
     align-items: baseline;
     margin-top: var(--space-section-gap);
-    padding-block: var(--space-stack);
+    padding-block: var(--space-section-gap);
     border-block: 1px solid var(--color-rule-strong);
   }
 
   .offer__promise .label {
-    grid-column: 1 / 4;
-    grid-row: 1;
+    grid-column: 1 / 3;
   }
 
-  /* The one cariblanco of the offer, sitting on the line under the promise. */
+  .offer__promise-line {
+    grid-column: 3 / -1;
+    max-width: 24ch;
+    font-family: var(--font-display);
+    font-size: var(--text-3xl);
+    line-height: 1.1;
+    letter-spacing: var(--tracking-display);
+    text-wrap: balance;
+  }
+
+  /* The last words, on their own line with a vine under them. The space
+     above leaves the cariblanco room. */
+  .offer__promise-em {
+    position: relative;
+    display: block;
+    width: fit-content;
+    margin-top: 0.55em;
+    white-space: nowrap;
+  }
+
+  .offer__vine {
+    position: absolute;
+    left: -0.1em;
+    bottom: -0.32em;
+    width: calc(100% + 2.4em);
+    height: 0.42em;
+    overflow: visible;
+    stroke: var(--color-moss-600);
+    stroke-width: 3;
+    stroke-linecap: round;
+  }
+
+  /* The cariblanco sits at the vine's end, holding out its leaf. Sized in
+     em, so it keeps to the type. */
   .offer__presenter {
-    grid-column: 1 / 4;
-    grid-row: 2;
-    align-self: end;
-    margin-bottom: calc(-1 * var(--space-stack));
+    position: absolute;
+    left: calc(100% + 0.55em);
+    bottom: -0.36em;
   }
 
   .offer__presenter :global(.offer__presenter-monkey) {
     display: block;
     width: auto;
-    height: 6.5rem;
+    height: 1.6em;
   }
 
-  .offer__promise > p:last-child {
-    grid-column: 4 / -1;
-    grid-row: 1 / span 2;
-    max-width: 34ch;
-    font-family: var(--font-display);
-    font-size: var(--text-2xl);
-    line-height: 1.18;
-    letter-spacing: var(--tracking-display);
-    text-wrap: balance;
+  @media (prefers-reduced-motion: no-preference) {
+    .offer__promise.reveal--wait .offer__presenter {
+      opacity: 0;
+    }
+
+    .offer__promise.reveal--wait.is-in .offer__presenter {
+      animation: offer-arrive 0.5s var(--ease-out) 1.2s forwards;
+    }
+
+    .offer__promise.reveal--wait .offer__vine path {
+      stroke-dasharray: 100 110;
+      stroke-dashoffset: 105;
+    }
+
+    .offer__promise.reveal--wait.is-in .offer__vine path {
+      animation: offer-vine 1.2s var(--ease-out) 0.35s forwards;
+    }
+  }
+
+  @keyframes offer-arrive {
+    from {
+      opacity: 0;
+      translate: 0 0.3em;
+    }
+
+    to {
+      opacity: 1;
+      translate: 0 0;
+    }
+  }
+
+  @keyframes offer-vine {
+    to {
+      stroke-dashoffset: 0;
+    }
   }
 
   .offer__package {
     margin-top: var(--space-section);
-  }
-
-  /* ---- The pitch: four pillars ---- */
-  .pitch {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: var(--space-7) var(--col-gap);
-    margin: var(--space-7) 0 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .pitch__item .label {
-    margin-bottom: var(--space-2);
-  }
-
-  .pitch__item h3 {
-    font-size: var(--text-xl);
-    line-height: 1.15;
-    letter-spacing: var(--tracking-display);
-  }
-
-  .pitch__item p:last-child {
-    max-width: 34ch;
-    margin-top: var(--space-3);
-    color: var(--color-text-soft);
   }
 
   /* ---- The package ---- */
@@ -335,10 +362,6 @@ const offer = t.grandSlam;
     .offer__modules li {
       grid-template-columns: minmax(0, 1fr);
     }
-
-    .pitch {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
   }
 
   @media (max-width: 700px) {
@@ -354,34 +377,19 @@ const offer = t.grandSlam;
 
     .offer__promise {
       margin-top: var(--space-7);
+      padding-block: var(--space-6);
     }
+
 
     .offer__promise .label,
-    .offer__promise > p:last-child {
+    .offer__promise-line {
       grid-column: 1 / -1;
-      grid-row: auto;
     }
 
-    /* Under the promise, at the right, on the line. */
-    .offer__presenter {
-      grid-column: 1 / -1;
-      grid-row: 3;
-      justify-self: end;
-      margin-top: calc(-1 * var(--space-5));
-    }
-
-    .offer__presenter :global(.offer__presenter-monkey) {
-      height: 5rem;
-    }
 
     .offer__package-grid,
     .offer__launch {
       grid-template-columns: minmax(0, 1fr);
-    }
-
-    .pitch {
-      grid-template-columns: minmax(0, 1fr);
-      gap: var(--space-6);
     }
 
 
