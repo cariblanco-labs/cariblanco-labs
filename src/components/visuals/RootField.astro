@@ -41,7 +41,7 @@ const roots: Record<ServiceId | 'geo', Root> = {
   reservas: { x: 470, y: 218, bend: '270 198 376 196', below: true, delay: 2.1, time: 2.1 },
   tienda: { x: 392, y: 352, bend: '206 296 286 344', below: true, delay: 3, time: 1.9, inbound: true },
   marketing: { x: 126, y: 366, bend: '184 286 162 332', below: true, delay: 2.4, time: 1.6 },
-  geo: { x: 30, y: 270, bend: '138 238 82 262', below: true, delay: 3.4, time: 1.5, inbound: true },
+  geo: { x: 18, y: 258, bend: '136 232 74 252', below: true, delay: 3.4, time: 1.5, inbound: true },
 };
 
 const nodes = [...services, { id: 'geo' as const, name: geo }].map(({ id, name }) => {

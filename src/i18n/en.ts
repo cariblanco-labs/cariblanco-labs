@@ -102,7 +102,7 @@ export const en = {
     title: 'We transform your business for a new era of',
     titleEm: 'artificial intelligence',
     lede: 'We are an AI-native consultancy based in Costa Rica. We provide a premium, hands-on service to help your business grow.',
-    rootGeo: 'AI optimization',
+    rootGeo: 'AI SEO',
     startConversation: "Let's talk",
     writeWhatsApp: "Let's talk",
   },

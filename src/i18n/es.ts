@@ -102,8 +102,8 @@ export const es = {
     title: 'Transformamos su negocio para una nueva era de',
     titleEm: 'inteligencia artificial',
     lede: 'Somos una consultora nativa en IA con sede en Costa Rica. Brindamos un servicio premium y cercano para que su negocio crezca.',
-    /** The extra root in the hero diagram: SEO and GEO, part of every website. */
-    rootGeo: 'Optimización para IA',
+    /** The extra root in the hero diagram: SEO and GEO, part of every website. Short: it shares the diagram with the service names. */
+    rootGeo: 'SEO para IA',
     startConversation: 'Conversemos',
     writeWhatsApp: 'Conversemos',
   },
