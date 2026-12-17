@@ -110,7 +110,7 @@ export const en = {
     title: 'Get found, booked and chosen again.',
     text: 'One team for your website, reviews, bookings and regulars.',
     promiseLabel: 'The offer',
-    /** One sentence: `promiseEm` ends it, underlined by a growing vine. */
+    /** One sentence: `promiseEm` ends it, in the accent colour. */
     promise: 'We make sure your business thrives in the age of artificial intelligence, with end-to-end solutions that bring you',
     promiseEm: 'more customers.',
     packageLabel: 'How your plan is built',

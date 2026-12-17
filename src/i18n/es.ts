@@ -110,7 +110,7 @@ export const es = {
     title: 'Que lo encuentren, le reserven y lo vuelvan a elegir.',
     text: 'Un solo equipo para su sitio, sus reseñas, sus reservas y sus clientes frecuentes.',
     promiseLabel: 'La oferta',
-    /** One sentence: `promiseEm` ends it, underlined by a growing vine. */
+    /** One sentence: `promiseEm` ends it, in the accent colour. */
     promise: 'Nos encargamos de que su negocio prospere en la era de la inteligencia artificial, con soluciones integrales que le atraen',
     promiseEm: 'más clientes.',
     packageLabel: 'Cómo se arma su plan',
