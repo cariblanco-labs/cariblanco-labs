@@ -69,7 +69,7 @@
   --color-dark-emphasis: var(--color-poro-400);
 
   /* ---- Typography ---- */
-  /* --font-serif and --font-sans are injected by Astro's <Font> component. */
+  /* --font-display and --font-sans are injected by Astro's <Font> component. */
   --text-xs: 0.75rem;
   --text-sm: 0.875rem;
   --text-base: 1rem;

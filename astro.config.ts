@@ -50,7 +50,7 @@ export default defineConfig({
     {
       provider: fontProviders.fontsource(),
       name: 'Newsreader',
-      cssVariable: '--font-serif',
+      cssVariable: '--font-display',
       // Headings are set at 400 (`--weight-display`); heavier cuts were
       // never rendered on any page, so they are not downloaded.
       weights: [400],
@@ -61,7 +61,7 @@ export default defineConfig({
     {
       provider: fontProviders.fontsource(),
       name: 'Newsreader',
-      cssVariable: '--font-serif',
+      cssVariable: '--font-display',
       weights: [400],
       styles: ['italic'],
       subsets: ['latin'],
