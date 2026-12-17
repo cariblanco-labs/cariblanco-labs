@@ -6,34 +6,36 @@
 
 :root {
   /* ---- Colour: primitives ----
-     The cariblanco in its forest. The page is the mist it lives in, a
-     pale moss grey. The animal brings three colours of its own: fur (the
+     The cariblanco in its forest. The page is the morning sky behind the
+     canopy, a pale blue that its white hood and the leaves both stand out
+     on; sheets are cloud. The animal brings three colours of its own: fur (the
      near-black of its body) for dark sections, hood (the cream of its head
-     and shoulders) for text on them, and face (the bare pink of its face)
+     and shoulders), and face (the bare pink of its face)
      as the soft warm note. Around it, the canopy:
      moss for line work, leaf (lichen) as the accent on dark, and poró
      (the Erythrina's coral flower) for emphasis. Leaf is for dark
      grounds; on light grounds it is a fill behind ink, never text. */
-  --color-mist-50: #e4e9da; /* page: forest mist */
-  --color-mist-100: #d7ddc8; /* recessed wash */
-  --color-paper: #f5f7ee; /* sheets: cards, header, forms */
-  --color-hood: #ece8da; /* the cariblanco's hood; text on dark */
-  --color-ink: #171b12; /* text: 14.1:1 on the page */
+  --color-mist-50: #dbe8ee; /* page: morning sky */
+  --color-mist-100: #cbdce4; /* recessed wash */
+  --color-paper: #f7fbfc; /* cloud, for sheets: cards, header, forms */
+  --color-cloud: #eef5f7; /* text on dark: 15.7:1 on moss-900 */
+  --color-hood: #ece8da; /* the cariblanco's hood, on dark grounds */
+  --color-ink: #171b12; /* text: 14.0:1 on the page */
   --color-fur: #0c0e09; /* the cariblanco's body, on every ground */
   --color-moss-950: #0e110a; /* deepest ground */
   --color-moss-900: #181c12; /* dark sections: fur */
-  --color-moss-800: #252c18; /* primary: 11.7:1 on the page */
+  --color-moss-800: #252c18; /* primary: 11.6:1 on the page */
   --color-moss-700: #3b4527; /* line work on light */
   --color-moss-600: #5d7023; /* living vine: line work on light, 4.4:1 */
-  --color-soft-700: #343b2d; /* soft text: 9.4:1 on the page */
-  --color-muted-500: #596050; /* muted text: 5.3:1 on the page, 4.7:1 on wash */
+  --color-soft-700: #343b2d; /* soft text: 9.3:1 on the page */
+  --color-muted-500: #50584b; /* muted text: 5.9:1 on the page, 5.2:1 on wash */
   --color-lichen-300: #c5d063; /* leaf: accent on dark, 10.4:1 on moss-900 */
   --color-lichen-200: #dce3a0; /* text on moss-800: 10.7:1 */
-  --color-lichen-100: #e7ebc4; /* pale leaf fill */
+  --color-lichen-100: #dce89c; /* young leaf: fills and the process band; ink 13.4:1 */
   --color-fern-400: #9ea88d; /* decorative line work only */
   --color-blush-200: #e8c4ae; /* face: the cariblanco's skin */
-  --color-blush-100: #f2ddd0; /* pale face fill: ink 13.3:1, muted 5.0:1 */
-  --color-poro-600: #a8442a; /* emphasis on light: 4.8:1 on the page */
+  --color-blush-100: #f7dfd5; /* pale face fill: ink 13.7:1, muted 5.8:1 */
+  --color-poro-600: #a03f26; /* emphasis on light: 5.2:1 on the page */
   --color-poro-400: #de6b45; /* emphasis on dark: 5.2:1 on moss-900 */
 
   /* ---- Colour: semantic ---- */
@@ -41,8 +43,8 @@
   --color-surface: var(--color-paper);
   --color-wash: var(--color-mist-100);
   --color-wash-leaf: var(--color-lichen-100);
-  /* A quieter blush for whole bands; muted text stays above 5:1 on it. */
-  --color-wash-face: #efe2d4;
+  /* Blush for whole bands; muted text stays above 5:1 on it. */
+  --color-wash-face: #f5d5c8;
   --color-text: var(--color-ink);
   --color-text-soft: var(--color-soft-700);
   --color-text-muted: var(--color-muted-500);
@@ -50,7 +52,7 @@
   --color-primary-strong: var(--color-moss-950);
   --color-on-primary: var(--color-lichen-200);
   --color-clay: var(--color-poro-600);
-  --color-clay-soft: rgb(168 68 42 / 0.12);
+  --color-clay-soft: rgb(160 63 38 / 0.12);
   --color-line: var(--color-moss-700);
   --color-line-soft: var(--color-fern-400);
   --color-rule: rgb(23 27 18 / 0.1);
@@ -61,10 +63,10 @@
   --color-dark-bg: var(--color-moss-900);
   --color-dark-deep: var(--color-moss-950);
   --color-dark-raised: var(--color-moss-800);
-  --color-dark-text: var(--color-hood);
-  --color-dark-text-muted: rgb(236 232 218 / 0.74);
-  --color-dark-text-faint: rgb(236 232 218 / 0.62);
-  --color-dark-rule: rgb(236 232 218 / 0.14);
+  --color-dark-text: var(--color-cloud);
+  --color-dark-text-muted: rgb(238 245 247 / 0.74);
+  --color-dark-text-faint: rgb(238 245 247 / 0.62);
+  --color-dark-rule: rgb(238 245 247 / 0.14);
   --color-dark-accent: var(--color-lichen-300);
   --color-dark-emphasis: var(--color-poro-400);
 
@@ -87,7 +89,7 @@
   --leading-snug: 1.14;
   --leading-lead: 1.55; /* --text-md in a short measure */
   --leading-body: 1.65;
-  --tracking-display: -0.018em;
+  --tracking-display: -0.008em; /* Sansita is already narrow */
 
   /* ---- Spacing scale ----
      1–8 are the only fixed steps. Semantic tokens below are for repeated
@@ -129,7 +131,7 @@
   --radius-lg: 6px;
   --radius-pill: 999px;
   --shadow-lift: none;
-  --inset-highlight: inset 0 1px 0 rgb(255 250 243 / 0.22);
+  --inset-highlight: inset 0 1px 0 rgb(247 251 252 / 0.22);
 
   /* ---- Motion ---- */
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
@@ -149,10 +151,10 @@
    See-through surfaces, used only where something shows through them:
    the header, the mobile menu, and cards on the dark terrain. Visitors who ask for reduced transparency get solid sheets. */
 :root {
-  --glass-header: rgb(228 233 218 / 0.58);
+  --glass-header: rgb(219 232 238 / 0.62);
   --glass-moss: rgb(37 44 24 / 0.4);
   --glass-deep: rgb(24 28 18 / 0.82);
-  --glass-edge-dark: rgb(236 232 218 / 0.1);
+  --glass-edge-dark: rgb(238 245 247 / 0.1);
   --glass-blur: blur(12px) saturate(1.25);
   --glass-blur-strong: blur(22px) saturate(1.3);
 }

@@ -48,7 +48,7 @@ const fallback = packs[defaultLocale];
     <meta name="description" content={fallback.description} />
     <meta name="robots" content="noindex, nofollow" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <meta name="theme-color" content="#e4e9da" />
+    <meta name="theme-color" content="#dbe8ee" />
     <script is:inline define:vars={{ cookieName: LOCALE_COOKIE, packs, defaultLocale }}>
       (function () {
         function detect() {
@@ -157,7 +157,7 @@ const fallback = packs[defaultLocale];
 
 <style>
   .not-found-bar {
-    border-bottom: 1px solid rgb(21 35 32 / 0.06);
+    border-bottom: 1px solid var(--color-rule);
     background: var(--color-surface);
   }
 
