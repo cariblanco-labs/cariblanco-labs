@@ -42,15 +42,14 @@ export const LEAF_ID = 'cb-leaf';
  * Black cap with a widow's peak, cream hood, pink face. The face is a
  * `<use>` of the page's one shared definition, which keeps a page with a
  * dozen monkeys small; colours still inherit through it. The eyes are
- * drawn here, so open eyes (in `.cb__eyes`) can blink.
+ * drawn here (in `.cb__eyes`), so they can blink.
  */
-export function head(eyes: 'open' | 'shut' = 'open'): string {
-  const face =
-    eyes === 'open'
-      ? `<g class="cb__eyes" fill="${INK}"><circle cx="-4.6" cy="-2.6" r="2.5"/><circle cx="4.6" cy="-2.6" r="2.5"/>` +
-        '<circle cx="-3.9" cy="-3.4" r=".8" fill="#fff"/><circle cx="5.3" cy="-3.4" r=".8" fill="#fff"/></g>'
-      : `<path d="M-7 -2.5 Q-4.6 -0.5 -2.2 -2.5 M2.2 -2.5 Q4.6 -0.5 7 -2.5" stroke="${INK}" stroke-width="1.3" stroke-linecap="round" fill="none"/>`;
-  return `<use href="#${HEAD_ID}"/>` + face;
+export function head(): string {
+  return (
+    `<use href="#${HEAD_ID}"/>` +
+    `<g class="cb__eyes" fill="${INK}"><circle cx="-4.6" cy="-2.6" r="2.5"/><circle cx="4.6" cy="-2.6" r="2.5"/>` +
+    '<circle cx="-3.9" cy="-3.4" r=".8" fill="#fff"/><circle cx="5.3" cy="-3.4" r=".8" fill="#fff"/></g>'
+  );
 }
 
 /**
@@ -58,8 +57,8 @@ export function head(eyes: 'open' | 'shut' = 'open'): string {
  * outer group; animations rotate the inner `.cb__head` about its centre,
  * so a CSS transform-origin never moves the placement.
  */
-export const headAt = (x: number, y: number, scale = 1, turn = 0, eyes: 'open' | 'shut' = 'open'): string =>
-  `<g transform="translate(${x} ${y}) rotate(${turn}) scale(${scale})"><g class="cb__head">${head(eyes)}</g></g>`;
+export const headAt = (x: number, y: number, scale = 1, turn = 0): string =>
+  `<g transform="translate(${x} ${y}) rotate(${turn}) scale(${scale})"><g class="cb__head">${head()}</g></g>`;
 
 /** How far the outline shows outside a shape, in drawing units. */
 const RING = 1.5;

@@ -2,7 +2,7 @@
 /**
  * One headline, one supporting sentence, one primary action, on moss.
  * Behind it, a contour survey under a drafting grid; beside it, the root
- * network that maps the work (site, automation, care), with data moving
+ * network that maps the services, one root each, with data moving
  * along it. A coordinates strip closes the hero, and along its top runs a
  * branch where a troop of cariblancos lives: a mother turning over a leaf
  * with her young one, two hanging underneath (one leaps to the other's
@@ -16,10 +16,12 @@ import RootField from '@/components/visuals/RootField.astro';
 import Vine from '@/components/visuals/Vine.astro';
 import { ropeBottom, ropeY, type RopeShape } from '@/lib/vine';
 import TechGrid from '@/components/visuals/TechGrid.astro';
+import { getServices } from '@/data/services';
 import { whatsappUrl } from '@/data/site';
 import { routes, useI18n } from '@/i18n';
 
-const { t, path } = useI18n(Astro);
+const { locale, t, path } = useI18n(Astro);
+const services = getServices(locale);
 const whatsapp = whatsappUrl(t.meta.whatsappMessage);
 
 /**
@@ -67,7 +69,7 @@ const tribeStyle = [
     </div>
 
     <div class="hero__field" data-sway aria-hidden="true">
-      <RootField site={t.hero.cueSite} auto={t.hero.cueAuto} care={t.hero.cueCare} />
+      <RootField services={services} />
     </div>
   </div>
 
@@ -84,7 +86,14 @@ const tribeStyle = [
       <div class="tribe__member tribe__member--tool" style={place(0.925)}><Cariblanco pose="sit" onDark hold="stone" /></div>
     </div>
     <p>{t.hero.place}</p>
-    <p>{t.hero.offer}<span class="hero__caret" aria-hidden="true"></span></p>
+    <p class="hero__offer">
+      {services.map((service, index) => (
+        <>
+          {index > 0 && '· '}
+          <span>{service.name}{index === services.length - 1 && <span class="hero__caret" aria-hidden="true"></span>}</span>
+        </>
+      ))}
+    </p>
   </div>
 </section>
 
@@ -186,6 +195,21 @@ const tribeStyle = [
 
   .hero__notes p {
     max-width: none;
+  }
+
+  /* A service's name never breaks in two. */
+  .hero__offer span {
+    white-space: nowrap;
+  }
+
+  /* Wide: two even lines at the right, clear of the two hanging under the
+     branch. */
+  @media (min-width: 700px) {
+    .hero__notes .hero__offer {
+      max-width: 50ch;
+      text-align: right;
+      text-wrap: balance;
+    }
   }
 
   /* ---- The troop on the branch ----
@@ -502,7 +526,7 @@ const tribeStyle = [
   @media (min-width: 700px) and (max-width: 999px) {
     .hero__layout {
       display: grid;
-      grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
       column-gap: var(--space-6);
       align-items: center;
     }

@@ -17,8 +17,6 @@ describe('localizePath', () => {
 
   it('uses English slugs on English pages', () => {
     assert.equal(localizePath(routes.servicios, 'en'), '/en/services/');
-    assert.equal(localizePath(routes.automatizacion, 'en'), '/en/automation/');
-    assert.equal(localizePath(routes.proceso, 'en'), '/en/process/');
     assert.equal(localizePath(routes.nosotros, 'en'), '/en/about/');
     assert.equal(localizePath(routes.contacto, 'en'), '/en/contact/');
     assert.equal(localizePath(routes.privacidad, 'en'), '/en/privacy/');
@@ -67,6 +65,13 @@ describe('pageKeyFromSlug', () => {
     assert.equal(pageKeyFromSlug('/servicios/'), 'servicios');
     assert.equal(pageKeyFromSlug('/services/'), 'servicios');
     assert.equal(pageKeyFromSlug('/unknown/'), null);
+  });
+
+  it('has no page or redirect for the removed automation and process pages', () => {
+    for (const slug of ['/automatizacion/', '/automation/', '/proceso/', '/process/']) {
+      assert.equal(pageKeyFromSlug(slug), null);
+      assert.equal(localeRedirect(slug, 'es'), null);
+    }
   });
 });
 

@@ -1,22 +1,18 @@
 ---
 /**
- * Field-guide section label: a short rule, then the label. An optional
- * mark (such as "24 h") can lead it. The rule is a short vine tendril
- * with one leaf.
+ * Field-guide section label: a short rule, then the label. The rule is a
+ * short vine tendril with one leaf.
  */
 interface Props {
-  /** Optional short mark before the rule, e.g. "24 h". */
-  numeral?: string;
   label: string;
   onDark?: boolean;
   class?: string;
 }
 
-const { numeral, label, onDark = false, class: className } = Astro.props;
+const { label, onDark = false, class: className } = Astro.props;
 ---
 
 <p class:list={['plate', { 'plate--on-dark': onDark }, className]}>
-  {numeral && <span class="plate__num">{numeral}</span>}
   <span class="plate__rule" aria-hidden="true"></span>
   <span class="plate__label">{label}</span>
 </p>
@@ -35,16 +31,6 @@ const { numeral, label, onDark = false, class: className } = Astro.props;
     color: var(--color-text-muted);
   }
 
-  .plate__num {
-    font-family: var(--font-serif);
-    font-size: var(--text-md);
-    font-style: italic;
-    font-weight: var(--weight-body);
-    letter-spacing: 0;
-    text-transform: none;
-    color: var(--color-clay);
-  }
-
   /* A vine tendril with one leaf, in the text colour (an SVG mask). */
   .plate__rule {
     width: 2.75rem;
@@ -57,9 +43,5 @@ const { numeral, label, onDark = false, class: className } = Astro.props;
 
   .plate--on-dark {
     color: var(--color-dark-text-faint);
-  }
-
-  .plate--on-dark .plate__num {
-    color: var(--color-dark-emphasis);
   }
 </style>

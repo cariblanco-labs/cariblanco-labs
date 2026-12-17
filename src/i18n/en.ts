@@ -5,9 +5,9 @@ import type { es } from './es';
  */
 export const en = {
   meta: {
-    siteShortDescription: 'Websites, automation, and monthly care in Costa Rica',
+    siteShortDescription: 'Webpages, loyalty cards, reservations, e-commerce, and marketing in Costa Rica',
     siteDescription:
-      'We build and look after your business’s website, with a Google profile, a store that takes SINPE Móvil, and AI automation when it is needed. For businesses and organizations in Costa Rica. The build is quoted, and third-party costs are billed to you directly.',
+      'We build and look after your business’s website, with a Google profile, loyalty cards, reservations, a store that takes SINPE Móvil, and marketing. For businesses and organizations in Costa Rica. The build is quoted, and third-party costs are billed to you directly.',
     ogImageAlt: 'Illustration of an online shop in a browser frame: an example of the craft, not a client site.',
     skipToContent: 'Skip to content',
     homeAria: '{name}, home',
@@ -17,7 +17,6 @@ export const en = {
     founderJobTitles: ['Co-founder · Software engineer', 'Co-founder · Mechatronics engineer'],
     knowsAbout: [
       'Web development',
-      'Process automation',
       'WhatsApp Business integration',
       'E-commerce',
       'Local SEO',
@@ -25,7 +24,7 @@ export const en = {
     ],
     servicesCatalogName: 'Cariblanco Labs services',
     whatsappMessage:
-      'Hello, Cariblanco Labs. I would like to talk about a website and automation for my business.',
+      'Hello, Cariblanco Labs. I would like to talk about your services for my business.',
     emailSubject: 'Inquiry from the website',
   },
   footer: {
@@ -50,15 +49,6 @@ export const en = {
     items: {
       servicios: {
         label: 'Services',
-        summary: 'Website and Google, store, automation, email, custom systems, and more.',
-      },
-      automatizacion: {
-        label: 'Automation',
-        summary: 'Intelligent assistant, appointments, invoicing, billing, and more.',
-      },
-      proceso: {
-        label: 'Process',
-        summary: 'How we work, from the first conversation to month after month.',
       },
       nosotros: {
         label: 'About',
@@ -72,30 +62,12 @@ export const en = {
   },
   pages: {
     servicios: {
-      title: 'Services: website, store, automation, and more',
+      title: 'Services: webpages, loyalty cards, reservations, e-commerce, and marketing',
       description:
-        'A website with a Google profile, a store or bookings that take card and SINPE Móvil, an assistant and automation, redesign, professional email, custom systems, analytics, security, AI training, and monthly care. For companies and organizations in Costa Rica.',
+        'Webpages with a Google profile, loyalty cards in Apple or Google Wallet, a reservation system with reminders, e-commerce that takes card and SINPE Móvil, and marketing with short videos and reviews. For companies and organizations in Costa Rica.',
       eyebrow: 'Services',
       heading: 'What we build, connect, and look after.',
-      lede: 'The main services, the ones that build on them, and the care that keeps them going. For companies, businesses, and organizations; every job starts with a conversation and a written scope.',
-    },
-    automatizacion: {
-      title: 'Automation and AI for your business',
-      description:
-        'Intelligent assistant, appointments and reminders, electronic invoicing, billing, orders, customer follow-up, reviews, and automatic reports. The scope is written before anything is turned on.',
-      eyebrow: 'Automation',
-      heading: 'What your business does by hand every day, done on its own.',
-      lede: 'An intelligent assistant, appointments, invoicing, billing, orders, and reports. The scope is written before anything is turned on.',
-      closeTitle: 'Tell us what takes up your time.',
-      closeText: 'We look at what can be automated in your operation. If we continue, the scope goes in writing.',
-    },
-    proceso: {
-      title: 'How we work',
-      description:
-        'A conversation, a written proposal, the build, launch, and month-to-month work. The domain, accounts, and code are in your name from day one.',
-      eyebrow: 'Process',
-      heading: 'No surprises: a conversation, a written proposal, and work every month.',
-      lede: 'The build gets the site ready. Monthly care keeps it, improves it, and reports on it.',
+      lede: 'Services that stand on their own or work together. For companies, businesses, and organizations; every job starts with a conversation and a written scope.',
     },
     nosotros: {
       title: 'About Cariblanco Labs',
@@ -126,15 +98,11 @@ export const en = {
   },
   hero: {
     place: 'Costa Rica',
-    offer: 'Websites · Automation · Monthly care',
     title: 'We transform your business for a new era of',
     titleEm: 'artificial intelligence.',
     lede: 'A studio based in Costa Rica, with the mission of delivering modern digital infrastructure to businesses.',
     startConversation: "Let's talk",
     writeWhatsApp: "Let's talk",
-    cueSite: 'Website',
-    cueAuto: 'Automation',
-    cueCare: 'Care',
   },
   grandSlam: {
     eyebrow: 'Business on autopilot',
@@ -166,22 +134,6 @@ export const en = {
     setupLabel: 'Launch',
     setupTitle: 'Ready in 14 days.',
     setupText: 'We use one clear structure: initial setup plus monthly care. Care covers the intelligent assistant, hosting and ongoing maintenance.',
-  },
-  /** The automation page's header: one example day, as a log. */
-  automationLog: {
-    label: 'An example day',
-    title: 'Today’s log',
-    status: 'Seven tasks, none by hand',
-    caption: 'Each line is one of the automations below.',
-    rows: [
-      { id: 'reportes', time: '07:00', text: 'Weekly summary sent to your email' },
-      { id: 'citas', time: '08:30', text: 'Reminder sent: Luis Vargas, appointment at 10:00' },
-      { id: 'facturacion', time: '09:12', text: 'Electronic invoice issued and sent to the customer' },
-      { id: 'cobros', time: '11:40', text: 'Payment received by link: ₡18,500' },
-      { id: 'pedidos', time: '14:05', text: 'Order from the site logged; 3 left in stock' },
-      { id: 'resenas', time: '17:30', text: 'Review requested from today’s customers' },
-      { id: 'asistente', time: '21:47', text: 'The assistant booked an appointment: Ana Mora, tomorrow at 10:00' },
-    ],
   },
   positioning: {
     eyebrow: 'Where we start',
@@ -230,17 +182,6 @@ export const en = {
       'One tap to message you on WhatsApp',
     ],
   },
-  homeServices: {
-    label: 'Services',
-    title: 'What we do for your business.',
-    seeAll: 'See the services',
-    /** Technical tags on each lead card, by service id. */
-    tags: {
-      sitio: ['Local SEO', 'Google Business', 'Structured data'],
-      tienda: ['SINPE Móvil', 'Card payments', 'Bookings'],
-      asistente: ['AI', 'Appointments and invoicing', 'Billing and reports'],
-    } as Record<string, string[]>,
-  },
   homeProcess: {
     label: 'How we work',
     title: 'From understanding your business to improving it each month.',
@@ -275,19 +216,9 @@ export const en = {
     writeWhatsApp: 'Write to us on WhatsApp',
   },
   services: {
-    talk: 'Let’s talk about this service.',
-    automationLink: 'See every automation',
+    talk: 'Let’s talk about this service',
     includesLabel: 'Includes',
     separateLabel: 'Paid separately, in your name',
-    baseLabel: 'The base',
-    baseTitle: 'Everything we build continues with monthly care.',
-    unsure: 'If you are not sure where to start yet.',
-    moreLabel: 'More services',
-    moreTitle: 'What else we do.',
-    moreText: 'Services that build on the ones above or stand on their own. Each with its scope in writing.',
-    startLabel: 'To begin',
-    startText: 'Start with a check-up.',
-    startCta: 'Ask for a check-up',
     faqLabel: 'Frequently asked questions',
     faqTitle: 'What people usually ask us.',
     faq: [
@@ -301,7 +232,7 @@ export const en = {
       },
       {
         q: 'Can I start with one part?',
-        a: 'Yes. Many clients start with the site and add the store or an automation later. Everything is built to connect.',
+        a: 'Yes. Many clients start with the site and add the store or bookings later. Everything is built to connect.',
       },
       {
         q: 'What do I need to have ready?',
@@ -314,7 +245,7 @@ export const en = {
     ],
     items: {
       sitio: {
-        name: 'Website and Google profile',
+        name: 'Webpage',
         summary: 'A clear site on mobile and your business on Google Maps, with hours and contact kept current.',
         purpose: 'So people find you and write to you.',
         support:
@@ -327,16 +258,44 @@ export const en = {
         ],
         separate: ['The .cr or .com domain, registered in your name'],
       },
+      lealtad: {
+        name: 'Loyalty Cards',
+        summary: 'A digital card with your brand, in Apple Wallet or Google Wallet, that your customer carries on their phone.',
+        purpose: 'So your customers come back.',
+        support:
+          'For cafés, restaurants, gyms, and shops that stamp a paper card today, or have no way to reward the people who return.',
+        includes: [
+          'The card, designed with your brand',
+          'Ready for Apple Wallet and Google Wallet',
+          'A code or a link to save it on the phone',
+          'The rules you set: stamps, visits, or points',
+        ],
+        separate: [],
+      },
+      reservas: {
+        name: 'Reservation system',
+        summary: 'Your customer books online, the appointment lands in your calendar, and the reminder goes out on its own the day before.',
+        purpose: 'So people book without waiting for a reply.',
+        support:
+          'For clinics, restaurants, hotels, and service businesses that take bookings by message or phone today, and write them down by hand.',
+        includes: [
+          'Online booking with your hours and services',
+          'A link to book from your site, WhatsApp, or social media',
+          'Every booking in your calendar, such as Google Calendar',
+          'An automatic reminder the day before',
+        ],
+        separate: ['Per-message WhatsApp charges, if reminders go out that way'],
+      },
       tienda: {
-        name: 'Store, payments, and bookings',
-        summary: 'To sell or take bookings online and get paid by card or SINPE Móvil.',
+        name: 'E-commerce',
+        summary: 'To sell online and get paid by card or SINPE Móvil.',
         purpose: 'So people can pay you without going through the chat.',
         support:
-          'For businesses that take SINPE Móvil today and confirm it with a screenshot, or that handle orders, bookings, or stock by hand.',
+          'For businesses that take SINPE Móvil today and confirm it with a screenshot, or that handle orders or stock by hand.',
         includes: [
-          'An online store, catalog, or booking calendar',
+          'An online store or catalog',
           'Card and SINPE Móvil payments, in colones or dollars',
-          'Orders and bookings that reach you organized',
+          'Orders that reach you organized',
           'Technical SEO: speed and structured data',
         ],
         separate: [
@@ -345,317 +304,20 @@ export const en = {
           'New photos or video, if you have no material',
         ],
       },
-      asistente: {
-        name: 'Assistant and automation',
-        summary: 'It answers what you already answer and runs what repeats on its own, within a written scope.',
-        purpose: 'What repeats, done on its own.',
+      marketing: {
+        name: 'Marketing',
+        summary: 'Short videos every month and an easy way to ask for Google reviews.',
+        purpose: 'So people see you and recommend you.',
         support:
-          'For anyone who answers the same questions, chases payments, or retypes data by hand every day. Many start with an assistant on their site, WhatsApp, or social media, and add the rest. Always within what you approved, and alongside your site: it does not replace it.',
+          'For businesses that are short on social content, or that lose reviews because nobody follows up.',
         includes: [
-          'An intelligent assistant, after hours too, that hands off to a person when it does not know',
-          'Appointments, reminders, and review requests',
-          'Electronic invoicing and billing',
-          'Orders, customer follow-up, and reports',
-        ],
-        separate: [
-          'Per-message charges from each channel, such as WhatsApp, billed to your account',
-          'The plan for any tool it connects to, such as your invoicing system, if it has a cost',
-        ],
-      },
-      rediseno: {
-        name: 'Redesign and migration',
-        summary: 'Your current site, on Wix, WordPress, or anything else, moved to a new, fast one without losing what Google already knows about you.',
-        purpose: '',
-        support: '',
-        includes: [
-          'A new design with your existing content',
-          'Redirects so you keep your Google rankings',
-          'Domain and email untouched during the move',
+          'Short marketing videos every month',
+          'An NFC tag that opens the Google review form',
+          'Google profile kept current: hours, photos, and services',
         ],
         separate: [],
-      },
-      correo: {
-        name: 'Professional email and tools',
-        summary: 'Email on your own domain with Google Workspace or Microsoft 365, with your team, calendar, and files in order.',
-        purpose: '',
-        support: '',
-        includes: [
-          'An account on your domain for each person',
-          'Shared calendars and files',
-          'The email you already use, moved over without losing anything',
-        ],
-        separate: ['The Google Workspace or Microsoft 365 license, per user'],
-      },
-      medida: {
-        name: 'Custom systems',
-        summary: 'When no tool fits: a customer portal, a quote calculator, or an internal dashboard, built for how you operate.',
-        purpose: '',
-        support: '',
-        includes: [
-          'A customer portal or a dashboard for your team',
-          'Quote calculators and forms that do the math',
-          'Connected to your data and your tools',
-        ],
-        separate: [],
-      },
-      medicion: {
-        name: 'Measurement and analytics',
-        summary: 'Know where your customers come from and what works: measurement set up properly and a dashboard that makes sense.',
-        purpose: '',
-        support: '',
-        includes: [
-          'Google Analytics and Search Console',
-          'WhatsApp clicks, calls, and forms measured',
-          'A monthly dashboard in plain language',
-        ],
-        separate: [],
-      },
-      seguridad: {
-        name: 'Account security',
-        summary: 'Passwords, two-step verification, and backups, so one lost account does not stop your business.',
-        purpose: '',
-        support: '',
-        includes: [
-          'An access review: who gets into what',
-          'Two-step verification on email, social media, and banking',
-          'Backups of what you cannot afford to lose',
-        ],
-        separate: [],
-      },
-      capacitacion: {
-        name: 'AI training',
-        summary: 'Hands-on workshops so your team uses AI and its tools in everyday work, with good judgment.',
-        purpose: '',
-        support: '',
-        includes: [
-          'Workshops online or at your office',
-          'Exercises built on your own business cases',
-          'A written guide for afterwards',
-        ],
-        separate: [],
-      },
-      diagnostico: {
-        name: 'Digital check-up',
-        summary: 'We review your site, your Google profile, and how you serve people today, and tell you in writing what to do first.',
-        purpose: '',
-        support: '',
-        includes: [
-          'A review of your site, its speed, and your presence on Google',
-          'What is done by hand today and could be automated',
-          'A report with priorities and an estimate for each',
-        ],
-        separate: [],
-      },
-      cuidado: {
-        name: 'Monthly care',
-        summary: 'What we build does not sit still: we maintain it, update it, and report back every month.',
-        purpose: '',
-        support: '',
-        includes: [
-          'Hosting, security certificate, backups, and updates',
-          'Changes to copy, hours, photos, or prices',
-          'Google profile kept current',
-          'Review and adjustment of your automations, if you have any',
-          'A short written report and support by WhatsApp or email',
-        ],
-        separate: [] as string[],
       },
     },
-  },
-  automation: {
-    doesNot: 'What no automation does',
-    catalog: {
-      label: 'Solutions',
-      title: 'What we can automate.',
-      text: 'We start with what takes up most of your time. Every automation is written before it is turned on, stays in your name, and is reviewed with use.',
-      detail: 'See the assistant in detail',
-      moreTitle: 'Have another task that repeats?',
-      moreText: 'If it is done the same way every time, it can probably be automated. Tell us which one, and we will tell you in writing whether it is worth it.',
-      moreLink: 'Tell us about the task',
-      items: [
-        {
-          id: 'asistente',
-          title: 'Intelligent assistant',
-          text: 'Answers the usual questions, takes the details for an appointment or an order, and hands off to a person when it does not know.',
-          tags: ['AI', 'Site, WhatsApp and social'],
-        },
-        {
-          id: 'citas',
-          title: 'Appointments and reminders',
-          text: 'Your customer books online, the appointment lands in your calendar, and the reminder goes out on its own the day before.',
-          tags: ['Online booking', 'Google Calendar'],
-        },
-        {
-          id: 'facturacion',
-          title: 'Electronic invoicing',
-          text: 'Every sale or payment issues its electronic invoice in your invoicing system and sends it to the customer, with no retyping.',
-          tags: ['Hacienda', 'E-invoices'],
-        },
-        {
-          id: 'cobros',
-          title: 'Billing and payments',
-          text: 'Payment links, monthly charges that run on their own, and friendly reminders for anyone with a balance due.',
-          tags: ['Card', 'Subscriptions'],
-        },
-        {
-          id: 'pedidos',
-          title: 'Orders and inventory',
-          text: 'Orders from your site and WhatsApp arrive in one list, stock is deducted, and you get a heads-up when something runs low.',
-          tags: ['One list', 'Alerts'],
-        },
-        {
-          id: 'clientes',
-          title: 'Customers and follow-up',
-          text: 'Every contact from your site, WhatsApp, or social media is recorded, with a reminder to follow up with anyone who asked and did not come back.',
-          tags: ['CRM', 'Forms'],
-        },
-        {
-          id: 'resenas',
-          title: 'Reviews and repeat customers',
-          text: 'After each visit a Google review is requested, and on agreed dates a message goes out to anyone who opted in.',
-          tags: ['Google', 'Email and WhatsApp'],
-        },
-        {
-          id: 'reportes',
-          title: 'Reports for you',
-          text: 'Every Monday you get a summary of sales, appointments, messages, and what is pending, without opening five apps.',
-          tags: ['Weekly summary', 'Dashboards'],
-        },
-        {
-          id: 'documentos',
-          title: 'Documents and data',
-          text: 'Quotes and contracts from a template, and supplier invoices read with AI and passed on to your accounting.',
-          tags: ['AI', 'Templates'],
-        },
-      ],
-    },
-    workLabel: 'How it comes together',
-    workTitle: 'Four steps, for any of them.',
-    work: [
-      {
-        title: 'Understand',
-        text: 'We look at how you work today: what repeats, what gets lost, and what takes up your time.',
-      },
-      {
-        title: 'Choose',
-        text: 'We mark what is done by hand and could run on its own, and start with what weighs most.',
-      },
-      {
-        title: 'Connect',
-        text: 'We write it, connect it to your site and your tools, and turn it on.',
-      },
-      {
-        title: 'Adjust',
-        text: 'We review how it works day to day and refine what is written.',
-      },
-    ],
-    hours: {
-      label: 'The assistant, after hours',
-      title: 'Your business closes. The conversation goes on.',
-      text: 'You serve people during your hours. Outside them, the assistant answers what you approved and leaves everything noted for the morning.',
-      open: 'Your hours',
-      openValue: '9:00 to 18:00, for example',
-      assistant: 'The assistant',
-      assistantValue: 'The rest of the day, and weekends',
-      arrival: 'A message arrives',
-      arrivalValue: '21:47, like the example above',
-    },
-    flowLabel: 'What the assistant does',
-    flowTitle: 'One message, inside what you approved.',
-    /** One short exchange per capability, in the same order as stepTitles. */
-    examples: [
-      [
-        { from: 'client', text: 'Do you take SINPE Móvil?' },
-        { from: 'assistant', text: 'Yes. Card and cash at the shop, too.' },
-      ],
-      [
-        { from: 'client', text: 'Are you still open?' },
-        { from: 'assistant', text: 'We have closed for today. Your message is noted, and the team will reply at 9:00 tomorrow.' },
-      ],
-      [
-        { from: 'client', text: 'Two casados to pick up at 12, please.' },
-        { from: 'assistant', text: 'Noted: two casados at 12:00. We will confirm shortly.' },
-      ],
-      [
-        { from: 'assistant', text: 'A reminder of your appointment tomorrow at 10:00. Can you confirm?' },
-        { from: 'client', text: 'Confirmed, thank you.' },
-      ],
-    ] as Array<Array<{ from: 'client' | 'assistant'; text: string }>>,
-    stepTitles: [
-      'What it may say',
-      'After hours',
-      'Appointment or order',
-      'Reminder and review',
-    ],
-    planTitle: 'Alongside your site.',
-    planText: 'Every automation is written before it is turned on and stays in your name. It works alongside your site and your tools; it does not replace them.',
-    planLink: 'See the service',
-    doesItems: [
-      'Answers frequent questions you define: hours, location, services, and ways to pay.',
-      'Takes messages after hours, confirms to the customer they were received, and notifies you.',
-      'Collects the details for an appointment or an order and organizes them for you to confirm.',
-      'Sends appointment reminders and review requests at the agreed time.',
-    ],
-    doesNotItems: [
-      'It does not invent answers or data beyond what you approved.',
-      'It does not make decisions for you: what matters comes to you to confirm.',
-      'It does not replace your team: when something falls outside the plan, it alerts a person.',
-      'It is not installed and forgotten: it is reviewed and adjusted with use.',
-    ],
-  },
-  process: {
-    stepsTitle: 'Stages of the work',
-    /** Decorative scenes beside each step, in step order. */
-    scenes: {
-      example: 'Example',
-      chat: [
-        { from: 'client', text: 'We run a dental clinic and appointments on WhatsApp keep getting lost.' },
-        { from: 'us', text: 'Walk me through a normal day: who answers, and when?' },
-      ] as Array<{ from: 'client' | 'us'; text: string }>,
-      proposal: 'Proposal',
-      proposalRows: ['Scope', 'Timing', 'Limits', 'Billed separately'],
-      review: 'Can we swap this photo?',
-      launch: [
-        { label: 'Domain', optional: false },
-        { label: 'Hosting', optional: false },
-        { label: 'Google Business Profile', optional: false },
-        { label: 'Online payments', optional: true },
-        { label: 'WhatsApp Business', optional: true },
-        { label: 'Session with your team', optional: false },
-      ],
-      optional: 'if it applies',
-      live: 'Live',
-      rings: 'Each month, one more ring.',
-      monthly: ['Maintenance', 'Changes', 'SEO', 'Report'],
-    },
-    own: {
-      label: 'From day one',
-      stamp: 'In your name',
-      items: ['Domain', 'Accounts', 'Code', 'Access'],
-    },
-    note: 'Everything we build is yours: the domain, the accounts, the code, and the access stay in your name from day one.',
-    steps: [
-      {
-        title: 'Conversation',
-        text: 'We meet virtually to talk about how your business works today and what is taking your time.',
-      },
-      {
-        title: 'Written proposal',
-        text: 'We send the scope, the timing, the limits, and what is billed separately: the domain, payment fees, or WhatsApp charges, when they apply.',
-      },
-      {
-        title: 'Build',
-        text: 'We build the site, the integrations, or the assistant, according to the proposal. You review real progress, not mockups.',
-      },
-      {
-        title: 'Launch',
-        text: 'Domain, hosting, Google Business Profile, and, if they apply, the payment gateway and WhatsApp Business. A session so your team knows how to use it. That is when monthly care starts.',
-      },
-      {
-        title: 'Month to month',
-        text: 'Maintenance, agreed changes, SEO and copy for AI tools, a report, and, if it applies, an assistant adjustment.',
-      },
-    ],
   },
   about: {
     statementTitle: 'Work done closely.',
@@ -721,7 +383,7 @@ export const en = {
     writeWhatsApp: 'Write to us on WhatsApp',
     formTitle: 'Tell us about your business',
     formIntro: 'Hello, I would like to talk about my business.',
-    formDescription: 'We will reply with a clear recommendation: a website, automation, or both.',
+    formDescription: 'We will reply with a clear recommendation.',
     nameLabel: 'Name',
     contactLabel: 'WhatsApp or email',
     businessTypeLabel: 'Type of business',
@@ -729,7 +391,8 @@ export const en = {
     businessTypes: ['Restaurant', 'Clinic or practice', 'Independent professional', 'Shop', 'Other'],
     interestLabel: 'What are you interested in?',
     interestPlaceholder: 'Choose an option',
-    interests: ['Brand + website', 'AI automation', 'Both', 'Not sure yet'],
+    /** Last option, after the services. */
+    interestUnsure: 'Not sure yet',
     improveLabel: 'What would you like to improve?',
     improvePlaceholder: 'Briefly tell us what you want to solve.',
     hint: 'Submitting opens WhatsApp with your answers. This site does not store your data.',

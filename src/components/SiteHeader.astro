@@ -9,8 +9,10 @@ import { routes, useI18n } from '@/i18n';
 
 const { locale, t, path } = useI18n(Astro);
 const currentPath = Astro.url.pathname;
-const nav = primaryNav(locale);
-const onContact = isCurrentPage(path(routes.contacto), currentPath);
+const contact = path(routes.contacto);
+const onContact = isCurrentPage(contact, currentPath);
+/** Contact is the button beside the links, not one more link. */
+const pages = primaryNav(locale).filter((item) => item.href !== contact);
 ---
 
 <header class="site-header">
@@ -19,7 +21,7 @@ const onContact = isCurrentPage(path(routes.contacto), currentPath);
 
     <nav class="site-nav" aria-label={t.nav.primaryLabel}>
       <ul class="site-nav__list">
-        {nav.map((item) => {
+        {pages.map((item) => {
           const current = isCurrentPage(item.href, currentPath);
           return (
             <li>
@@ -35,7 +37,11 @@ const onContact = isCurrentPage(path(routes.contacto), currentPath);
     <div class="site-header__actions">
       <LanguageSwitcher />
 
-      {!onContact && <Button href={path(routes.contacto)} size="sm">{t.nav.contactCta}</Button>}
+      {onContact ? (
+        <a class="site-nav__link site-header__here" href={contact} aria-current="page">{t.nav.contactCta}</a>
+      ) : (
+        <Button href={contact} size="sm">{t.nav.contactCta}</Button>
+      )}
 
       {/*
         The mobile menu uses the HTML popover API: no JavaScript is needed to
@@ -64,34 +70,39 @@ const onContact = isCurrentPage(path(routes.contacto), currentPath);
 
   <div id="site-menu" class="site-menu" popover>
     <Terrain preset="footer" class="site-menu__terrain" />
-    <nav aria-label={t.nav.menuLabel}>
-      <ol class="site-menu__list">
-        {nav.map((item, index) => {
-          const current = isCurrentPage(item.href, currentPath);
-          return (
-            <li style={`--i:${index}`}>
-              <a class="site-menu__link" href={item.href} aria-current={current ? 'page' : undefined}>
-                <span class="site-menu__index" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
-                <span class="site-menu__text">
-                  <span class="site-menu__label">{item.label}</span>
-                  <span class="site-menu__summary">{item.summary}</span>
-                </span>
-                <span class="site-menu__arrow" aria-hidden="true">→</span>
-              </a>
-            </li>
-          );
-        })}
-      </ol>
+    <nav class="site-menu__nav" aria-label={t.nav.menuLabel}>
+      <ul class="site-menu__list">
+        {pages.map((item, index) => (
+          <li style={`--i:${index}`}>
+            <a
+              class="site-menu__link"
+              href={item.href}
+              aria-current={isCurrentPage(item.href, currentPath) ? 'page' : undefined}
+            >
+              <span class="site-menu__text">
+                <span class="site-menu__label">{item.label}</span>
+                {item.summary && <span class="site-menu__summary">{item.summary}</span>}
+              </span>
+              <span class="site-menu__arrow" aria-hidden="true">→</span>
+            </a>
+            {item.sections && (
+              <ul class="site-menu__sections">
+                {item.sections.map((section) => <li><a href={section.href}>{section.label}</a></li>)}
+              </ul>
+            )}
+          </li>
+        ))}
+      </ul>
+      <div class="site-menu__foot" style={`--i:${pages.length}`}>
+        {onContact ? (
+          <a class="site-menu__here" href={contact} aria-current="page">{t.nav.contactCta}</a>
+        ) : (
+          <Button href={contact} onDark>{t.nav.contactCta}</Button>
+        )}
+        <p>{t.nav.items.contacto.summary}</p>
+        <Cariblanco pose="peek" onDark class="site-menu__cariblanco" />
+      </div>
     </nav>
-    <div class="site-menu__foot" style={`--i:${nav.length}`}>
-      {!onContact && (
-        <div class="site-menu__talk">
-          <Button href={path(routes.contacto)} onDark>{t.nav.contactCta}</Button>
-        </div>
-      )}
-      <p>{t.meta.siteShortDescription}</p>
-      <Cariblanco pose="peek" onDark class="site-menu__cariblanco" />
-    </div>
   </div>
 
   <script is:inline>
@@ -111,6 +122,11 @@ const onContact = isCurrentPage(path(routes.contacto), currentPath);
       menu.addEventListener('toggle', sync);
       toggle.addEventListener('click', function () {
         requestAnimationFrame(sync);
+      });
+      // A link to a section of this same page loads nothing: uncover the page.
+      menu.addEventListener('click', function (event) {
+        var link = event.target.closest('a[href*="#"]');
+        if (link && link.pathname === location.pathname) menu.hidePopover();
       });
     })();
   </script>
@@ -136,6 +152,11 @@ const onContact = isCurrentPage(path(routes.contacto), currentPath);
     align-items: center;
     justify-content: space-between;
     gap: var(--space-5);
+  }
+
+  /* Beside the actions: two links would float alone in the middle. */
+  .site-nav {
+    margin-left: auto;
   }
 
   .site-nav__list {
@@ -197,6 +218,15 @@ const onContact = isCurrentPage(path(routes.contacto), currentPath);
     display: flex;
     align-items: center;
     gap: var(--space-4);
+  }
+
+  /* The button and the tag that takes its place on the contact page are
+     equally wide, so the links beside them stay put from page to page. */
+  .site-header__actions :global(.btn),
+  .site-header__here {
+    justify-content: center;
+    min-width: 7.6rem;
+    text-align: center;
   }
 
   /* ---- Menu toggle: a hamburger that folds into a close mark ---- */
@@ -311,8 +341,6 @@ const onContact = isCurrentPage(path(routes.contacto), currentPath);
     backdrop-filter: var(--glass-blur-strong);
     color: var(--color-dark-text);
     display: none;
-    flex-direction: column;
-    justify-content: space-between;
     overflow-x: hidden;
     overflow-y: auto;
     overscroll-behavior: contain;
@@ -328,19 +356,25 @@ const onContact = isCurrentPage(path(routes.contacto), currentPath);
     opacity: 0.19;
   }
 
-  /* The open menu fits the screen without scrolling: the list takes the
-     space left after the foot, and spacing and type shrink with the
-     viewport height (dvh follows the browser bars on phones). */
+  /* The open menu fits the screen without scrolling: the list at the top,
+     the way to reach us at the foot, and spacing and type that shrink with
+     the viewport height (dvh follows the browser bars on phones). */
+  .site-menu__nav {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
   .site-menu__list {
-    flex: 1 1 auto;
     padding: clamp(var(--space-3), 3dvh, var(--space-6)) var(--gutter) 0;
   }
 
-  .site-menu__list li {
+  .site-menu__list > li {
     border-top: 1px solid var(--color-dark-rule);
   }
 
-  .site-menu__list li:last-child {
+  .site-menu__list > li:last-child {
     border-bottom: 1px solid var(--color-dark-rule);
   }
 
@@ -353,17 +387,6 @@ const onContact = isCurrentPage(path(routes.contacto), currentPath);
     padding: clamp(0.4rem, 1.7dvh, var(--space-4)) 0;
   }
 
-  .site-menu__index {
-    flex: none;
-    align-self: flex-start;
-    padding-top: 0.55rem;
-    font-size: var(--text-xs);
-    font-weight: var(--weight-semibold);
-    letter-spacing: var(--tracking-caps);
-    color: var(--color-dark-accent);
-    font-variant-numeric: tabular-nums;
-  }
-
   .site-menu__text {
     flex: 1;
     display: flex;
@@ -374,7 +397,7 @@ const onContact = isCurrentPage(path(routes.contacto), currentPath);
   .site-menu__label {
     font-family: var(--font-serif);
     font-weight: var(--weight-heading);
-    font-size: clamp(1.35rem, min(7vw, 4.6dvh), 2.4rem);
+    font-size: clamp(1.6rem, min(9vw, 5.4dvh), 2.75rem);
     line-height: 1.1;
   }
 
@@ -396,23 +419,40 @@ const onContact = isCurrentPage(path(routes.contacto), currentPath);
     opacity: 1;
   }
 
-  /* The current page wears the lichen tag, as in the desktop nav. */
+  /* The current page: in lichen, with a dot where the others have an arrow. */
   .site-menu__link[aria-current='page'] .site-menu__label {
     color: var(--color-dark-accent);
   }
 
   .site-menu__link[aria-current='page'] .site-menu__arrow {
-    visibility: hidden;
+    width: 0.5rem;
+    height: 0.5rem;
+    margin-right: 0.25rem;
+    overflow: hidden;
+    text-indent: 1rem;
+    border-radius: 50%;
+    background: currentColor;
+    opacity: 1;
   }
 
-  .site-menu__link[aria-current='page'] .site-menu__index::after {
-    content: '';
-    display: block;
-    width: 0.4rem;
-    height: 0.4rem;
-    margin-top: 0.45rem;
-    border-radius: 50%;
-    background: var(--color-dark-accent);
+  /* The services, under their page. */
+  .site-menu__sections {
+    padding-bottom: clamp(var(--space-2), 2dvh, var(--space-5));
+  }
+
+  .site-menu__sections a {
+    display: flex;
+    align-items: center;
+    min-height: 2.75rem;
+    font-size: var(--text-md);
+    line-height: 1.2;
+    color: var(--color-dark-text-muted);
+    transition: color var(--duration-fast) var(--ease-out);
+  }
+
+  .site-menu__sections a:hover,
+  .site-menu__sections a:focus-visible {
+    color: var(--color-dark-text);
   }
 
   .site-menu__foot {
@@ -424,8 +464,8 @@ const onContact = isCurrentPage(path(routes.contacto), currentPath);
     color: var(--color-dark-text-muted);
   }
 
+  /* Clear of the cariblanco at its right. */
   .site-menu__foot p {
-    max-width: 32ch;
     padding-right: 5.5rem;
   }
 
@@ -437,48 +477,73 @@ const onContact = isCurrentPage(path(routes.contacto), currentPath);
     width: 5.5rem;
   }
 
-  .site-menu__talk :global(.btn) {
-    width: 100%;
+  .site-menu__foot :global(.btn),
+  .site-menu__here {
+    display: flex;
+    align-items: center;
     justify-content: center;
     min-height: 3rem;
   }
 
-  /* Shorter screens: the one-line summaries go first. */
-  @media (max-height: 819px) {
+  /* On the contact page: where you are, in the button's place. */
+  .site-menu__here {
+    border: 1px solid var(--color-dark-accent);
+    border-radius: var(--radius-md);
+    font-size: var(--text-base);
+    font-weight: var(--weight-medium);
+    color: var(--color-dark-accent);
+  }
+
+  /* Shorter screens: the one-line summary goes first. */
+  @media (max-height: 599px) {
     .site-menu__summary {
       display: none;
     }
   }
 
-  /* Small phones: drop the tagline and the peeking cariblanco too. */
-  @media (max-height: 539px) {
+  /* Small phones: the closing line and the peeking cariblanco too. */
+  @media (max-height: 559px) {
     .site-menu__foot p,
     .site-menu__foot :global(.site-menu__cariblanco) {
       display: none;
     }
 
-    .site-menu__talk :global(.btn) {
+    .site-menu__foot :global(.btn),
+    .site-menu__here {
       min-height: 2.75rem;
     }
   }
 
-  /* Phones held sideways: the links sit in two columns. The header is wide
+  /* Phones held sideways: each page beside its sections. The header is wide
      enough to show its own Contacto button there, so the foot goes. */
-  @media (orientation: landscape) and (max-height: 539px) {
-    .site-menu {
+  @media (orientation: landscape) and (max-height: 539px) and (min-width: 541px) {
+    .site-menu__nav {
       justify-content: center;
     }
 
     .site-menu__list {
-      flex: none;
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      column-gap: var(--space-6);
-      padding-block: 0;
+      padding-top: 0;
     }
 
-    .site-menu__list li:nth-last-child(-n + 2) {
-      border-bottom: 1px solid var(--color-dark-rule);
+    .site-menu__list > li {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      align-items: start;
+      column-gap: var(--space-6);
+    }
+
+    .site-menu__link:only-child {
+      grid-column: 1 / -1;
+    }
+
+    .site-menu__sections {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      column-gap: var(--space-5);
+    }
+
+    .site-menu__sections a {
+      font-size: var(--text-base);
     }
 
     .site-menu__foot {
@@ -506,23 +571,23 @@ const onContact = isCurrentPage(path(routes.contacto), currentPath);
       }
     }
 
-    /* Links rise in one after another, each under a rule that draws across. */
-    .site-menu:popover-open .site-menu__list li,
     .site-menu:popover-open :global(.site-menu__cariblanco) {
       animation: menu-peek 0.6s cubic-bezier(0.3, 1.4, 0.5, 1) 0.45s both;
     }
 
+    /* Links rise in one after another, each under a rule that draws across. */
+    .site-menu:popover-open .site-menu__list > li,
     .site-menu:popover-open .site-menu__foot {
       animation: menu-rise 0.5s var(--ease-out) both;
       animation-delay: calc(0.16s + var(--i, 0) * 0.055s);
     }
 
-    .site-menu__list li {
+    .site-menu__list > li {
       position: relative;
       border-top-color: transparent;
     }
 
-    .site-menu__list li::before {
+    .site-menu__list > li::before {
       content: '';
       position: absolute;
       inset: -1px 0 auto 0;
@@ -531,7 +596,7 @@ const onContact = isCurrentPage(path(routes.contacto), currentPath);
       transform-origin: left center;
     }
 
-    .site-menu:popover-open .site-menu__list li::before {
+    .site-menu:popover-open .site-menu__list > li::before {
       animation: menu-rule 0.6s var(--ease-out) both;
       animation-delay: calc(0.12s + var(--i, 0) * 0.055s);
     }
@@ -636,11 +701,11 @@ const onContact = isCurrentPage(path(routes.contacto), currentPath);
     }
   }
 
-  /* "Conversemos" does not fit beside the wordmark, language switch, and
-     menu until about 540px. Below that, the same action is the first control
-     in the menu. */
+  /* Contacto does not fit beside the wordmark, language switch and menu
+     button until about 540px. Below that, it is at the foot of the menu. */
   @media (max-width: 540px) {
-    .site-header__actions :global(.btn) {
+    .site-header__actions :global(.btn),
+    .site-header__here {
       display: none;
     }
   }

@@ -78,7 +78,6 @@ export function breadcrumbJsonLd(
  */
 export function servicesJsonLd(siteUrl: URL, locale: Locale): Record<string, unknown> {
   const t = getMessages(locale);
-  const servicios = localizePath(routes.servicios, locale);
 
   return {
     '@context': 'https://schema.org',
@@ -89,7 +88,7 @@ export function servicesJsonLd(siteUrl: URL, locale: Locale): Record<string, unk
       '@type': 'Service',
       name: service.name,
       description: service.summary,
-      url: new URL(`${servicios}#${service.id}`, siteUrl).href,
+      url: new URL(service.href, siteUrl).href,
       position: index + 1,
       areaServed: { '@type': 'Country', name: 'Costa Rica' },
       provider: { '@id': new URL('#business', siteUrl).href },

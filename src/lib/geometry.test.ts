@@ -21,16 +21,13 @@ describe('smoothClosedPath', () => {
     assert.ok(d.endsWith(' 0 0Z'));
   });
 
-  it('respects the requested precision and never prints -0', () => {
-    const d = smoothClosedPath(
-      [
-        [0.04, -0.04],
-        [5.55, 1.25],
-        [2.5, 7.75],
-      ],
-      1,
-    );
-    assert.ok(!d.includes('-0 ') && !d.includes('-0C'));
+  it('rounds to whole units and never prints -0', () => {
+    const d = smoothClosedPath([
+      [0.04, -0.04],
+      [5.55, 1.25],
+      [2.5, 7.75],
+    ]);
+    assert.ok(!d.includes('.') && !d.includes('-0'));
     assert.match(d, /^M0 0C/);
   });
 });

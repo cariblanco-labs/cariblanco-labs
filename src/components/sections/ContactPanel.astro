@@ -6,10 +6,12 @@
  */
 import Button from '@/components/ui/Button.astro';
 import Cariblanco from '@/components/visuals/Cariblanco.astro';
+import { getServices } from '@/data/services';
 import { emailUrl, formatWhatsapp, site, whatsappUrl } from '@/data/site';
 import { useI18n } from '@/i18n';
 
-const { t } = useI18n(Astro);
+const { locale, t } = useI18n(Astro);
+const interests = [...getServices(locale).map((service) => service.name), t.contact.interestUnsure];
 const whatsapp = whatsappUrl(t.meta.whatsappMessage);
 const email = emailUrl(t.meta.emailSubject);
 const formAction = site.contact.whatsappNumber !== null ? `https://wa.me/${site.contact.whatsappNumber}` : null;
@@ -136,7 +138,7 @@ if (whatsapp === null && email === null) {
               data-label={t.contact.interestLabel}
             >
               <option value="" disabled selected>{t.contact.interestPlaceholder}</option>
-              {t.contact.interests.map((interest) => <option value={interest}>{interest}</option>)}
+              {interests.map((interest) => <option value={interest}>{interest}</option>)}
             </select>
           </div>
           <div class="contact-form__field-group contact-form__field-group--wide">

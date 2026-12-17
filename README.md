@@ -1,6 +1,6 @@
 # Cariblanco Labs website
 
-Static marketing site for Cariblanco Labs, a Costa Rica studio that builds and looks after websites, and can add an intelligent assistant (on the site, WhatsApp or social media), for businesses and organizations. Built with [Astro](https://astro.build) 7 and strict TypeScript.
+Static marketing site for Cariblanco Labs, a Costa Rica studio that offers webpages, loyalty cards, reservation systems, e-commerce and marketing to businesses and organizations. Built with [Astro](https://astro.build) 7 and strict TypeScript.
 
 Costa Rican Spanish lives at `/es/`; English at `/en/`. There is no database, CMS, authentication, or server-side rendering.
 
@@ -52,8 +52,6 @@ Every page lives under `/es/…` or `/en/…`. Public slugs follow the language:
 | --- | --- | --- |
 | Home | `/es/` | `/en/` |
 | Services | `/es/servicios/` | `/en/services/` |
-| Automation | `/es/automatizacion/` | `/en/automation/` |
-| Process | `/es/proceso/` | `/en/process/` |
 | About | `/es/nosotros/` | `/en/about/` |
 | Contact | `/es/contacto/` | `/en/contact/` |
 | Privacy | `/es/privacidad/` | `/en/privacy/` |
@@ -100,9 +98,7 @@ src/
   pages/decor/              static contour backgrounds (`/decor/contours-*.svg`)
   templates/                page bodies
   components/
-    sections/               page sections; long ones split into folders
-                            (`about/`, `automation/`)
-    scenes/process/         the five process scenes and the ownership deed
+    sections/               page sections; the About story is split into `about/`
     visuals/                drawings (Contours inline, Terrain as cached file)
     ui/                     buttons, headers, labels
   styles/                   tokens and global CSS
@@ -119,19 +115,18 @@ and posed by `Cariblanco.astro`:
 | Pose | Where |
 |---|---|
 | `head` | Wordmark (tilts on hover) and `public/favicon.svg` |
-| `hang` (`swing`, `look`) | Under the hero's branch (two hold points), 404, About troop |
+| `hang` (`swing`, `look`) | Under the hero's branch (two hold points), 404, About troop, the reservations drawing |
 | `leap` | Between the hero's two hold points: wind-up, arc over the branch, catch and swing |
-| `walk` | Along the home steps' vine when it scrolls in |
-| `sit` (`hold`, `think`, `curious`) | The hero troop (mother and young, thinker, one with a stone), on the home phone, on the contact form, the troop on `CtaBand`'s liana, the service drawings, About traits, services close |
-| `sleep` | On its branch in the automation after-hours section |
-| `peek` | Footer, mobile menu, the shop drawing's bag |
+| `walk` | Not placed on a page today |
+| `sit` (`hold`, `think`, `curious`) | The hero troop (mother and young, thinker, one with a stone), on the contact form, the troop on `CtaBand`'s liana, three service drawings, About traits |
+| `peek` | Footer, mobile menu, the e-commerce drawing's bag |
 | busts | Founder portraits (`FounderPortraits.astro`) |
 
-Supporting motifs: `Vine.astro` (a drape across a width, or a hanging
-liana) replaces plain connector lines and is what the monkeys hang from,
-walk on and sit on; `glyphs.ts` has the vine leaf (breadcrumb separator)
-and the hand print (ownership stamp, founders' mark); the rule in
-`Plate.astro` section labels is a vine tendril.
+Supporting motifs: `Vine.astro` (a drape across a width, or the hero's
+branch) replaces plain connector lines and is what the monkeys hang from
+and sit on; `glyphs.ts` has the vine leaf (breadcrumb separator) and the
+hand print (founders' mark); the rule in `Plate.astro` section labels is a
+vine tendril.
 
 The cariblanco keeps its own colours on every ground: fur
 (`--color-fur`), `--cb-hood` and `--cb-face`. `--cb-ring` is a thin
@@ -151,7 +146,7 @@ accent on dark, poró for emphasis.
 
 ### Performance notes
 
-- **Contour lines.** `src/lib/contours.ts` computes them at build time. The hero, services band and automation band draw them inline (`Contours.astro`) so they can animate. The footer, mobile menu and closing band repeat on every page, so they use `Terrain.astro`, which points at a static `/decor/contours-*.svg` file the browser caches once.
+- **Contour lines.** `src/lib/contours.ts` computes them at build time. The hero draws them inline (`Contours.astro`) so they can animate. The footer, mobile menu and closing band repeat on every page, so they use `Terrain.astro`, which points at a static `/decor/contours-*.svg` file the browser caches once.
 - **Looping animations** pause while their section is off-screen (`src/scripts/motion.ts`), and none run under reduced motion.
 - **Caching.** `public/_headers` marks `/_astro/*` (hashed file names) as immutable. The worker only runs for page URLs (`run_worker_first` in `wrangler.jsonc`), so assets are served straight from the edge.
 - **Fonts.** Only weights that some page renders are configured. Check before adding a weight: the build downloads and ships every configured file.
@@ -169,7 +164,7 @@ Anything the business has not confirmed is `null` in `src/data/site.ts` (or the 
 - **Legal name** (`legalName`): the "Legal name" line on the privacy page.
 - **Ley 8968 note** (`privacy.lawNote` in both i18n dictionaries): the Costa Rica data-protection line on the privacy page.
 
-The services shown on the home and services pages are listed in `src/data/services.ts` (`serviceFacts`: order, which three are lead services with a drawing); their copy is under `services.items` in each dictionary. No prices are published.
+The services are listed once, in order, in `src/data/services.ts` (`serviceIds`); their copy is under `services.items` in each dictionary. The services page, home hero, mobile menu, footer, contact form and JSON-LD all read that list. No prices are published.
 
 `ContactPanel.astro` logs a console warning in dev and builds when neither WhatsApp nor email is set.
 

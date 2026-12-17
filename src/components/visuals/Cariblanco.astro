@@ -16,18 +16,17 @@
  *  - walk:  on all fours along a branch, tail up, face turned out. Feet
  *           on y = 80 of 90. `stride` moves the legs.
  *  - leap:  mid-jump to the right, arms reaching, tail hooked up.
- *  - sleep: curled up asleep on its branch, tail hanging below.
  *  - peek:  head and hands over a bottom edge.
  *  - head:  the head alone, for the wordmark.
  *
  * Colours: `color` (fur), `--cb-hood`, `--cb-face`, `--cb-ring` (outline),
- * `--cb-vine` and `--cb-leaf`. Decorative: aria-hidden. Open eyes blink
+ * `--cb-vine` and `--cb-leaf`. Decorative: aria-hidden. The eyes blink
  * now and then; nothing moves under reduced motion.
  */
-import { body, core, head, headAt, hood, limb } from './cariblanco-parts';
+import { body, core, head, headAt, limb } from './cariblanco-parts';
 
 interface Props {
-  pose?: 'sit' | 'hang' | 'walk' | 'leap' | 'sleep' | 'peek' | 'head';
+  pose?: 'sit' | 'hang' | 'walk' | 'leap' | 'peek' | 'head';
   /** On a dark ground: cream hood, pale outline, quieter vine. */
   onDark?: boolean;
   hold?: 'leaf' | 'stone';
@@ -106,18 +105,6 @@ const LEAP =
   core('cb-leap') +
   headAt(118, 34, 0.95, -12);
 
-const SLEEP =
-  `<g class="cb__tail">${limb('M66 70 C64 84 66 96 76 98 C84 99 86 90 80 88', 5)}</g>` +
-  `<g class="cb__breath">${body('<path d="M34 70 C30 50 52 34 78 36 C102 38 118 50 116 70 Z"/>')}` +
-  `${hood('M96 44 C110 46 120 56 118 70 L94 70 C90 62 90 50 96 44 Z')}</g>` +
-  limb('M98 66 C108 66 116 64 124 66') +
-  headAt(112, 54, 0.9, 8, 'shut') +
-  '<path class="cb__vine" d="M0 72 C40 70 100 76 160 70"/>' +
-  leafAt(20, 71, -120) +
-  leafAt(140, 71, 110) +
-  '<g class="cb__z" font-family="Georgia, serif" font-style="italic">' +
-  '<text x="128" y="34" font-size="11">z</text><text x="138" y="24" font-size="14">z</text></g>';
-
 const PEEK =
   headAt(40, 36, 1.15) +
   body('<rect x="20" y="49" width="15" height="14" rx="7"/><rect x="45" y="49" width="15" height="14" rx="7"/>');
@@ -127,7 +114,6 @@ const art = {
   hang: hangFrom(),
   walk: WALK,
   leap: LEAP,
-  sleep: SLEEP,
   peek: PEEK,
   head: head(),
 }[pose];
@@ -137,7 +123,6 @@ const viewBox = {
   hang: '0 0 100 150',
   walk: '0 0 130 90',
   leap: '0 0 160 90',
-  sleep: '0 20 160 90',
   peek: '0 0 80 60',
   head: '-25 -26 50 50',
 }[pose];
@@ -183,11 +168,6 @@ const viewBox = {
     --cb-vine: var(--color-fern-400);
     --cb-leaf: rgb(197 208 99 / 0.22);
   }
-
-  .cariblanco :global(.cb__z) {
-    fill: var(--cb-vine);
-  }
-
 
   .cariblanco :global(.cb__vine) {
     fill: none;
@@ -247,26 +227,6 @@ const viewBox = {
       transform-origin: 38px 108px;
       animation: cb-tail 4s ease-in-out infinite;
     }
-
-    .cariblanco--sleep :global(.cb__breath) {
-      transform-box: fill-box;
-      transform-origin: 50% 100%;
-      animation: cb-breathe 3.2s ease-in-out infinite;
-    }
-
-    .cariblanco--sleep :global(.cb__tail) {
-      transform-box: view-box;
-      transform-origin: 66px 70px;
-      animation: cb-tail 5s ease-in-out infinite;
-    }
-
-    .cariblanco--sleep :global(.cb__z text) {
-      animation: cb-z 3.2s ease-out infinite;
-    }
-
-    .cariblanco--sleep :global(.cb__z text + text) {
-      animation-delay: 1.6s;
-    }
   }
 
   @keyframes cb-blink {
@@ -292,16 +252,5 @@ const viewBox = {
   @keyframes cb-tail {
     0%, 100% { rotate: -6deg; }
     50% { rotate: 6deg; }
-  }
-
-  @keyframes cb-breathe {
-    0%, 100% { scale: 1 1; }
-    50% { scale: 1.015 1.06; }
-  }
-
-  @keyframes cb-z {
-    0% { opacity: 0; translate: 0 6px; }
-    30% { opacity: 1; }
-    100% { opacity: 0; translate: 6px -10px; }
   }
 </style>

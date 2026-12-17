@@ -1,28 +1,33 @@
 ---
 /**
- * The drawing for each lead service, shared by the home index and the
- * services page. Each shows the service itself, with a cariblanco in it:
- *  - site:      a website in a browser and a Google map pin with stars;
- *               a cariblanco sits on top of the pin.
- *  - shop:      a cariblanco peeking out of a shopping bag, between a booking
- *               calendar and a payment card.
- *  - assistant: a customer's question and the assistant's reply, after
- *               hours (the moon); the cariblanco is the one answering.
+ * The drawing for each service. Each shows the service itself, with a
+ * cariblanco in it:
+ *  - sitio:     a website in a browser and a Google map pin with stars; a
+ *               cariblanco sits on top of the pin.
+ *  - lealtad:   a loyalty card coming out of the phone's wallet, stamped with
+ *               leaves up to the reward; a cariblanco sits on it, holding up
+ *               the stone it stamps with.
+ *  - reservas:  a calendar hung from a vine, one day taken and its reminder
+ *               going out; a cariblanco hangs beside it, on the lookout.
+ *  - tienda:    a cariblanco peeking out of a shopping bag, between a parcel
+ *               and a payment card.
+ *  - marketing: a cariblanco in front of the camera for a short video, the
+ *               tag that asks for a Google review, and the review it brings.
  *
  * Line work is drawn twice: a soft offset "emboss", then the ink, which
  * draws itself in three beats (first, later, last) when the sketch scrolls
  * into view. Colours come from custom properties so the same drawing sits
  * on mist or on moss. Reduced motion shows it finished. Decorative.
  */
-import type { SketchId } from '@/data/services';
+import type { ServiceId } from '@/data/services';
 import Cariblanco from './Cariblanco.astro';
+import { LEAF_ID } from './cariblanco-parts';
 
 interface Props {
-  stage: SketchId;
-  class?: string;
+  stage: ServiceId;
 }
 
-const { stage, class: className } = Astro.props;
+const { stage } = Astro.props;
 
 /** One stroke: path data, an optional fill, and when it draws in. */
 interface Line {
@@ -41,14 +46,19 @@ function star(x: number, y: number, r: number): string {
   return `M${points.join(' L')} Z`;
 }
 
-/** A rounded pill from (x, y), w by h. */
-const pill = (x: number, y: number, w: number, h: number): string => {
-  const r = h / 2;
-  return `M${x + r} ${y} H${x + w - r} A${r} ${r} 0 0 1 ${x + w - r} ${y + h} H${x + r} A${r} ${r} 0 0 1 ${x + r} ${y} Z`;
-};
+/** A rounded rectangle from (x, y), w by h. */
+const sheet = (x: number, y: number, w: number, h: number, r: number): string =>
+  `M${x + r} ${y} H${x + w - r} A${r} ${r} 0 0 1 ${x + w} ${y + r} V${y + h - r} A${r} ${r} 0 0 1 ${x + w - r} ${y + h}` +
+  ` H${x + r} A${r} ${r} 0 0 1 ${x} ${y + h - r} V${y + r} A${r} ${r} 0 0 1 ${x + r} ${y} Z`;
 
-const drawings: Record<SketchId, { ground: [number, number, number, number]; lines: Line[] }> = {
-  site: {
+/** A rounded pill from (x, y), w by h. */
+const pill = (x: number, y: number, w: number, h: number): string => sheet(x, y, w, h, h / 2);
+
+/** The loyalty card's ten places: seven stamped, the last one the reward. */
+const places = Array.from({ length: 10 }, (_, i) => ({ x: 118 + (i % 5) * 34, y: i < 5 ? 130 : 163 }));
+
+const drawings: Record<ServiceId, { ground: [number, number, number, number]; lines: Line[] }> = {
+  sitio: {
     ground: [160, 212, 128, 12],
     lines: [
       // Browser window, toolbar and address bar.
@@ -71,41 +81,74 @@ const drawings: Record<SketchId, { ground: [number, number, number, number]; lin
       { d: 'M239 145 A7 7 0 1 0 253 145 A7 7 0 1 0 239 145 Z', fill: 'paper', beat: 'later' },
     ],
   },
-  shop: {
+  lealtad: {
+    ground: [164, 216, 126, 11],
+    lines: [
+      // The phone, with the wallet's other cards at the top.
+      { d: sheet(52, 22, 102, 192, 13), fill: 'paper' },
+      { d: pill(92, 30, 22, 4), beat: 'later' },
+      { d: 'M64 60 V54 A7 7 0 0 1 71 47 H135 A7 7 0 0 1 142 54 V60', beat: 'later' },
+      { d: 'M64 78 V72 A7 7 0 0 1 71 65 H135 A7 7 0 0 1 142 72 V78', beat: 'later' },
+      // The loyalty card: the business's name and ten places to stamp.
+      { d: sheet(92, 88, 188, 100, 8), fill: 'leaf' },
+      { d: 'M109 105 H156', beat: 'later' },
+      ...places.map(({ x, y }): Line => ({ d: pill(x - 10.5, y - 10.5, 21, 21), fill: 'paper', beat: 'last' })),
+    ],
+  },
+  reservas: {
+    ground: [160, 214, 126, 11],
+    lines: [
+      // The vine it all hangs from.
+      { d: 'M8 24 C100 36 210 36 312 18' },
+      { d: 'M8 27 C100 30 210 42 312 21', beat: 'later' },
+      // The calendar: sheet, header, its two ties and the month.
+      { d: sheet(42, 52, 150, 140, 8), fill: 'paper' },
+      { d: 'M42 78 V60 A8 8 0 0 1 50 52 H184 A8 8 0 0 1 192 60 V78 Z', fill: 'leaf', beat: 'later' },
+      { d: 'M78 31 V60', beat: 'later' },
+      { d: 'M156 32 V60', beat: 'later' },
+      { d: 'M98 66 H136', beat: 'last' },
+      // The reminder.
+      { d: 'M218 138 H290 A8 8 0 0 1 298 146 V172 A8 8 0 0 1 290 180 H230 L212 194 L216 180 A8 8 0 0 1 210 172 V146 A8 8 0 0 1 218 138 Z', fill: 'leaf' },
+      { d: 'M242 153 H286', beat: 'last' },
+      { d: 'M242 165 H272', beat: 'last' },
+    ],
+  },
+  tienda: {
     ground: [160, 200, 130, 12],
     lines: [
-      // Booking calendar.
-      { d: 'M34 92 H96 C100 92 103 95 103 99 V160 C103 164 100 167 96 167 H34 C30 167 27 164 27 160 V99 C27 95 30 92 34 92 Z', fill: 'paper' },
-      { d: 'M27 108 H103', beat: 'later' },
-      { d: 'M44 86 V98', beat: 'later' },
-      { d: 'M86 86 V98', beat: 'later' },
+      // A parcel, ready to go: the box, its edges and the tape.
+      { d: 'M28 132 L62 115 L96 132 V180 L62 197 L28 180 Z', fill: 'paper' },
+      { d: 'M28 132 L62 149 L96 132', beat: 'later' },
+      { d: 'M62 149 V197', beat: 'later' },
+      { d: 'M45 123.5 L79 140.5 V153', beat: 'last' },
       // Payment card: stripe, number, contactless.
       { d: 'M214 118 L282 128 C286 128.6 288.6 132.4 288 136.4 L282 176 C281.4 180 277.6 182.6 273.6 182 L206 172 C202 171.4 199.4 167.6 200 163.6 L206 124 C206.6 120 210.4 117.4 214 118 Z', fill: 'leaf' },
-      { d: 'M204 140 L287 152', beat: 'later' },
+      { d: 'M204 140 L285.6 151.8', beat: 'later' },
       { d: 'M214 162 L236 165.3', beat: 'last' },
       { d: 'M262 136 A8 8 0 0 1 265 145 M268 134 A14 14 0 0 1 272 149', beat: 'last' },
-      // The bag, its handles and a price tag.
-      { d: 'M138 96 C136 66 184 66 182 96', beat: 'later' },
+      // The bag, its handle over the cariblanco's head, and a price tag.
+      { d: 'M130 96 C127 26 193 26 190 96', beat: 'later' },
       { d: 'M118 96 H202 L210 198 H110 Z', fill: 'paper' },
       { d: 'M150 128 H170 L176 136 L170 144 H150 Z', fill: 'leaf', beat: 'last' },
     ],
   },
-  assistant: {
-    ground: [160, 214, 130, 11],
+  marketing: {
+    ground: [160, 222, 130, 10],
     lines: [
-      // The customer asks.
-      { d: 'M58 34 H156 C163 34 168 39 168 46 V64 C168 71 163 76 156 76 H72 L54 88 L58 76 C51 75 46 70 46 64 V46 C46 39 51 34 58 34 Z', fill: 'paper' },
-      { d: 'M62 50 H150', beat: 'later' },
-      { d: 'M62 61 H124', beat: 'later' },
-      // The assistant answers.
-      { d: 'M120 96 H226 C233 96 238 101 238 108 V136 C238 143 233 148 226 148 L238 160 L208 148 H120 C113 148 108 143 108 136 V108 C108 101 113 96 120 96 Z', fill: 'leaf' },
-      { d: 'M122 112 H222', beat: 'later' },
-      { d: 'M122 123 H214', beat: 'later' },
-      { d: 'M122 134 H184', beat: 'later' },
-      // And the conversation goes on.
-      { d: pill(38, 168, 64, 20), beat: 'last' },
-      // After hours.
-      { d: 'M280 26 C270 28 264 38 266 48 C268 58 278 64 288 62 C282 58 278 50 279 42 C280 34 284 28 290 26 C287 25 283 25 280 26 Z', fill: 'leaf', beat: 'last' },
+      // The phone filming, on its tripod: frame marks, time and shutter.
+      { d: 'M160 188 V200 M160 200 L134 224 M160 200 L186 224 M160 200 V226' },
+      { d: sheet(108, 14, 104, 176, 13), fill: 'paper' },
+      { d: 'M122 64 V54 H132 M188 54 H198 V64 M122 146 V156 H132 M188 156 H198 V146', beat: 'later' },
+      { d: 'M134 30 H152', beat: 'later' },
+      { d: pill(152, 168, 16, 16), beat: 'later' },
+      // The branch the star of the video sits on.
+      { d: 'M108 140 C136 145 184 145 212 139', beat: 'later' },
+      // The tag for reviews, standing on the counter: tap here.
+      { d: sheet(30, 150, 54, 66, 7), fill: 'leaf' },
+      { d: 'M47 166 A9 9 0 0 1 47 178 M54 161 A16 16 0 0 1 54 183 M61 156 A23 23 0 0 1 61 188', beat: 'last' },
+      // The review it brings.
+      { d: 'M234 62 H298 A8 8 0 0 1 306 70 V96 A8 8 0 0 1 298 104 H250 L232 118 L236 104 H234 A8 8 0 0 1 226 96 V70 A8 8 0 0 1 234 62 Z', fill: 'paper' },
+      { d: 'M238 92 H286', beat: 'last' },
     ],
   },
 };
@@ -114,8 +157,8 @@ const art = drawings[stage];
 const [gx, gy, grx, gry] = art.ground;
 ---
 
-<div class:list={['sketch', 'reveal', className]}>
-  <svg class="plan__draw" viewBox="0 0 320 240" fill="none">
+<div class="sketch reveal">
+  <svg class="plan__draw" viewBox="0 0 320 240" fill="none" aria-hidden="true" focusable="false">
     <ellipse class="plan__ground" cx={gx} cy={gy} rx={grx} ry={gry} />
 
     <g class="plan__emboss" stroke-linecap="round" stroke-linejoin="round">
@@ -123,7 +166,7 @@ const [gx, gy, grx, gry] = art.ground;
     </g>
 
     {/* In the bag: drawn before the ink, so the bag's front covers it. */}
-    {stage === 'shop' && (
+    {stage === 'tienda' && (
       <g class="plan__monkey">
         <Cariblanco pose="peek" x={125} y={46} width={70} height={52.5} />
       </g>
@@ -144,7 +187,7 @@ const [gx, gy, grx, gry] = art.ground;
       ))}
     </g>
 
-    {stage === 'site' && (
+    {stage === 'sitio' && (
       <>
         <g class="plan__dots">
           <circle cx="68" cy="40" r="2.2" /><circle cx="76" cy="40" r="2.2" /><circle cx="84" cy="40" r="2.2" />
@@ -160,31 +203,62 @@ const [gx, gy, grx, gry] = art.ground;
       </>
     )}
 
-    {stage === 'shop' && (
+    {stage === 'lealtad' && (
       <>
         <g class="plan__dots">
-          {[0, 1, 2, 3].map((c) => [0, 1, 2].map((r) => <circle cx={40 + c * 16} cy={122 + r * 15} r="1.8" />))}
+          {places.slice(0, 7).map(({ x, y }) => (
+            <use href={`#${LEAF_ID}`} transform={`translate(${x} ${y + 6.5}) scale(.88)`} />
+          ))}
         </g>
-        <g class="plan__bud">
-          <circle class="plan__booked" cx="88" cy="137" r="7" />
-          <circle class="plan__bud--clay" cx="88" cy="137" r="2.2" />
-          <circle class="plan__bud--clay" cx="155" cy="136" r="2.4" />
+        <path class="plan__bud plan__bud--clay" d={star(254, 163, 6.5)} />
+        {/* Sits on the card's top edge. */}
+        <g class="plan__monkey">
+          <Cariblanco pose="sit" hold="stone" x={218} y={34.3} width={37} height={69.4} />
         </g>
       </>
     )}
 
-    {stage === 'assistant' && (
+    {stage === 'reservas' && (
       <>
-        <g class="plan__dots plan__typing">
-          <circle cx="58" cy="178" r="2.4" /><circle cx="70" cy="178" r="2.4" /><circle cx="82" cy="178" r="2.4" />
+        <g class="plan__bud plan__foliage">
+          {[[26, 27, 60], [122, 33, 118], [208, 31, 64], [300, 20, 64]].map(([x, y, turn]) => (
+            <use href={`#${LEAF_ID}`} transform={`translate(${x} ${y}) rotate(${turn})`} />
+          ))}
+        </g>
+        <g class="plan__dots">
+          {[0, 1, 2, 3, 4, 5, 6].map((c) => [0, 1, 2, 3].map((r) => <circle cx={57 + c * 20} cy={97 + r * 25} r="1.8" />))}
         </g>
         <g class="plan__bud">
-          <path class="plan__bud--clay" d="M100 92 L103 101 L112 104 L103 107 L100 116 L97 107 L88 104 L97 101 Z" />
-          <circle class="plan__star" cx="250" cy="44" r="1.6" />
-          <circle class="plan__star" cx="300" cy="66" r="1.4" />
+          <circle class="plan__booked" cx="137" cy="122" r="9" />
+          <circle class="plan__bud--clay" cx="137" cy="122" r="2.6" />
+          <path
+            class="plan__bud--clay"
+            d="M219 165 C221.5 162.5 221.5 160 221.5 157.5 C221.5 153.5 223.5 151 227 151 C230.5 151 232.5 153.5 232.5 157.5 C232.5 160 232.5 162.5 235 165 Z M224.5 167 H229.5 A2.5 2.5 0 0 1 224.5 167 Z"
+          />
+        </g>
+        {/* Holds the vine (at 10 of its 150-tall box) by its tail and a hand. */}
+        <g class="plan__monkey">
+          <Cariblanco pose="hang" look vine={false} x={228} y={18.5} width={64} height={96} />
+        </g>
+      </>
+    )}
+
+    {stage === 'tienda' && <circle class="plan__bud plan__bud--clay" cx="155" cy="136" r="2.4" />}
+
+    {stage === 'marketing' && (
+      <>
+        <g class="plan__bud plan__bud--clay">
+          <circle cx="125" cy="30" r="3.4" />
+          <circle cx="160" cy="176" r="4.4" />
+          <path d={star(57, 202, 5)} />
+          {[0, 1, 2, 3, 4].map((i) => <path d={star(241 + i * 12.5, 78, 5)} />)}
+        </g>
+        <g class="plan__bud plan__foliage">
+          <use href={`#${LEAF_ID}`} transform="translate(122 142) rotate(52) scale(.8)" />
+          <use href={`#${LEAF_ID}`} transform="translate(193 141.6) rotate(44) scale(.8)" />
         </g>
         <g class="plan__monkey">
-          <Cariblanco pose="sit" hold="leaf" x={246} y={147} width={44} height={82.5} />
+          <Cariblanco pose="sit" curious x={134} y={67.5} width={52} height={97.5} />
         </g>
       </>
     )}
@@ -243,9 +317,13 @@ const [gx, gy, grx, gry] = art.ground;
     fill: var(--sketch-paper);
   }
 
-  .sketch :global(.plan__dots),
-  .sketch :global(.plan__star) {
+  .sketch :global(.plan__dots) {
     fill: currentColor;
+  }
+
+  .sketch :global(.plan__foliage) {
+    fill: var(--sketch-leaf);
+    stroke: currentColor;
   }
 
   .sketch :global(.plan__bud--clay) {
@@ -261,6 +339,7 @@ const [gx, gy, grx, gry] = art.ground;
   .sketch :global(.plan__monkey) {
     color: var(--color-fur);
     --cb-hood: var(--sketch-mark);
+    --cb-edge: var(--sketch-ink);
     --cb-ring: var(--sketch-ring);
     --cb-leaf: var(--sketch-leaf);
     --cb-vine: var(--sketch-ink);
@@ -316,19 +395,6 @@ const [gx, gy, grx, gry] = art.ground;
       animation: sketch-monkey 0.5s cubic-bezier(0.3, 1.4, 0.5, 1) 1.2s forwards;
     }
 
-    /* Someone is typing. */
-    .sketch :global(.plan__typing circle) {
-      animation: sketch-typing 1.2s ease-in-out 1.6s infinite;
-    }
-
-    .sketch :global(.plan__typing circle:nth-child(2)) {
-      animation-delay: 1.8s;
-    }
-
-    .sketch :global(.plan__typing circle:nth-child(3)) {
-      animation-delay: 2s;
-    }
-
     /* Below the fold the motion script holds the drawing until it is seen. */
     .sketch.reveal--wait:not(.is-in) :global(*) {
       animation-play-state: paused;
@@ -361,15 +427,6 @@ const [gx, gy, grx, gry] = art.ground;
     to {
       opacity: 1;
       translate: 0 0;
-    }
-  }
-
-  @keyframes sketch-typing {
-    0%, 60%, 100% {
-      translate: 0 0;
-    }
-    30% {
-      translate: 0 -3px;
     }
   }
 </style>
