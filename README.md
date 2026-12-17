@@ -138,10 +138,10 @@ at all under reduced motion. The head and the vine leaf are defined once
 per page (`CariblancoDefs.astro`) and referenced with `<use>`, to keep the
 HTML inside the size budget.
 
-The palette comes from the animal (see `src/styles/tokens.css`): fur for
+The palette has seven roles (ground, band, surface, ink, deep, accent,
+signal), listed at the top of `src/styles/tokens.css`. It comes from the animal: fur for
 dark sections, hood cream for the page and its sheets, face blush as the
-soft warm note (founder portraits, the About commitments band, text
-selection), with the canopy around it: moss line work, leaf green as the
+soft warm note (founder portraits, text selection), with the canopy around it: moss line work, leaf green as the
 accent on dark, poró for emphasis.
 
 ### Performance notes
