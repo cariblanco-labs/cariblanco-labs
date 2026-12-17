@@ -72,10 +72,10 @@ export const en = {
     nosotros: {
       title: 'About Cariblanco Labs',
       description:
-        'Cariblanco Labs looks after websites for businesses in Costa Rica. The work is technical, and it stays in your name.',
+        'Cariblanco Labs is a boutique, AI-native consultancy based in Costa Rica. A premium service for businesses and organizations.',
       eyebrow: 'About',
       heading: "We look after your business's website.",
-      lede: 'For businesses and organizations in Costa Rica. The site stays in your name.',
+      lede: 'A boutique, AI-native consultancy based in Costa Rica. A premium service for businesses and organizations.',
       closeTitle: "Let's talk about your business.",
     },
     contacto: {
@@ -101,7 +101,7 @@ export const en = {
     /** One sentence in two parts: `titleEm` is the accent, on its own line. */
     title: 'We transform your business for a new era of',
     titleEm: 'artificial intelligence',
-    lede: 'A studio based in Costa Rica, with the mission of delivering modern digital infrastructure to businesses.',
+    lede: 'A boutique, AI-native consultancy based in Costa Rica. We give every business a premium, hands-on service.',
     startConversation: "Let's talk",
     writeWhatsApp: "Let's talk",
   },
@@ -111,14 +111,6 @@ export const en = {
     text: 'We bring your digital presence into one simple system. We write, configure and connect everything; you only approve.',
     promiseLabel: 'The offer',
     promise: 'A modern digital presence and an easier way to collect reviews.',
-    outcomesLabel: 'What we solve',
-    problems: [
-      { problem: 'Customers cannot find you online', solution: 'Modern website + Google Business Profile' },
-      { problem: 'Reviews arrive too slowly or not at all', solution: 'NFC tag that opens the Google review form' },
-      { problem: 'Customers do not come back', solution: 'Loyalty card in Apple or Google Wallet' },
-      { problem: 'There is no social content', solution: 'Short marketing videos every month' },
-      { problem: 'Customers cannot book or buy online', solution: 'Bookings, online store and digital payments' },
-    ],
     packageLabel: 'How your plan is built',
     packageTitle: 'One base plan. Modules for what your business needs.',
     coreLabel: 'Base plan',
@@ -333,7 +325,7 @@ export const en = {
         },
         {
           title: 'Uses tools',
-          text: 'We pick the right tool for each job, and it stays in your name.',
+          text: 'We pick the right tool for each job.',
         },
         {
           title: 'Moves in a troop',

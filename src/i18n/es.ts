@@ -72,10 +72,10 @@ export const es = {
     nosotros: {
       title: 'Sobre Cariblanco Labs',
       description:
-        'Cariblanco Labs cuida el sitio de negocios en Costa Rica. El trabajo es técnico y queda a su nombre.',
+        'Cariblanco Labs es una consultora boutique nativa en IA, con sede en Costa Rica. Un servicio premium para empresas y organizaciones.',
       eyebrow: 'Nosotros',
       heading: 'Cuidamos el sitio de su negocio.',
-      lede: 'Para empresas y organizaciones en Costa Rica. El sitio queda a su nombre.',
+      lede: 'Una consultora boutique nativa en IA, con sede en Costa Rica. Un servicio premium para empresas y organizaciones.',
       closeTitle: 'Conversemos sobre su negocio.',
     },
     contacto: {
@@ -101,7 +101,7 @@ export const es = {
     /** One sentence in two parts: `titleEm` is the accent, on its own line. */
     title: 'Transformamos su negocio para una nueva era de',
     titleEm: 'inteligencia artificial',
-    lede: 'Un estudio con sede en Costa Rica, con la misión de llevar infraestructura digital moderna a los negocios.',
+    lede: 'Una consultora boutique nativa en IA, con sede en Costa Rica. Damos a cada negocio un servicio premium y de cerca.',
     startConversation: 'Conversemos',
     writeWhatsApp: 'Conversemos',
   },
@@ -111,14 +111,6 @@ export const es = {
     text: 'Centralizamos su presencia digital en un sistema sencillo. Nosotros escribimos, configuramos y conectamos todo; usted solo aprueba.',
     promiseLabel: 'La oferta',
     promise: 'Presencia digital moderna y reseñas más fáciles de recibir.',
-    outcomesLabel: 'Lo que resolvemos',
-    problems: [
-      { problem: 'No lo encuentran en línea', solution: 'Sitio moderno + perfil de Google Business' },
-      { problem: 'Pierde reseñas por falta de seguimiento', solution: 'Etiqueta NFC para pedir una reseña de Google' },
-      { problem: 'Los clientes no vuelven', solution: 'Tarjeta de fidelidad en Apple o Google Wallet' },
-      { problem: 'Le falta contenido para redes', solution: 'Videos cortos de marketing cada mes' },
-      { problem: 'No vende ni recibe reservas en línea', solution: 'Reservas, tienda en línea y pagos digitales' },
-    ],
     packageLabel: 'Cómo se arma su plan',
     packageTitle: 'Un plan base. Módulos según lo que necesite su negocio.',
     coreLabel: 'Plan base',
@@ -334,7 +326,7 @@ export const es = {
         },
         {
           title: 'Usa herramientas',
-          text: 'Escogemos la herramienta justa para cada trabajo, y queda a su nombre.',
+          text: 'Escogemos la herramienta justa para cada trabajo.',
         },
         {
           title: 'Anda en tropa',

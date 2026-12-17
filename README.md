@@ -117,7 +117,7 @@ and posed by `Cariblanco.astro`:
 | `head` | Wordmark (tilts on hover) and `public/favicon.svg` |
 | `hang` (`swing`, `look`) | Under the hero's branch (two hold points), 404, About troop, the reservations drawing |
 | `leap` | Between the hero's two hold points, once as the page opens: wind-up, arc over the branch, catch and swing |
-| `walk` (`stride`) | Crossing the first vine of "What we solve" on the home page, once, as it is seen |
+| `walk` (`stride`) | Not placed on a page today |
 | `sit` (`hold`, `think`, `curious`) | The hero troop (mother and young, thinker, one with a stone), on the contact form, the troop on `CtaBand`'s liana, three service drawings, About traits |
 | `peek` | Footer, mobile menu, the e-commerce drawing's bag |
 | busts | Founder portraits (`FounderPortraits.astro`) |
