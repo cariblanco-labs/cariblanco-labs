@@ -1,7 +1,8 @@
 ---
 /**
- * The offer: what it does, the promise and its four pillars (outcome,
- * certainty, time, effort: Hormozi's value equation), then the plan (the base, and the
+ * The offer: what it does, the promise (a cariblanco holds it out) and its
+ * four pillars (outcome, certainty, time, effort: Hormozi's value equation),
+ * then the plan (the base, and the
  * modules that add to it) and the launch.
  */
 import Plate from '@/components/ui/Plate.astro';
@@ -13,15 +14,6 @@ import { routes, useI18n } from '@/i18n';
 const { t, path } = useI18n(Astro);
 const offer = t.grandSlam;
 
-/** One cariblanco per pillar, same order as `grandSlam.pillars`: it reaches
-    for the result, holds on to something solid, is on its way, and rests. */
-const pillarMonkeys = [
-  { pose: 'leap', look: true },
-  { pose: 'sit', hold: 'stone' },
-  { pose: 'walk', stride: true },
-  { pose: 'sit', hold: 'leaf', curious: true },
-] as const;
-const pillars = offer.pillars.map((item, index) => ({ ...item, monkey: pillarMonkeys[index % pillarMonkeys.length]! }));
 
 ---
 
@@ -35,15 +27,15 @@ const pillars = offer.pillars.map((item, index) => ({ ...item, monkey: pillarMon
 
     <div class="offer__promise">
       <p class="label">{offer.promiseLabel}</p>
+      <div class="offer__presenter" aria-hidden="true">
+        <Cariblanco pose="sit" hold="leaf" look vine={false} class="offer__presenter-monkey" />
+      </div>
       <p>{offer.promise}</p>
     </div>
 
     <ol class="pitch">
-      {pillars.map(({ label, title, text, monkey }) => (
+      {offer.pillars.map(({ label, title, text }) => (
         <li class="pitch__item">
-          <div class={`pitch__perch pitch__perch--${monkey.pose}`} aria-hidden="true">
-            <Cariblanco {...monkey} vine={false} class="pitch__monkey" />
-          </div>
           <p class="label">{label}</p>
           <h3>{title}</h3>
           <p>{text}</p>
@@ -141,10 +133,26 @@ const pillars = offer.pillars.map((item, index) => ({ ...item, monkey: pillarMon
 
   .offer__promise .label {
     grid-column: 1 / 4;
+    grid-row: 1;
+  }
+
+  /* The one cariblanco of the offer, sitting on the line under the promise. */
+  .offer__presenter {
+    grid-column: 1 / 4;
+    grid-row: 2;
+    align-self: end;
+    margin-bottom: calc(-1 * var(--space-stack));
+  }
+
+  .offer__presenter :global(.offer__presenter-monkey) {
+    display: block;
+    width: auto;
+    height: 6.5rem;
   }
 
   .offer__promise > p:last-child {
     grid-column: 4 / -1;
+    grid-row: 1 / span 2;
     max-width: 34ch;
     font-family: var(--font-display);
     font-size: var(--text-2xl);
@@ -157,7 +165,7 @@ const pillars = offer.pillars.map((item, index) => ({ ...item, monkey: pillarMon
     margin-top: var(--space-section);
   }
 
-  /* ---- The pitch: four pillars, a cariblanco on each ---- */
+  /* ---- The pitch: four pillars ---- */
   .pitch {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -165,29 +173,6 @@ const pillars = offer.pillars.map((item, index) => ({ ...item, monkey: pillarMon
     margin: var(--space-7) 0 0;
     padding: 0;
     list-style: none;
-  }
-
-  .pitch__perch {
-    display: flex;
-    align-items: flex-end;
-    height: 8rem;
-    margin-bottom: var(--space-5);
-    border-bottom: 1px solid var(--color-rule-strong);
-  }
-
-  .pitch__perch :global(.pitch__monkey) {
-    width: auto;
-    height: 7.25rem;
-    margin-left: var(--space-2);
-  }
-
-  .pitch__perch--walk :global(.pitch__monkey) {
-    height: 4.6rem;
-  }
-
-  .pitch__perch--leap :global(.pitch__monkey) {
-    height: 6.25rem;
-    margin-bottom: 1.25rem;
   }
 
   .pitch__item .label {
@@ -374,6 +359,19 @@ const pillars = offer.pillars.map((item, index) => ({ ...item, monkey: pillarMon
     .offer__promise .label,
     .offer__promise > p:last-child {
       grid-column: 1 / -1;
+      grid-row: auto;
+    }
+
+    /* Under the promise, at the right, on the line. */
+    .offer__presenter {
+      grid-column: 1 / -1;
+      grid-row: 3;
+      justify-self: end;
+      margin-top: calc(-1 * var(--space-5));
+    }
+
+    .offer__presenter :global(.offer__presenter-monkey) {
+      height: 5rem;
     }
 
     .offer__package-grid,
@@ -386,10 +384,6 @@ const pillars = offer.pillars.map((item, index) => ({ ...item, monkey: pillarMon
       gap: var(--space-6);
     }
 
-    .pitch__perch {
-      height: 6.5rem;
-      margin-bottom: var(--space-4);
-    }
 
     /* Stacked, the list leaves no room to fill. */
     .offer__core-plant {
