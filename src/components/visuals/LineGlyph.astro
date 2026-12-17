@@ -8,7 +8,7 @@
  * The lines grow once when that block is seen; reduced motion, or no
  * motion script, shows them finished.
  */
-export type GlyphName = 'key' | 'square' | 'ledger' | 'quiet';
+export type GlyphName = 'key' | 'square' | 'ledger' | 'megaphone';
 
 interface Props {
   name: GlyphName;
@@ -41,10 +41,10 @@ const glyphs: Record<GlyphName, { lines: string[]; accent?: string }> = {
     ],
     accent: 'M27 28 H31',
   },
-  // A megaphone, struck through: Not marketing.
-  quiet: {
+  // A megaphone: Focused marketing.
+  megaphone: {
     lines: ['M7 20 V29 H14 L29 37 V12 L14 20 Z', 'M14 20 V29', 'M34 19 C 36.5 21.5 36.5 27.5 34 30'],
-    accent: 'M6 42 L42 6',
+    accent: 'M38.5 15 C 43 19.5 43 29.5 38.5 34',
   },
 };
 

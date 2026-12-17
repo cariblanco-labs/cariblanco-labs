@@ -72,7 +72,7 @@ export const es = {
     nosotros: {
       title: 'Sobre Cariblanco Labs',
       description:
-        'Cariblanco Labs cuida el sitio de negocios en Costa Rica. El trabajo es técnico y queda a su nombre. No somos una agencia de mercadeo.',
+        'Cariblanco Labs cuida el sitio de negocios en Costa Rica. El trabajo es técnico y queda a su nombre.',
       eyebrow: 'Nosotros',
       heading: 'Cuidamos el sitio de su negocio.',
       lede: 'Para empresas y organizaciones en Costa Rica. El sitio queda a su nombre.',
@@ -98,32 +98,31 @@ export const es = {
   },
   hero: {
     place: 'Costa Rica',
-    /** The services, one phrase each, so a name is not split between lines. */
-    title: ['Páginas web,', 'tarjetas de lealtad,', 'reservas,', 'e-commerce', 'y marketing'],
-    titleEm: 'para su negocio.',
-    lede: 'Somos un estudio de Costa Rica. Puede contratar un servicio o varios; todo queda a su nombre.',
+    /** One sentence in two parts: `titleEm` is the accent, on its own line. */
+    title: 'Transformamos su negocio para una nueva era de',
+    titleEm: 'inteligencia artificial',
+    lede: 'Un estudio con sede en Costa Rica, con la misión de llevar infraestructura digital moderna a los negocios.',
     startConversation: 'Conversemos',
     writeWhatsApp: 'Conversemos',
   },
   grandSlam: {
     eyebrow: 'Negocio en piloto automático',
-    title: 'Su negocio encontrado, reservado y elegido otra vez.',
-    text: 'Centralizamos su presencia digital y la atención al cliente en un sistema sencillo. Nosotros escribimos, configuramos y conectamos todo; usted solo aprueba.',
+    title: 'Que lo encuentren, le reserven y lo vuelvan a elegir.',
+    text: 'Centralizamos su presencia digital en un sistema sencillo. Nosotros escribimos, configuramos y conectamos todo; usted solo aprueba.',
     promiseLabel: 'La oferta',
-    promise: 'Presencia digital moderna, atención por WhatsApp con asistencia inteligente y reseñas más fáciles de recibir.',
+    promise: 'Presencia digital moderna y reseñas más fáciles de recibir.',
     outcomesLabel: 'Lo que resolvemos',
     problems: [
       { problem: 'No lo encuentran en línea', solution: 'Sitio moderno + perfil de Google Business' },
-      { problem: 'Pierden reseñas por falta de seguimiento', solution: 'Etiqueta NFC para pedir una reseña de Google' },
-      { problem: 'Los mensajes de WhatsApp llegan tarde', solution: 'WhatsApp Business + asistente disponible 24/7' },
+      { problem: 'Pierde reseñas por falta de seguimiento', solution: 'Etiqueta NFC para pedir una reseña de Google' },
       { problem: 'Los clientes no vuelven', solution: 'Tarjeta de fidelidad en Apple o Google Wallet' },
-      { problem: 'Les falta contenido para redes', solution: 'Videos cortos de marketing cada mes' },
-      { problem: 'No venden ni reservan en línea', solution: 'Reservas, tienda en línea y pagos digitales' },
+      { problem: 'Le falta contenido para redes', solution: 'Videos cortos de marketing cada mes' },
+      { problem: 'No vende ni recibe reservas en línea', solution: 'Reservas, tienda en línea y pagos digitales' },
     ],
     packageLabel: 'Cómo se adapta',
     packageTitle: 'Un sistema central. Soluciones según su industria.',
     coreLabel: 'Base',
-    core: ['Sitio web', 'WhatsApp Business con asistente', 'Etiqueta NFC de reseñas'],
+    core: ['Sitio web', 'Etiqueta NFC de reseñas'],
     modulesLabel: 'Módulos',
     modules: [
       { name: 'Restaurantes y cafeterías', text: 'Reservas, fidelidad y videos.' },
@@ -134,7 +133,7 @@ export const es = {
     ],
     setupLabel: 'Puesta en marcha',
     setupTitle: 'Todo listo en 14 días.',
-    setupText: 'Trabajamos con una sola estructura: configuración inicial más cuidado mensual. El cuidado incluye la asistencia inteligente, el alojamiento y el mantenimiento.',
+    setupText: 'Trabajamos con una sola estructura: configuración inicial más cuidado mensual. El cuidado incluye el alojamiento y el mantenimiento.',
   },
   positioning: {
     eyebrow: 'El punto de partida',
@@ -143,7 +142,6 @@ export const es = {
     statementEm: 'Nosotros lo ordenamos.',
     p1: 'El horario, el contacto y la respuesta suelen vivir en lugares distintos.',
     p2: 'El cobro se resuelve a mano: un SINPE Móvil y una captura de pantalla en el chat.',
-    p3: 'No somos una agencia de mercadeo, ni llevamos sus redes ni trabajamos con influencers.',
     audienceTitle: 'Algunos ejemplos',
     audiences: [
       'Empresas y organizaciones',
@@ -155,7 +153,6 @@ export const es = {
     ],
     outcomesLabel: 'Resultados concretos',
     outcomes: [
-      'Responda a sus clientes mientras está ocupado o cerrado.',
       'Que lo encuentren: servicios, horario y contacto claros en Google y en su sitio.',
       'Menos citas perdidas y menos seguimiento manual.',
       'Cobre en línea con tarjeta o SINPE Móvil, sin perseguir comprobantes.',
@@ -199,7 +196,7 @@ export const es = {
       },
       {
         title: 'Publicamos',
-        text: 'Su landing page sale en línea con dominio, formulario y WhatsApp conectados.',
+        text: 'Su sitio sale en línea con dominio, formulario y WhatsApp conectados.',
       },
       {
         title: 'Mejoramos cada mes',
@@ -355,15 +352,15 @@ export const es = {
       },
       {
         title: 'Trabajo técnico',
-        text: 'Que lo encuentren, que puedan pagar y que reciban respuesta.',
+        text: 'Que lo encuentren, que le reserven y que le puedan pagar.',
       },
       {
         title: 'Costos a la vista',
         text: 'Lo que se paga a terceros (dominio, comisión de pagos, WhatsApp) va aparte, a su nombre y sin recargo.',
       },
       {
-        title: 'No es mercadeo',
-        text: 'No somos una agencia, ni llevamos sus redes ni trabajamos con influencers.',
+        title: 'Marketing concreto',
+        text: 'Videos cortos cada mes y una forma fácil de pedir reseñas en Google. No trabajamos con influencers.',
       },
     ],
   },
@@ -375,7 +372,7 @@ export const es = {
     prepareTitle: 'Qué conviene contar',
     prepareItems: [
       'Cómo atiende hoy: sitio, WhatsApp, citas o pedidos.',
-      'Qué quiere resolver primero: que lo encuentren, que pueda vender o que respondan fuera de horario.',
+      'Qué quiere resolver primero: que lo encuentren, que le reserven o que pueda vender.',
       'Cómo cobra hoy: SINPE Móvil, tarjeta, transferencia o en el local.',
     ],
     openChat: 'Abrir conversación',

@@ -7,7 +7,7 @@ import { useI18n } from '@/i18n';
 
 const { t } = useI18n(Astro);
 const about = t.about;
-const principleGlyphs: GlyphName[] = ['key', 'square', 'ledger', 'quiet'];
+const principleGlyphs: GlyphName[] = ['key', 'square', 'ledger', 'megaphone'];
 const principles = about.principles.map((item, index) => ({
   ...item,
   glyph: principleGlyphs[index] ?? 'key',

@@ -1,6 +1,6 @@
 ---
 /**
- * The offer as the headline, one supporting line, one primary action, on
+ * The promise as the headline, one supporting line, one primary action, on
  * moss. Behind it, a contour survey under a drafting grid; beside it, the
  * root network that maps the services, one root each. A strip with the
  * place closes the hero, and along its top runs a branch where a troop of
@@ -53,7 +53,7 @@ const tribeStyle = [
   <div class="container hero__layout">
     <div class="hero__copy">
       <h1 class="hero__title" id="hero-title">
-        {t.hero.title.map((part) => <><span>{part}</span>{' '}</>)}
+        {t.hero.title}{' '}
         <em>{t.hero.titleEm}</em>
       </h1>
       <p class="hero__lede">{t.hero.lede}</p>
@@ -132,18 +132,11 @@ const tribeStyle = [
     max-width: 40rem;
   }
 
-  /* Five names make a long headline: the sizes keep it to six lines at
-     most, so the button stays on the first screen. */
   .hero__title {
     font-size: clamp(2.25rem, 9.9vw, 3.6rem);
     font-weight: var(--weight-display);
     line-height: 1.02;
     letter-spacing: -0.025em;
-  }
-
-  /* A service's name goes to the next line whole, if it fits on one. */
-  .hero__title span {
-    display: inline-block;
   }
 
   .hero__title em {

@@ -7,7 +7,7 @@ export const en = {
   meta: {
     siteShortDescription: 'Webpages, loyalty cards, reservations, e-commerce, and marketing in Costa Rica',
     siteDescription:
-      'We build and look after your business’s website, with a Google profile, loyalty cards, reservations, a store that takes SINPE Móvil, and marketing. For businesses and organizations in Costa Rica. The build is quoted, and third-party costs are billed to you directly.',
+      'We build and look after your business’s website, with a Google profile, loyalty cards, reservations, a store that takes SINPE Móvil, and marketing. For businesses and organizations in Costa Rica.',
     ogImageAlt: 'Illustration of an online shop in a browser frame: an example of the craft, not a client site.',
     skipToContent: 'Skip to content',
     homeAria: '{name}, home',
@@ -72,7 +72,7 @@ export const en = {
     nosotros: {
       title: 'About Cariblanco Labs',
       description:
-        'Cariblanco Labs looks after websites for businesses in Costa Rica. The work is technical, and it stays in your name. We are not a marketing agency.',
+        'Cariblanco Labs looks after websites for businesses in Costa Rica. The work is technical, and it stays in your name.',
       eyebrow: 'About',
       heading: "We look after your business's website.",
       lede: 'For businesses and organizations in Costa Rica. The site stays in your name.',
@@ -98,32 +98,31 @@ export const en = {
   },
   hero: {
     place: 'Costa Rica',
-    /** The services, one phrase each, so a name is not split between lines. */
-    title: ['Webpages,', 'loyalty cards,', 'reservations,', 'e-commerce,', 'and marketing'],
-    titleEm: 'for your business.',
-    lede: 'We are a studio in Costa Rica. Take one service or several; everything stays in your name.',
+    /** One sentence in two parts: `titleEm` is the accent, on its own line. */
+    title: 'We transform your business for a new era of',
+    titleEm: 'artificial intelligence',
+    lede: 'A studio based in Costa Rica, with the mission of delivering modern digital infrastructure to businesses.',
     startConversation: "Let's talk",
     writeWhatsApp: "Let's talk",
   },
   grandSlam: {
     eyebrow: 'Business on autopilot',
     title: 'Get found, booked and chosen again.',
-    text: 'We bring your digital presence and customer support into one simple system. We write, configure and connect everything; you only approve.',
+    text: 'We bring your digital presence into one simple system. We write, configure and connect everything; you only approve.',
     promiseLabel: 'The offer',
-    promise: 'A modern digital presence, WhatsApp support with an intelligent assistant and an easier way to collect reviews.',
+    promise: 'A modern digital presence and an easier way to collect reviews.',
     outcomesLabel: 'What we solve',
     problems: [
       { problem: 'Customers cannot find you online', solution: 'Modern website + Google Business Profile' },
       { problem: 'Reviews arrive too slowly or not at all', solution: 'NFC tag that opens the Google review form' },
-      { problem: 'WhatsApp messages arrive late or get lost', solution: 'WhatsApp Business + 24/7 assistant' },
       { problem: 'Customers do not come back', solution: 'Loyalty card in Apple or Google Wallet' },
       { problem: 'There is no social content', solution: 'Short marketing videos every month' },
       { problem: 'Customers cannot book or buy online', solution: 'Bookings, online store and digital payments' },
     ],
     packageLabel: 'How it adapts',
-    packageTitle: 'One core system. Add the modules you need.',
+    packageTitle: 'One core system. Solutions for your industry.',
     coreLabel: 'Core',
-    core: ['Website', 'WhatsApp Business with an assistant', 'Review NFC tag'],
+    core: ['Website', 'Review NFC tag'],
     modulesLabel: 'Modules',
     modules: [
       { name: 'Restaurants and cafés', text: 'Bookings, loyalty and videos.' },
@@ -134,7 +133,7 @@ export const en = {
     ],
     setupLabel: 'Launch',
     setupTitle: 'Ready in 14 days.',
-    setupText: 'We use one clear structure: initial setup plus monthly care. Care covers the intelligent assistant, hosting and ongoing maintenance.',
+    setupText: 'We use one clear structure: initial setup plus monthly care. Care covers hosting and ongoing maintenance.',
   },
   positioning: {
     eyebrow: 'Where we start',
@@ -142,7 +141,6 @@ export const en = {
     statementEm: 'We put that in order.',
     p1: 'Hours, contact, and replies tend to live in different places.',
     p2: 'Payment gets settled by hand: a SINPE Móvil transfer and a screenshot in the chat.',
-    p3: 'We are not a marketing agency, and we do not run your social media or work with influencers.',
     audienceTitle: 'A few examples',
     audiences: [
       'Businesses and organizations',
@@ -154,7 +152,6 @@ export const en = {
     ],
     outcomesLabel: 'Concrete outcomes',
     outcomes: [
-      'Reply to customers while you are busy or closed.',
       'Be findable: services, hours, and contact, clear on Google and on your site.',
       'Fewer missed appointments and less manual follow-up.',
       'Get paid online by card or SINPE Móvil, without chasing receipts.',
@@ -198,7 +195,7 @@ export const en = {
       },
       {
         title: 'Publish',
-        text: 'Your landing page goes live with a domain, form, and WhatsApp connected.',
+        text: 'Your site goes live with a domain, form, and WhatsApp connected.',
       },
       {
         title: 'Improve every month',
@@ -232,7 +229,7 @@ export const en = {
       },
       {
         q: 'Can I start with one part?',
-        a: 'Yes. Many clients start with the site and add the store or bookings later. Everything is built to connect.',
+        a: 'Yes. Many start with the site and add the store or bookings later. Everything is built to connect.',
       },
       {
         q: 'What do I need to have ready?',
@@ -341,7 +338,7 @@ export const en = {
         },
         {
           title: 'Moves in a troop',
-          text: 'We work closely with you and your team, not as a remote job from a distance.',
+          text: 'We work closely with you and your team, not as a job done from a distance.',
         },
       ],
     },
@@ -354,15 +351,15 @@ export const en = {
       },
       {
         title: 'Technical work',
-        text: 'So people can find you, pay, and get an answer.',
+        text: 'So people can find you, book, and pay.',
       },
       {
         title: 'Costs in the open',
         text: 'What third parties charge (domain, payment fees, WhatsApp) is billed separately, in your name, with no markup.',
       },
       {
-        title: 'Not marketing',
-        text: 'We are not an agency, and we do not run your social networks or work with influencers.',
+        title: 'Focused marketing',
+        text: 'Short videos every month and an easy way to ask for Google reviews. We do not work with influencers.',
       },
     ],
   },
@@ -374,7 +371,7 @@ export const en = {
     prepareTitle: 'What helps to have ready',
     prepareItems: [
       'How you serve people today: website, WhatsApp, appointments, or orders.',
-      'What you want solved first: being found, being able to sell, or answering after hours.',
+      'What you want solved first: being found, taking bookings, or being able to sell.',
       'How you take payment today: SINPE Móvil, card, bank transfer, or in person.',
     ],
     openChat: 'Open a conversation',

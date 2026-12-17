@@ -210,10 +210,19 @@ const offer = t.grandSlam;
     margin-bottom: var(--space-6);
   }
 
+  /* Five cards: three, then two that share the row. */
   .offer__grid {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(6, minmax(0, 1fr));
     gap: var(--col-gap);
+  }
+
+  .offer__card {
+    grid-column: span 2;
+  }
+
+  .offer__card:nth-child(n + 4) {
+    grid-column: span 3;
   }
 
   .offer__card {
@@ -476,6 +485,15 @@ const offer = t.grandSlam;
   @media (max-width: 900px) {
     .offer__grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .offer__card,
+    .offer__card:nth-child(n + 4) {
+      grid-column: auto;
+    }
+
+    .offer__card:nth-child(5) {
+      grid-column: 1 / -1;
     }
 
     .offer__modules ul {
