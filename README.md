@@ -11,7 +11,7 @@ Costa Rican Spanish lives at `/es/`; English at `/en/`. There is no database, CM
 | Site | Astro 7, static output, TypeScript (`astro/tsconfigs/strict` plus extra flags) |
 | Runtime | Node.js 22.12 or newer (see `.nvmrc`) |
 | i18n | `es` (html `es-CR`) default, `en`. Default locale is prefixed. Slugs differ by language. |
-| Fonts | Fontsource at build time: Newsreader (serif: headings), Instrument Sans (sans: text, labels) |
+| Fonts | Fontsource at build time: Familjen Grotesk (display: headings), Instrument Sans (sans: text, labels) |
 | Images | No photos ship today; the drawings are inline SVG built at compile time. `astro:assets` + sharp generate the Open Graph image. |
 | Tests | Vitest (`npm test`) for logic; `npm run verify` for the built site |
 | Deploy | Cloudflare Workers: static `dist/` plus `src/edge/worker.ts`. Wrangler is not a project dependency; use `npx wrangler`. |
@@ -139,7 +139,7 @@ per page (`CariblancoDefs.astro`) and referenced with `<use>`, to keep the
 HTML inside the size budget.
 
 The palette comes from the animal (see `src/styles/tokens.css`): fur for
-dark sections, hood cream for the page and its sheets, face blush as the
+dark sections, white for the page, hood cream for its own head, face blush as the
 soft warm note (founder portraits, the About commitments band, text
 selection), with the canopy around it: moss line work, leaf green as the
 accent on dark, poró for emphasis.
