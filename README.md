@@ -11,7 +11,7 @@ Costa Rican Spanish lives at `/es/`; English at `/en/`. There is no database, CM
 | Site | Astro 7, static output, TypeScript (`astro/tsconfigs/strict` plus extra flags) |
 | Runtime | Node.js 22.12 or newer (see `.nvmrc`) |
 | i18n | `es` (html `es-CR`) default, `en`. Default locale is prefixed. Slugs differ by language. |
-| Fonts | Fontsource at build time: Newsreader (serif: headings), Instrument Sans (sans: text, labels) |
+| Fonts | Fontsource at build time: Sansita (display: headings), Instrument Sans (sans: text, labels) |
 | Images | No photos ship today; the drawings are inline SVG built at compile time. `astro:assets` + sharp generate the Open Graph image. |
 | Tests | Vitest (`npm test`) for logic; `npm run verify` for the built site |
 | Deploy | Cloudflare Workers: static `dist/` plus `src/edge/worker.ts`. Wrangler is not a project dependency; use `npx wrangler`. |
@@ -132,16 +132,16 @@ The cariblanco keeps its own colours on every ground: fur
 (`--color-fur`), `--cb-hood` and `--cb-face`. `--cb-ring` is a thin
 outline round every body part: the ground colour on light, and a pale
 line on dark (pass `onDark`), which is what makes black fur read on moss.
-`--cb-edge` outlines the hood where cream would sit on cream. All of it
+`--cb-edge` outlines the hood where white would sit on white. All of it
 is `aria-hidden`. It moves for a few seconds and then sits still, and not
 at all under reduced motion. The head and the vine leaf are defined once
 per page (`CariblancoDefs.astro`) and referenced with `<use>`, to keep the
 HTML inside the size budget.
 
-The palette comes from the animal (see `src/styles/tokens.css`): fur for
-dark sections, hood cream for the page and its sheets, face blush as the
-soft warm note (founder portraits, the About commitments band, text
-selection), with the canopy around it: moss line work, leaf green as the
+The palette has seven roles (ground, band, surface, ink, deep, accent,
+signal), listed at the top of `src/styles/tokens.css`. It comes from the animal: fur for
+dark sections, hood cream for its own head, face blush as the
+soft warm note (founder portraits, text selection), with the canopy around it: moss line work, leaf green as the
 accent on dark, poró for emphasis.
 
 ### Performance notes
