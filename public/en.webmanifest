@@ -5,8 +5,8 @@
   "lang": "en",
   "start_url": "/en/",
   "display": "browser",
-  "background_color": "#e4e9da",
-  "theme_color": "#e4e9da",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
   "icons": [
     {
       "src": "/favicon.svg",
