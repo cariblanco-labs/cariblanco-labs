@@ -49,23 +49,23 @@ export default defineConfig({
   fonts: [
     {
       provider: fontProviders.fontsource(),
-      name: 'Newsreader',
+      name: 'Rosario',
       cssVariable: '--font-display',
-      // Headings are set at 400 (`--weight-display`); heavier cuts were
+      // Headings are set at 500 (`--weight-display`); heavier cuts were
       // never rendered on any page, so they are not downloaded.
-      weights: [400],
+      weights: [500],
       styles: ['normal'],
       subsets: ['latin'],
-      fallbacks: ['Georgia', 'serif'],
+      fallbacks: ['system-ui', 'sans-serif'],
     },
     {
       provider: fontProviders.fontsource(),
-      name: 'Newsreader',
+      name: 'Rosario',
       cssVariable: '--font-display',
-      weights: [400],
+      weights: [500],
       styles: ['italic'],
       subsets: ['latin'],
-      fallbacks: ['Georgia', 'serif'],
+      fallbacks: ['system-ui', 'sans-serif'],
     },
     {
       provider: fontProviders.fontsource(),

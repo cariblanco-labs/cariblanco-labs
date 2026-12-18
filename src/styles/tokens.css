@@ -5,6 +5,18 @@
    ========================================================================== */
 
 :root {
+  /* ---- The palette: forest mist ----
+     Seven roles. Anything else on the page is the cariblanco's own colours
+     in the drawings (fur, hood, face, leaf), never a ground.
+       Ground   #e4e9da  forest mist: every light section
+       Band     #d7ddc8  the same mist, one step deeper: alternate sections
+       Surface  #f5f7ee  sheets: cards, panels, the header
+       Ink      #171b12  text, in three strengths (ink, soft, muted)
+       Deep     #181c12  hero, footer and dark panels; #252c18, one step
+                         lighter, for the closing band and the launch panel
+       Accent   #c5d063  lichen: the action on Deep, and the leaves
+       Signal   #a8442a  poró: small emphasis only, never a ground */
+
   /* ---- Colour: primitives ----
      The cariblanco in its forest. The page is the mist it lives in, a
      pale moss grey. The animal brings three colours of its own: fur (the
@@ -41,8 +53,8 @@
   --color-surface: var(--color-paper);
   --color-wash: var(--color-mist-100);
   --color-wash-leaf: var(--color-lichen-100);
-  /* A quieter blush for whole bands; muted text stays above 5:1 on it. */
-  --color-wash-face: #efe2d4;
+  /* Alternate sections; one colour per palette. */
+  --color-band: var(--color-mist-100);
   --color-text: var(--color-ink);
   --color-text-soft: var(--color-soft-700);
   --color-text-muted: var(--color-muted-500);
@@ -81,13 +93,13 @@
   --weight-body: 400;
   --weight-medium: 500;
   --weight-semibold: 600;
-  --weight-heading: 400;
-  --weight-display: 400;
+  --weight-heading: 500;
+  --weight-display: 500;
   --leading-tight: 1.06;
   --leading-snug: 1.14;
   --leading-lead: 1.55; /* --text-md in a short measure */
   --leading-body: 1.65;
-  --tracking-display: -0.018em;
+  --tracking-display: -0.01em;
 
   /* ---- Spacing scale ----
      1–8 are the only fixed steps. Semantic tokens below are for repeated
