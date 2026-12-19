@@ -8,11 +8,9 @@
 import type { GetStaticPaths } from 'astro';
 import { locales } from '@/i18n';
 import { routeSlugs, type PageKey } from '@/i18n/paths';
-import AutomatizacionPage from '@/templates/AutomatizacionPage.astro';
 import ContactoPage from '@/templates/ContactoPage.astro';
 import NosotrosPage from '@/templates/NosotrosPage.astro';
 import PrivacidadPage from '@/templates/PrivacidadPage.astro';
-import ProcesoPage from '@/templates/ProcesoPage.astro';
 import ServiciosPage from '@/templates/ServiciosPage.astro';
 
 export const getStaticPaths = (() =>
@@ -29,8 +27,6 @@ interface Props {
 
 const templates = {
   servicios: ServiciosPage,
-  automatizacion: AutomatizacionPage,
-  proceso: ProcesoPage,
   nosotros: NosotrosPage,
   contacto: ContactoPage,
   privacidad: PrivacidadPage,

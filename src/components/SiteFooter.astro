@@ -1,6 +1,7 @@
 ---
 /**
- * A quiet footer: the name, the pages, one way to reach us, and the year.
+ * A quiet footer: the name, the services, the pages, one way to reach us,
+ * and the year.
  * A cariblanco peeks over the bottom edge, next to its name.
  */
 import LanguageSwitcher from '@/components/LanguageSwitcher.astro';
@@ -8,6 +9,7 @@ import Wordmark from '@/components/Wordmark.astro';
 import Cariblanco from '@/components/visuals/Cariblanco.astro';
 import Terrain from '@/components/visuals/Terrain.astro';
 import { primaryNav } from '@/data/navigation';
+import { getServices } from '@/data/services';
 import { site, whatsappUrl } from '@/data/site';
 import { routes, useI18n } from '@/i18n';
 
@@ -23,7 +25,11 @@ const nav = primaryNav(locale);
   <div class="container site-footer__top">
     <div class="site-footer__brand">
       <Wordmark onDark />
-      <p class="site-footer__tag">{t.meta.siteShortDescription}</p>
+      <ul class="site-footer__services" aria-label={t.nav.items.servicios.label}>
+        {getServices(locale).map((service) => (
+          <li><a class="link-underline" href={service.href}>{service.name}</a></li>
+        ))}
+      </ul>
     </div>
 
     {whatsapp !== null ? (
@@ -64,6 +70,7 @@ const nav = primaryNav(locale);
     padding-top: clamp(var(--space-7), 4vw, var(--space-8));
     background: var(--color-dark-bg);
     color: var(--color-dark-text-muted);
+    --color-focus: var(--color-dark-accent);
     border-top: 1px solid var(--color-dark-rule);
     font-size: var(--text-sm);
   }
@@ -81,13 +88,18 @@ const nav = primaryNav(locale);
     padding-bottom: var(--space-6);
   }
 
-  .site-footer__tag {
-    margin-top: var(--space-3);
-    max-width: 48ch;
-    text-wrap: balance;
+  .site-footer__brand {
+    flex: 1 1 20rem;
   }
 
+  .site-footer__services {
+    margin-top: var(--space-4);
+    color: var(--color-dark-text);
+  }
+
+  /* The padding levels it with the underlined links beside it. */
   .site-footer__cta {
+    padding-bottom: 2px;
     font-weight: var(--weight-semibold);
     color: var(--color-dark-accent);
   }
@@ -102,6 +114,7 @@ const nav = primaryNav(locale);
     border-top: 1px solid var(--color-dark-rule);
   }
 
+  .site-footer__services,
   .site-footer__nav {
     display: flex;
     flex-wrap: wrap;
@@ -119,6 +132,11 @@ const nav = primaryNav(locale);
     color: var(--color-dark-text-faint);
   }
 
+  /* Level with the underlined link beside it, too. */
+  .site-footer__legal > span {
+    padding-bottom: 2px;
+  }
+
   .site-footer__legal :global(.lang-switch) {
     border-color: rgb(255 255 255 / 0.12);
     background: rgb(255 255 255 / 0.04);
@@ -126,6 +144,11 @@ const nav = primaryNav(locale);
 
   .site-footer__legal :global(.lang-switch__opt) {
     color: var(--color-dark-text-muted);
+  }
+
+  .site-footer__legal :global(a.lang-switch__opt:hover),
+  .site-footer__legal :global(a.lang-switch__opt:focus-visible) {
+    color: var(--color-dark-text);
   }
 
   .site-footer__legal :global(.lang-switch__opt[aria-current='true']) {
@@ -137,7 +160,7 @@ const nav = primaryNav(locale);
   .site-footer__giant {
     max-width: none;
     margin: var(--space-6) 0 -0.26em;
-    font-family: var(--font-serif);
+    font-family: var(--font-display);
     font-size: clamp(4rem, 15vw, 13rem);
     font-style: italic;
     line-height: 0.8;
@@ -159,17 +182,17 @@ const nav = primaryNav(locale);
   @media (prefers-reduced-motion: no-preference) {
     .site-footer :global(.site-footer__cariblanco) {
       transform-origin: 50% 100%;
-      animation: footer-peek 9s var(--ease-out) infinite;
+      animation: footer-peek 4.4s var(--ease-out) both;
     }
   }
 
-  /* Up, a look around, and back down behind the edge. */
+  /* Up from behind the edge, a look around, and there it stays. */
   @keyframes footer-peek {
-    0%, 8% { translate: 0 100%; }
-    18%, 30% { translate: 0 0; rotate: 0deg; }
-    36%, 50% { translate: 0 0; rotate: -4deg; }
-    58%, 66% { translate: 0 0; rotate: 2deg; }
-    76%, 100% { translate: 0 100%; rotate: 0deg; }
+    0%, 6% { translate: 0 100%; }
+    26%, 44% { translate: 0 0; rotate: 0deg; }
+    56%, 74% { rotate: -4deg; }
+    88% { rotate: 2deg; }
+    100% { translate: 0 0; rotate: 0deg; }
   }
 
   .site-footer a {
@@ -183,22 +206,42 @@ const nav = primaryNav(locale);
   }
 
   @media (max-width: 700px) {
+    .site-footer__services,
     .site-footer__nav {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      width: 100%;
-      gap: 0 var(--space-4);
+      gap: 0 var(--space-5);
     }
 
-    .site-footer__nav a {
-      display: flex;
+    /* Tall enough for a thumb, with the underline still under the words. */
+    .site-footer__services a,
+    .site-footer__nav a,
+    .site-footer__cta,
+    .site-footer__legal > a {
+      display: inline-flex;
       align-items: center;
+      gap: 0.3em;
       min-height: 2.75rem;
+      background-position-y: calc(50% + 0.8em);
     }
 
+    /* Privacy and language on one row, the notice whole on the next. */
     .site-footer__legal {
-      width: 100%;
+      flex-wrap: wrap;
       justify-content: space-between;
+      row-gap: var(--space-2);
+      width: 100%;
+    }
+
+    .site-footer__legal > span {
+      order: 1;
+      flex-basis: 100%;
+    }
+
+    /* From the text's left edge, so the cariblanco stands beside the name
+       and not on its last letter. */
+    .site-footer__giant {
+      margin-left: var(--gutter);
+      font-size: 15vw;
+      text-align: left;
     }
   }
 </style>

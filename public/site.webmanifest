@@ -1,12 +1,12 @@
 {
   "name": "Cariblanco Labs",
   "short_name": "Cariblanco Labs",
-  "description": "Sitio, cuidado mensual y asistente de WhatsApp en Costa Rica.",
+  "description": "Páginas web, tarjetas de lealtad, reservas, e-commerce y marketing en Costa Rica.",
   "lang": "es-CR",
   "start_url": "/es/",
   "display": "browser",
-  "background_color": "#ece8da",
-  "theme_color": "#ece8da",
+  "background_color": "#e4e9da",
+  "theme_color": "#e4e9da",
   "icons": [
     {
       "src": "/favicon.svg",

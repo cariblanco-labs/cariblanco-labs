@@ -1,0 +1,378 @@
+---
+/**
+ * The offer: what it does; the promise, on a card with a vine draped along
+ * its top and a cariblanco hanging from it, looking out (for customers);
+ * then the plan (the base, and the modules that add to it) and the launch.
+ */
+import Plate from '@/components/ui/Plate.astro';
+import Button from '@/components/ui/Button.astro';
+import Cariblanco from '@/components/visuals/Cariblanco.astro';
+import GrowthStage from '@/components/visuals/GrowthStage.astro';
+import Vine from '@/components/visuals/Vine.astro';
+import { routes, useI18n } from '@/i18n';
+
+const { t, path } = useI18n(Astro);
+const offer = t.grandSlam;
+---
+
+<section class="section offer" aria-labelledby="offer-title">
+  <div class="container">
+    <header class="offer__head">
+      <Plate label={offer.eyebrow} />
+      <h2 class="offer__title" id="offer-title">{offer.title}</h2>
+      <p class="offer__text">{offer.text}</p>
+    </header>
+
+    <div class="offer__promise">
+      <div class="offer__canopy" aria-hidden="true">
+        <Vine sag={30} leaves={15} leafSize={1.1} class="offer__vine" />
+        <Cariblanco pose="hang" look swing vine={false} class="offer__monkey" />
+      </div>
+      <div class="offer__promise-body">
+        <p class="label">{offer.promiseLabel}</p>
+        <p class="offer__promise-line">
+          {offer.promise} <em>{offer.promiseEm}</em>
+        </p>
+      </div>
+    </div>
+
+    <div class="offer__package">
+      <header class="offer__package-head">
+        <p class="label">{offer.packageLabel}</p>
+        <h3>{offer.packageTitle}</h3>
+      </header>
+
+      <div class="offer__package-grid">
+        <div class="offer__core">
+          <p class="label">{offer.coreLabel}</p>
+          <ul>
+            {offer.core.map((item) => <li>{item}</li>)}
+          </ul>
+          <div class="offer__core-plant reveal reveal--still" aria-hidden="true"><GrowthStage stage={2} /></div>
+        </div>
+
+        <div class="offer__modules">
+          <p class="label">{offer.modulesLabel}</p>
+          <ul>
+            {offer.modules.map((module) => (
+              <li>
+                <strong>{module.name}</strong>
+                <span>{module.text}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+      <div class="offer__launch">
+        <div class="offer__launch-head">
+          <p class="label">{offer.setupLabel}</p>
+          <h3>{offer.setupTitle}</h3>
+        </div>
+        <div class="offer__launch-body">
+          <p>{offer.setupText}</p>
+          <Button href={path(routes.contacto)} onDark>{t.cta.goContact}</Button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .offer {
+    /* The stacked panels share one inset: their words share a left edge. */
+    --panel-inset: clamp(1.5rem, 3.5vw, 3rem);
+  }
+
+  /* The text starts on the closing band's column and ends on the title's
+     last line. */
+  .offer__head {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: var(--space-4) var(--col-gap);
+    align-items: last baseline;
+  }
+
+  .offer__head :global(.plate) {
+    grid-column: 1 / -1;
+    margin-bottom: var(--space-2);
+  }
+
+  .offer__title {
+    grid-column: 1 / 8;
+    max-width: 22ch;
+    font-size: var(--text-3xl);
+    line-height: var(--leading-tight);
+  }
+
+  .offer__text {
+    grid-column: 8 / -1;
+    max-width: 38ch;
+    color: var(--color-text-soft);
+    font-size: var(--text-md);
+    line-height: var(--leading-lead);
+  }
+
+  /* ---- The offer: one card. A vine along its top edge, a cariblanco
+     hanging from it at the right, the promise at the left. ----
+     The drape's rope (span 1000, sag 30) is about 32 units down at 74%
+     across, which is 3.2cqw of the card. The grip is (52, 10) of the 100 x 150
+     hang box. */
+  .offer__promise {
+    --hang-w: clamp(6.5rem, 12.5cqw, 11.5rem);
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.5fr);
+    min-height: calc(3.2cqw + var(--hang-w) * 1.5);
+    margin-top: var(--space-section-gap);
+    background: var(--color-surface);
+    border: 1px solid var(--color-rule-strong);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    container-type: inline-size;
+  }
+
+  .offer__canopy {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .offer__canopy :global(.offer__vine) {
+    position: absolute;
+    top: -1px;
+    left: 0;
+    width: 100%;
+    color: var(--color-moss-600);
+    --vine-leaf: var(--color-lichen-100);
+  }
+
+  .offer__canopy :global(.offer__monkey) {
+    position: absolute;
+    top: calc(3.2cqw - var(--hang-w) * 0.1);
+    left: calc(74% - var(--hang-w) * 0.52);
+    width: var(--hang-w);
+  }
+
+  .offer__promise-body {
+    position: relative;
+    align-self: center;
+    padding: calc(var(--space-inset-lg) + 4cqw) var(--space-inset-lg) var(--space-inset-lg);
+  }
+
+  .offer__promise-body .label {
+    margin-bottom: var(--space-4);
+  }
+
+  .offer__promise-line {
+    max-width: 34ch;
+    font-family: var(--font-display);
+    font-size: var(--text-2xl);
+    line-height: 1.2;
+    letter-spacing: var(--tracking-display);
+    text-wrap: pretty;
+  }
+
+  .offer__promise-line em {
+    font-style: normal;
+    color: var(--color-moss-600);
+  }
+
+  .offer__package {
+    margin-top: var(--space-section);
+  }
+
+  /* ---- The package ---- */
+  .offer__package-head {
+    display: grid;
+    gap: var(--space-4);
+    margin-bottom: var(--space-6);
+  }
+
+  .offer__package-head h3 {
+    max-width: 24ch;
+    font-size: var(--text-2xl);
+    line-height: var(--leading-tight);
+  }
+
+  /* The two panels split at the same seam, so the launch text stands under
+     the modules. */
+  .offer__package-grid,
+  .offer__launch {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    overflow: hidden;
+    border-radius: var(--radius-lg);
+  }
+
+  .offer__package-grid {
+    border: 1px solid var(--color-rule-strong);
+    background: var(--color-surface);
+  }
+
+  .offer__core,
+  .offer__modules {
+    padding: var(--panel-inset);
+  }
+
+  .offer__core {
+    display: flex;
+    flex-direction: column;
+    background: var(--color-dark-bg);
+    color: var(--color-dark-text);
+  }
+
+  .offer__core .label,
+  .offer__launch .label {
+    color: var(--color-dark-accent);
+  }
+
+  .offer__core ul,
+  .offer__modules ul {
+    margin-top: var(--space-4);
+  }
+
+  /* Rooted in the panel's lower edge, in the room the short list leaves. */
+  .offer__core-plant {
+    flex: none;
+    align-self: flex-end;
+    height: 9rem;
+    margin-top: auto;
+    margin-bottom: calc(var(--panel-inset) * -1);
+    --growth-ink: var(--color-fern-400);
+    --growth-bloom: var(--color-dark-emphasis);
+    --growth-ground: var(--color-dark-bg);
+  }
+
+  .offer__core li {
+    padding-block: var(--space-4);
+    border-top: 1px solid var(--color-dark-rule);
+    font-family: var(--font-display);
+    font-size: var(--text-xl);
+    line-height: 1.2;
+    letter-spacing: var(--tracking-display);
+  }
+
+  .offer__modules li {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-1) var(--space-5);
+    align-items: baseline;
+    padding-block: var(--space-3);
+    border-top: 1px solid var(--color-rule);
+  }
+
+  .offer__modules li strong {
+    font-family: var(--font-display);
+    font-size: var(--text-lg);
+    font-weight: var(--weight-heading);
+    line-height: 1.25;
+    letter-spacing: var(--tracking-display);
+  }
+
+  .offer__modules li span {
+    color: var(--color-text-soft);
+  }
+
+  .offer__launch {
+    align-items: center;
+    margin-top: var(--col-gap);
+    background: var(--color-moss-800);
+    color: var(--color-dark-text);
+    --color-focus: var(--color-dark-accent);
+  }
+
+  .offer__launch-head,
+  .offer__launch-body {
+    padding: var(--space-inset-lg) var(--panel-inset);
+  }
+
+  .offer__launch-head {
+    display: grid;
+    gap: var(--space-3);
+  }
+
+  .offer__launch h3 {
+    font-size: var(--text-xl);
+    line-height: 1.15;
+  }
+
+  .offer__launch-body {
+    display: flex;
+    align-items: center;
+    gap: var(--space-6);
+  }
+
+  .offer__launch-body p {
+    flex: 1;
+    color: var(--color-dark-text-muted);
+  }
+
+  /* The button goes under its text. */
+  @media (max-width: 1100px) {
+    .offer__launch {
+      align-items: start;
+    }
+
+    .offer__launch-body {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-5);
+    }
+  }
+
+  /* The problem takes its own line; the vine runs from under it. */
+  @media (max-width: 900px) {
+    .offer__modules li {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    /* The cariblanco hangs at the top right; the promise starts under it. */
+    .offer__promise {
+      --hang-w: 4.75rem;
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .offer__canopy :global(.offer__monkey) {
+      left: calc(80% - var(--hang-w) * 0.52);
+    }
+
+    .offer__promise-body {
+      padding-top: calc(3.2cqw + var(--hang-w) * 1.3);
+    }
+  }
+
+  @media (max-width: 700px) {
+    .offer__head {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-4);
+    }
+
+    .offer__title,
+    .offer__text {
+      grid-column: 1;
+    }
+
+    .offer__promise {
+      margin-top: var(--space-7);
+    }
+
+    .offer__package-grid,
+    .offer__launch {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    /* Stacked, the list leaves no room to fill. */
+    .offer__core-plant {
+      display: none;
+    }
+
+    .offer__launch-head {
+      padding-bottom: 0;
+    }
+
+    .offer__launch-body {
+      padding-top: var(--space-3);
+    }
+  }
+</style>
