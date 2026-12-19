@@ -1,6 +1,7 @@
 import { getMessages, type Locale } from '@/i18n';
 import { defaultLocale, locales } from '@/i18n/locales';
 import { localizePath, routes, stripLocale } from '@/i18n/paths';
+import { getServices } from './services';
 
 /** True when `currentPath` is the item's page, ignoring locale prefix and trailing slash. */
 export function isCurrentPage(itemHref: string, currentPath: string): boolean {
@@ -11,21 +12,30 @@ export function isCurrentPage(itemHref: string, currentPath: string): boolean {
   return normalize(itemHref) === normalize(currentPath);
 }
 
-export interface NavItem {
+interface NavLink {
   readonly label: string;
   readonly href: string;
-  readonly summary: string;
 }
 
-const NAV_KEYS = ['servicios', 'automatizacion', 'proceso', 'nosotros', 'contacto'] as const;
+interface NavItem extends NavLink {
+  /** One line about the page, for the mobile menu. */
+  readonly summary?: string;
+  /** Sections worth a link of their own; the mobile menu lists them under the page. */
+  readonly sections?: readonly NavLink[];
+}
 
+/** The pages in the header, the mobile menu and the footer, in order. */
 export function primaryNav(locale: Locale): readonly NavItem[] {
-  const t = getMessages(locale);
-  return NAV_KEYS.map((key) => ({
-    label: t.nav.items[key].label,
-    href: localizePath(routes[key], locale),
-    summary: t.nav.items[key].summary,
-  }));
+  const { servicios, nosotros, contacto } = getMessages(locale).nav.items;
+  return [
+    {
+      ...servicios,
+      href: localizePath(routes.servicios, locale),
+      sections: getServices(locale).map(({ name, href }) => ({ label: name, href })),
+    },
+    { ...nosotros, href: localizePath(routes.nosotros, locale) },
+    { ...contacto, href: localizePath(routes.contacto, locale) },
+  ];
 }
 
 export function localeAlternates(pathname: string): { locale: Locale; href: string }[] {

@@ -1,6 +1,6 @@
 /**
  * Small build-time geometry helpers for the hand-drawn SVG visuals
- * (contour lines, growth rings). Everything here runs in Node during the
+ * (contour lines). Everything here runs in Node during the
  * build; nothing is shipped to the browser.
  */
 
@@ -8,18 +8,17 @@ export type Point = readonly [number, number];
 
 /**
  * Closed Catmull-Rom spline through `points`, as an SVG path of cubic
- * Bézier segments. `digits` is the decimal precision of the output; the
- * default of 0 keeps the markup small, which is plenty for viewBoxes
- * measured in hundreds of units.
+ * Bézier segments. Whole units keep the markup small, which is plenty for
+ * viewBoxes measured in hundreds of units.
  */
-export function smoothClosedPath(points: readonly Point[], digits = 0): string {
+export function smoothClosedPath(points: readonly Point[]): string {
   const n = points.length;
   if (n === 0) return '';
   const at = (i: number): Point => points[((i % n) + n) % n] ?? [0, 0];
   const f = (value: number): string => {
-    const fixed = value.toFixed(digits);
-    // "-0" and "0.0" carry no information; keep the output canonical.
-    return Number(fixed) === 0 ? '0' : fixed;
+    const fixed = value.toFixed(0);
+    // "-0" carries no information; keep the output canonical.
+    return fixed === '-0' ? '0' : fixed;
   };
 
   const [x0, y0] = at(0);

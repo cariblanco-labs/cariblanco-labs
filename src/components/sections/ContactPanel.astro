@@ -6,10 +6,12 @@
  */
 import Button from '@/components/ui/Button.astro';
 import Cariblanco from '@/components/visuals/Cariblanco.astro';
+import { getServices } from '@/data/services';
 import { emailUrl, formatWhatsapp, site, whatsappUrl } from '@/data/site';
 import { useI18n } from '@/i18n';
 
-const { t } = useI18n(Astro);
+const { locale, t } = useI18n(Astro);
+const interests = [...getServices(locale).map((service) => service.name), t.contact.interestUnsure];
 const whatsapp = whatsappUrl(t.meta.whatsappMessage);
 const email = emailUrl(t.meta.emailSubject);
 const formAction = site.contact.whatsappNumber !== null ? `https://wa.me/${site.contact.whatsappNumber}` : null;
@@ -81,27 +83,82 @@ if (whatsapp === null && email === null) {
     )}
 
     {formAction !== null && (
-      <form class="contact-form panel" action={formAction} method="get" target="_blank">
+      <form class="contact-form panel" action={formAction} method="get" target="_blank" data-whatsapp-form>
         <Cariblanco pose="sit" class="contact-form__cariblanco" />
-        <label class="label" for="contact-message">{t.contact.formLabel}</label>
-        <textarea
-          class="contact-form__field"
-          id="contact-message"
-          name="text"
-          rows="6"
-          required
-          minlength="20"
-          maxlength="1000"
-          autocomplete="off"
-          spellcheck="true"
-          aria-describedby="contact-message-hint contact-message-error"
-          placeholder={t.contact.placeholder}
-        ></textarea>
-        <p class="contact-form__hint" id="contact-message-hint">
+        <div class="contact-form__head">
+          <h2>{t.contact.formTitle}</h2>
+          <p>{t.contact.formDescription}</p>
+        </div>
+        <div class="contact-form__fields">
+          <div class="contact-form__field-group">
+            <label class="label" for="contact-name">{t.contact.nameLabel}</label>
+            <input
+              class="contact-form__field"
+              id="contact-name"
+              type="text"
+              required
+              maxlength="100"
+              autocomplete="name"
+              data-whatsapp-field
+              data-label={t.contact.nameLabel}
+            />
+          </div>
+          <div class="contact-form__field-group">
+            <label class="label" for="contact-reply">{t.contact.contactLabel}</label>
+            <input
+              class="contact-form__field"
+              id="contact-reply"
+              type="text"
+              required
+              maxlength="120"
+              data-whatsapp-field
+              data-label={t.contact.contactLabel}
+            />
+          </div>
+          <div class="contact-form__field-group">
+            <label class="label" for="contact-business-type">{t.contact.businessTypeLabel}</label>
+            <select
+              class="contact-form__field"
+              id="contact-business-type"
+              required
+              data-whatsapp-field
+              data-label={t.contact.businessTypeLabel}
+            >
+              <option value="" disabled selected>{t.contact.businessTypePlaceholder}</option>
+              {t.contact.businessTypes.map((type) => <option value={type}>{type}</option>)}
+            </select>
+          </div>
+          <div class="contact-form__field-group">
+            <label class="label" for="contact-interest">{t.contact.interestLabel}</label>
+            <select
+              class="contact-form__field"
+              id="contact-interest"
+              required
+              data-whatsapp-field
+              data-label={t.contact.interestLabel}
+            >
+              <option value="" disabled selected>{t.contact.interestPlaceholder}</option>
+              {interests.map((interest) => <option value={interest}>{interest}</option>)}
+            </select>
+          </div>
+          <div class="contact-form__field-group contact-form__field-group--wide">
+            <label class="label" for="contact-improve">{t.contact.improveLabel}</label>
+            <textarea
+              class="contact-form__field contact-form__textarea"
+              id="contact-improve"
+              rows="4"
+              required
+              minlength="10"
+              maxlength="1000"
+              spellcheck="true"
+              data-whatsapp-field
+              data-label={t.contact.improveLabel}
+            ></textarea>
+          </div>
+        </div>
+        <input type="hidden" name="text" value={t.contact.formIntro} />
+        <p class="contact-form__hint" id="contact-form-hint">
           {t.contact.hint}
-        </p>
-        <p class="contact-form__error" id="contact-message-error">
-          {t.contact.error}
         </p>
         <button class="contact-form__submit" type="submit">
           {t.contact.submit} <span aria-hidden="true">→</span>
@@ -111,6 +168,37 @@ if (whatsapp === null && email === null) {
     )}
   </div>
 </section>
+
+<script>
+  const forms = document.querySelectorAll<HTMLFormElement>('[data-whatsapp-form]');
+
+  for (const form of forms) {
+    form.addEventListener('submit', () => {
+      const fields = form.querySelectorAll<
+        HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement
+      >('[data-whatsapp-field]');
+      const lines = [...fields]
+        .map((field) => {
+          const value = field.value.trim();
+          if (value.length === 0) return null;
+
+          const label = field.dataset.label;
+          if (label === undefined) {
+            throw new Error('A WhatsApp form field is missing its message label.');
+          }
+
+          return `${label}: ${value}`;
+        })
+        .filter((line): line is string => line !== null);
+      const message = form.querySelector<HTMLInputElement>('input[name="text"]');
+      if (message === null) {
+        throw new Error('The WhatsApp form is missing its message field.');
+      }
+
+      message.value = lines.join('\n');
+    });
+  }
+</script>
 
 <style>
   .contact-panel__grid {
@@ -180,8 +268,41 @@ if (whatsapp === null && email === null) {
     position: relative;
     grid-column: 7 / 13;
     display: grid;
-    gap: var(--space-3);
+    gap: var(--space-5);
     padding: var(--space-inset-lg);
+  }
+
+  .contact-form__head {
+    display: grid;
+    gap: var(--space-2);
+    max-width: 34rem;
+    padding-right: 3rem;
+  }
+
+  .contact-form__head h2 {
+    font-size: var(--text-2xl);
+    line-height: var(--leading-snug);
+  }
+
+  .contact-form__head p {
+    color: var(--color-text-soft);
+    font-size: var(--text-sm);
+  }
+
+  .contact-form__fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-4);
+  }
+
+  .contact-form__field-group {
+    display: grid;
+    align-content: start;
+    gap: var(--space-2);
+  }
+
+  .contact-form__field-group--wide {
+    grid-column: 1 / -1;
   }
 
   /* Sits on the panel's top edge (seat 1.45 widths down its box), tail
@@ -215,8 +336,7 @@ if (whatsapp === null && email === null) {
 
   .contact-form__field {
     width: 100%;
-    resize: vertical;
-    min-height: 9rem;
+    min-height: 2.9rem;
     padding: var(--space-4);
     font: inherit;
     font-size: var(--text-base);
@@ -238,24 +358,19 @@ if (whatsapp === null && email === null) {
     border-color: transparent;
   }
 
-  .contact-form__hint,
-  .contact-form__error {
+  .contact-form__textarea {
+    min-height: 9rem;
+    resize: vertical;
+  }
+
+  .contact-form__hint {
     font-size: var(--text-sm);
     color: var(--color-text-muted);
     max-width: none;
   }
 
-  .contact-form__error {
-    display: none;
-    color: var(--color-primary-strong);
-  }
-
   .contact-form__field:user-invalid {
     border-color: var(--color-primary-strong);
-  }
-
-  .contact-form__field:user-invalid ~ .contact-form__error {
-    display: block;
   }
 
   .contact-form__submit {
@@ -288,6 +403,16 @@ if (whatsapp === null && email === null) {
     }
   }
 
+  @media (max-width: 900px) {
+    .contact-form__fields {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .contact-form__field-group--wide {
+      grid-column: auto;
+    }
+  }
+
   /* Tablet: the ways to reach us and the form share the row, a little
      more room for the form. */
   @media (min-width: 700px) and (max-width: 900px) {
@@ -315,9 +440,9 @@ if (whatsapp === null && email === null) {
   .contact-panel__number {
     display: block;
     margin-top: 0.25rem;
-    font-family: var(--font-mono);
-    font-size: var(--text-sm);
-    letter-spacing: var(--tracking-mono);
+    font-size: var(--text-base);
+    font-weight: var(--weight-body);
+    font-variant-numeric: tabular-nums;
     color: var(--color-text-muted);
   }
 </style>

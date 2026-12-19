@@ -48,7 +48,7 @@ const fallback = packs[defaultLocale];
     <meta name="description" content={fallback.description} />
     <meta name="robots" content="noindex, nofollow" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <meta name="theme-color" content="#ece8da" />
+    <meta name="theme-color" content="#e4e9da" />
     <script is:inline define:vars={{ cookieName: LOCALE_COOKIE, packs, defaultLocale }}>
       (function () {
         function detect() {
@@ -87,7 +87,7 @@ const fallback = packs[defaultLocale];
         }
       })();
     </script>
-    <Font cssVariable="--font-serif" preload={[{ weight: 400, style: 'normal' }]} />
+    <Font cssVariable="--font-display" preload={[{ weight: 400, style: 'normal' }]} />
     <Font cssVariable="--font-sans" preload={[{ weight: 400, style: 'normal' }]} />
   </head>
   <body>
