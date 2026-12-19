@@ -4,8 +4,6 @@ import { isLocale, type Locale } from './locales';
 export const routes = {
   home: '/',
   servicios: '/servicios/',
-  automatizacion: '/automatizacion/',
-  proceso: '/proceso/',
   nosotros: '/nosotros/',
   contacto: '/contacto/',
   privacidad: '/privacidad/',
@@ -19,8 +17,6 @@ export type PageKey = Exclude<RouteKey, 'home'>;
 /** Public pathname per locale, including trailing slash. */
 export const routeSlugs: Record<PageKey, Record<Locale, string>> = {
   servicios: { es: '/servicios/', en: '/services/' },
-  automatizacion: { es: '/automatizacion/', en: '/automation/' },
-  proceso: { es: '/proceso/', en: '/process/' },
   nosotros: { es: '/nosotros/', en: '/about/' },
   contacto: { es: '/contacto/', en: '/contact/' },
   privacidad: { es: '/privacidad/', en: '/privacy/' },

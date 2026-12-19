@@ -50,7 +50,7 @@ export default defineConfig({
     {
       provider: fontProviders.fontsource(),
       name: 'Newsreader',
-      cssVariable: '--font-serif',
+      cssVariable: '--font-display',
       // Headings are set at 400 (`--weight-display`); heavier cuts were
       // never rendered on any page, so they are not downloaded.
       weights: [400],
@@ -61,7 +61,7 @@ export default defineConfig({
     {
       provider: fontProviders.fontsource(),
       name: 'Newsreader',
-      cssVariable: '--font-serif',
+      cssVariable: '--font-display',
       weights: [400],
       styles: ['italic'],
       subsets: ['latin'],
@@ -75,16 +75,6 @@ export default defineConfig({
       styles: ['normal'],
       subsets: ['latin'],
       fallbacks: ['system-ui', 'sans-serif'],
-    },
-    {
-      // Labels, coordinates and tags: the technical voice beside the serif.
-      provider: fontProviders.fontsource(),
-      name: 'JetBrains Mono',
-      cssVariable: '--font-mono',
-      weights: [400, 500],
-      styles: ['normal'],
-      subsets: ['latin'],
-      fallbacks: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
     },
   ],
 

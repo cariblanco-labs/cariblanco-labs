@@ -1,8 +1,8 @@
 /**
  * Nonessential motion. Loaded only when the visitor has not asked for
- * reduced motion. Scroll reveals run once. Looping animations pause while
- * their section is off-screen. Pointer sway is event-driven, not a
- * continuous render.
+ * reduced motion. Scroll reveals run once. A section's animations wait
+ * while it is off-screen. Pointer sway is event-driven, not a continuous
+ * render.
  */
 export {};
 
@@ -28,9 +28,8 @@ if (reveals.length > 0 && 'IntersectionObserver' in window) {
 }
 
 /*
- * Several visuals loop forever (contour drift, pulses, the showcase demo).
- * Pause each section's animations while it is off-screen, so a long page
- * does not keep compositing work nobody can see.
+ * The drawings move for a few seconds and stop. Hold each section's
+ * animations while it is off-screen, so they play when it is seen.
  */
 const regions = document.querySelectorAll<HTMLElement>('main section, .site-footer');
 

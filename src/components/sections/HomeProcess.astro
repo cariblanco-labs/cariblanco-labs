@@ -1,29 +1,35 @@
 ---
+/**
+ * How we work, in four steps: one plant at four moments, side by side on
+ * the same ground. The drawing carries the order, and so does the list.
+ */
 import Plate from '@/components/ui/Plate.astro';
+import GrowthStage from '@/components/visuals/GrowthStage.astro';
 import { routes, useI18n } from '@/i18n';
 
 const { t, path } = useI18n(Astro);
+const stages = [0, 1, 2, 3] as const;
 ---
 
 <section class="section home-process" aria-labelledby="home-process-title">
   <div class="container">
-    <header class="home-process__head reveal">
+    <header class="home-process__head">
       <Plate label={t.homeProcess.label} />
       <h2 id="home-process-title">{t.homeProcess.title}</h2>
       <p>{t.homeProcess.intro}</p>
     </header>
 
-    <ol class="home-process__steps">
+    <ol class="home-process__steps" role="list">
       {t.homeProcess.steps.map((step, index) => (
-        <li class="home-process__step reveal" style={`--i:${index}`}>
-          <span class="home-process__number" aria-hidden="true">0{index + 1}</span>
+        <li class="home-process__step reveal reveal--still" style={`--i:${index}`}>
+          <div class="home-process__plant"><GrowthStage stage={stages[index] ?? 3} /></div>
           <h3>{step.title}</h3>
           <p>{step.text}</p>
         </li>
       ))}
     </ol>
 
-    <div class="home-process__footer reveal">
+    <div class="home-process__footer">
       <p>{t.homeProcess.closing}</p>
       <a href={path(routes.contacto)}>
         {t.homeProcess.cta}<span aria-hidden="true">→</span>
@@ -34,99 +40,82 @@ const { t, path } = useI18n(Astro);
 
 <style>
   .home-process {
-    position: relative;
-    overflow: hidden;
     border-block: 1px solid var(--color-rule);
-    background:
-      radial-gradient(ellipse at 100% 0%, rgb(197 208 99 / 0.18), transparent 42%),
-      var(--color-wash-leaf);
+    background: var(--color-wash-leaf);
   }
 
+  /* Set like the offer's: the text starts on the closing band's column and
+     ends on the title's last line. */
   .home-process__head {
     display: grid;
     grid-template-columns: repeat(12, minmax(0, 1fr));
     gap: var(--space-4) var(--col-gap);
-    align-items: end;
+    align-items: last baseline;
   }
 
   .home-process__head :global(.plate) {
     grid-column: 1 / -1;
+    margin-bottom: var(--space-2);
   }
 
   .home-process__head h2 {
     grid-column: 1 / 8;
-    max-width: 16ch;
+    max-width: 22ch;
     font-size: var(--text-3xl);
     line-height: var(--leading-tight);
   }
 
   .home-process__head > p {
     grid-column: 8 / -1;
-    justify-self: end;
     max-width: 38ch;
     color: var(--color-text-soft);
     font-size: var(--text-md);
+    line-height: var(--leading-lead);
   }
 
   .home-process__steps {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: var(--col-gap);
-    margin-top: var(--space-7);
+    margin-top: var(--space-6);
   }
 
   .home-process__step {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    min-height: 15rem;
-    padding: var(--space-5);
-    border: 1px solid rgb(23 27 18 / 0.12);
-    border-radius: var(--radius-lg);
-    background: rgb(246 243 232 / 0.78);
-    transition:
-      translate var(--duration-base) var(--ease-out),
-      box-shadow var(--duration-base) var(--ease-out);
+    padding-right: var(--space-5);
   }
 
-  .home-process__step:hover {
-    translate: 0 -3px;
-    box-shadow: 0 1rem 2rem rgb(24 28 18 / 0.08);
-  }
-
-  .home-process__number {
-    margin-bottom: var(--space-7);
-    color: var(--color-clay);
-    font-family: var(--font-mono);
-    font-size: var(--text-sm);
+  /* The ground runs under all four: each step draws its stretch of it. */
+  .home-process__plant {
+    height: 10rem;
+    margin-right: calc(var(--space-5) * -1);
+    margin-bottom: var(--space-5);
+    border-bottom: 1.5px solid var(--color-moss-800);
   }
 
   .home-process__step h3 {
     margin-bottom: var(--space-3);
-    font-size: var(--text-xl);
-    line-height: 1.15;
+    font-size: var(--text-lg);
+    line-height: 1.2;
   }
 
   .home-process__step > p {
+    max-width: 30ch;
     color: var(--color-text-soft);
-    font-size: var(--text-sm);
   }
 
   .home-process__footer {
     display: flex;
     justify-content: space-between;
-    align-items: center;
+    align-items: baseline;
     gap: var(--space-5);
-    margin-top: var(--space-6);
+    margin-top: var(--space-7);
   }
 
   .home-process__footer > p {
-    max-width: 42ch;
     color: var(--color-text-soft);
-    font-size: var(--text-sm);
   }
 
   .home-process__footer a {
+    position: relative;
     display: inline-flex;
     align-items: center;
     gap: var(--space-3);
@@ -135,6 +124,18 @@ const { t, path } = useI18n(Astro);
     color: var(--color-primary-strong);
     font-weight: var(--weight-medium);
     white-space: nowrap;
+  }
+
+  /* Tall enough for a thumb, with the rule still under the words. */
+  .home-process__footer a::before {
+    content: '';
+    position: absolute;
+    inset: -0.4rem 0;
+  }
+
+  /* Room inside the ring for the arrow's step to the right. */
+  .home-process__footer a:focus-visible {
+    outline-offset: 6px;
   }
 
   .home-process__footer a span {
@@ -149,10 +150,7 @@ const { t, path } = useI18n(Astro);
   @media (max-width: 900px) {
     .home-process__steps {
       grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .home-process__step {
-      min-height: 13rem;
+      row-gap: var(--space-6);
     }
   }
 
@@ -164,20 +162,28 @@ const { t, path } = useI18n(Astro);
     .home-process__head h2,
     .home-process__head > p {
       grid-column: 1;
-      justify-self: start;
     }
 
+    /* Each step on its own ground: the plant on the left, its words beside. */
     .home-process__steps {
       grid-template-columns: minmax(0, 1fr);
-      margin-top: var(--space-6);
+      row-gap: var(--space-5);
     }
 
     .home-process__step {
-      min-height: 0;
+      display: grid;
+      grid-template-columns: 5rem minmax(0, 1fr);
+      grid-template-rows: auto 1fr;
+      column-gap: var(--space-4);
+      padding-right: 0;
+      padding-bottom: var(--space-5);
     }
 
-    .home-process__number {
-      margin-bottom: var(--space-4);
+    .home-process__plant {
+      grid-row: 1 / 3;
+      align-self: end;
+      height: 7.5rem;
+      margin: 0;
     }
 
     .home-process__footer {
@@ -188,7 +194,6 @@ const { t, path } = useI18n(Astro);
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .home-process__step,
     .home-process__footer a span {
       transition: none;
     }

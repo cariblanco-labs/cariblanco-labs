@@ -1,6 +1,14 @@
 ---
+/**
+ * The offer: what it does; the promise, on a card with a vine draped along
+ * its top and a cariblanco hanging from it, looking out (for customers);
+ * then the plan (the base, and the modules that add to it) and the launch.
+ */
 import Plate from '@/components/ui/Plate.astro';
 import Button from '@/components/ui/Button.astro';
+import Cariblanco from '@/components/visuals/Cariblanco.astro';
+import GrowthStage from '@/components/visuals/GrowthStage.astro';
+import Vine from '@/components/visuals/Vine.astro';
 import { routes, useI18n } from '@/i18n';
 
 const { t, path } = useI18n(Astro);
@@ -8,53 +16,43 @@ const offer = t.grandSlam;
 ---
 
 <section class="section offer" aria-labelledby="offer-title">
-  <div class="offer__glow" aria-hidden="true"></div>
   <div class="container">
-    <header class="offer__head reveal">
+    <header class="offer__head">
       <Plate label={offer.eyebrow} />
       <h2 class="offer__title" id="offer-title">{offer.title}</h2>
       <p class="offer__text">{offer.text}</p>
     </header>
 
-    <div class="offer__promise reveal">
-      <p class="label">{offer.promiseLabel}</p>
-      <p>{offer.promise}</p>
-    </div>
-
-    <div class="offer__problems">
-      <p class="label offer__label">{offer.outcomesLabel}</p>
-      <div class="offer__grid">
-        {offer.problems.map((item, index) => (
-          <article class="offer__card reveal" style={`--i:${index}`}>
-            <span class="offer__number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
-            <p class="offer__problem">{item.problem}</p>
-            <p class="offer__solution"><span aria-hidden="true">→</span>{item.solution}</p>
-          </article>
-        ))}
+    <div class="offer__promise">
+      <div class="offer__canopy" aria-hidden="true">
+        <Vine sag={30} leaves={15} leafSize={1.1} class="offer__vine" />
+        <Cariblanco pose="hang" look swing vine={false} class="offer__monkey" />
+      </div>
+      <div class="offer__promise-body">
+        <p class="label">{offer.promiseLabel}</p>
+        <p class="offer__promise-line">
+          {offer.promise} <em>{offer.promiseEm}</em>
+        </p>
       </div>
     </div>
 
     <div class="offer__package">
-      <header class="offer__package-head reveal">
+      <header class="offer__package-head">
         <p class="label">{offer.packageLabel}</p>
         <h3>{offer.packageTitle}</h3>
       </header>
 
-      <div class="offer__package-grid reveal">
-        <article class="offer__core">
-          <p class="offer__package-label">{offer.coreLabel}</p>
+      <div class="offer__package-grid">
+        <div class="offer__core">
+          <p class="label">{offer.coreLabel}</p>
           <ul>
-            {offer.core.map((item, index) => (
-              <li>
-                <span class="offer__core-number" aria-hidden="true">0{index + 1}</span>
-                {item}
-              </li>
-            ))}
+            {offer.core.map((item) => <li>{item}</li>)}
           </ul>
-        </article>
+          <div class="offer__core-plant reveal reveal--still" aria-hidden="true"><GrowthStage stage={2} /></div>
+        </div>
 
-        <article class="offer__modules">
-          <p class="offer__package-label">{offer.modulesLabel}</p>
+        <div class="offer__modules">
+          <p class="label">{offer.modulesLabel}</p>
           <ul>
             {offer.modules.map((module) => (
               <li>
@@ -63,14 +61,18 @@ const offer = t.grandSlam;
               </li>
             ))}
           </ul>
-        </article>
+        </div>
       </div>
 
-      <div class="offer__launch reveal">
-        <p class="offer__launch-label">{offer.setupLabel}</p>
-        <h3>{offer.setupTitle}</h3>
-        <p>{offer.setupText}</p>
-        <Button href={path(routes.contacto)} onDark>{t.cta.goContact}</Button>
+      <div class="offer__launch">
+        <div class="offer__launch-head">
+          <p class="label">{offer.setupLabel}</p>
+          <h3>{offer.setupTitle}</h3>
+        </div>
+        <div class="offer__launch-body">
+          <p>{offer.setupText}</p>
+          <Button href={path(routes.contacto)} onDark>{t.cta.goContact}</Button>
+        </div>
       </div>
     </div>
   </div>
@@ -78,47 +80,17 @@ const offer = t.grandSlam;
 
 <style>
   .offer {
-    position: relative;
-    isolation: isolate;
-    overflow: hidden;
-    background: linear-gradient(180deg, var(--color-bg) 0%, #f0eddf 100%);
+    /* The stacked panels share one inset: their words share a left edge. */
+    --panel-inset: clamp(1.5rem, 3.5vw, 3rem);
   }
 
-  .offer__glow {
-    position: absolute;
-    z-index: -1;
-    top: 14rem;
-    right: -14rem;
-    width: min(58rem, 75vw);
-    aspect-ratio: 1;
-    border: 1px solid rgb(59 69 39 / 0.1);
-    border-radius: 50%;
-    background: radial-gradient(circle, rgb(197 208 99 / 0.13), transparent 68%);
-    pointer-events: none;
-  }
-
-  .offer__glow::before,
-  .offer__glow::after {
-    position: absolute;
-    inset: 9%;
-    border: 1px solid rgb(59 69 39 / 0.08);
-    border-radius: 50%;
-    content: '';
-  }
-
-  .offer__glow::after {
-    inset: 20%;
-  }
-
-  .offer > .container {
-    position: relative;
-  }
-
+  /* The text starts on the closing band's column and ends on the title's
+     last line. */
   .offer__head {
     display: grid;
     grid-template-columns: repeat(12, minmax(0, 1fr));
     gap: var(--space-4) var(--col-gap);
-    align-items: end;
+    align-items: last baseline;
   }
 
   .offer__head :global(.plate) {
@@ -128,7 +100,7 @@ const offer = t.grandSlam;
 
   .offer__title {
     grid-column: 1 / 8;
-    max-width: 13ch;
+    max-width: 22ch;
     font-size: var(--text-3xl);
     line-height: var(--leading-tight);
   }
@@ -136,131 +108,81 @@ const offer = t.grandSlam;
   .offer__text {
     grid-column: 8 / -1;
     max-width: 38ch;
-    justify-self: end;
-    padding-bottom: 0.4rem;
     color: var(--color-text-soft);
     font-size: var(--text-md);
+    line-height: var(--leading-lead);
   }
 
+  /* ---- The offer: one card. A vine along its top edge, a cariblanco
+     hanging from it at the right, the promise at the left. ----
+     The drape's rope (span 1000, sag 30) is about 32 units down at 74%
+     across, which is 3.2cqw of the card. The grip is (52, 10) of the 100 x 150
+     hang box. */
   .offer__promise {
+    --hang-w: clamp(6.5rem, 12.5cqw, 11.5rem);
     position: relative;
-    isolation: isolate;
-    overflow: hidden;
     display: grid;
-    grid-template-columns: 9rem minmax(0, 1fr);
-    gap: var(--space-6);
-    align-items: start;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.5fr);
+    min-height: calc(3.2cqw + var(--hang-w) * 1.5);
     margin-top: var(--space-section-gap);
-    padding: clamp(1.75rem, 4vw, 3.5rem);
-    border: 1px solid rgb(236 232 218 / 0.12);
+    background: var(--color-surface);
+    border: 1px solid var(--color-rule-strong);
     border-radius: var(--radius-lg);
-    background:
-      radial-gradient(ellipse at 92% 18%, rgb(197 208 99 / 0.2), transparent 30%),
-      linear-gradient(115deg, var(--color-moss-900), var(--color-moss-800));
-    color: var(--color-dark-text);
-    box-shadow: 0 1.5rem 4rem rgb(24 28 18 / 0.12);
+    overflow: hidden;
+    container-type: inline-size;
   }
 
-  .offer__promise::after {
+  .offer__canopy {
     position: absolute;
-    z-index: -1;
-    right: 3%;
-    bottom: -0.22em;
-    color: rgb(236 232 218 / 0.055);
-    content: '14';
-    font-family: var(--font-serif);
-    font-size: clamp(9rem, 24vw, 20rem);
-    line-height: 0.8;
+    inset: 0;
     pointer-events: none;
   }
 
-  .offer__promise .label {
-    padding-top: 0.3rem;
-    color: var(--color-dark-accent);
+  .offer__canopy :global(.offer__vine) {
+    position: absolute;
+    top: -1px;
+    left: 0;
+    width: 100%;
+    color: var(--color-moss-600);
+    --vine-leaf: var(--color-lichen-100);
   }
 
-  .offer__promise > p:last-child {
+  .offer__canopy :global(.offer__monkey) {
+    position: absolute;
+    top: calc(3.2cqw - var(--hang-w) * 0.1);
+    left: calc(74% - var(--hang-w) * 0.52);
+    width: var(--hang-w);
+  }
+
+  .offer__promise-body {
     position: relative;
-    max-width: 40ch;
-    font-family: var(--font-serif);
-    font-size: clamp(1.65rem, 3vw, 2.7rem);
-    line-height: 1.18;
+    align-self: center;
+    padding: calc(var(--space-inset-lg) + 4cqw) var(--space-inset-lg) var(--space-inset-lg);
   }
 
-  .offer__problems {
-    margin-top: calc(var(--space-section) * 1.1);
+  .offer__promise-body .label {
+    margin-bottom: var(--space-4);
   }
 
-  .offer__label {
-    margin-bottom: var(--space-6);
+  .offer__promise-line {
+    max-width: 34ch;
+    font-family: var(--font-display);
+    font-size: var(--text-2xl);
+    line-height: 1.2;
+    letter-spacing: var(--tracking-display);
+    text-wrap: pretty;
   }
 
-  .offer__grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: var(--col-gap);
-  }
-
-  .offer__card {
-    display: flex;
-    flex-direction: column;
-    min-height: 14rem;
-    padding: var(--space-5);
-    border: 1px solid rgb(23 27 18 / 0.11);
-    border-radius: var(--radius-lg);
-    background: rgb(246 243 232 / 0.84);
-    box-shadow: 0 0.65rem 1.75rem rgb(24 28 18 / 0.035);
-    transition:
-      translate var(--duration-base) var(--ease-out),
-      border-color var(--duration-fast) var(--ease-out),
-      box-shadow var(--duration-base) var(--ease-out);
-  }
-
-  .offer__card:hover {
-    translate: 0 -4px;
-    border-color: rgb(59 69 39 / 0.3);
-    box-shadow: 0 1.25rem 2.5rem rgb(24 28 18 / 0.09);
-  }
-
-  .offer__number {
-    display: grid;
-    width: 2rem;
-    height: 2rem;
-    margin-bottom: var(--space-5);
-    place-items: center;
-    border: 1px solid rgb(168 68 42 / 0.25);
-    border-radius: 50%;
-    color: var(--color-clay);
-    font-family: var(--font-mono);
-    font-size: 0.7rem;
-  }
-
-  .offer__problem {
-    font-family: var(--font-serif);
-    font-size: var(--text-lg);
-    line-height: 1.25;
-  }
-
-  .offer__solution {
-    display: flex;
-    align-items: flex-start;
-    gap: var(--space-2);
-    margin-top: auto;
-    padding-top: var(--space-5);
-    color: var(--color-text-soft);
-    font-size: var(--text-sm);
-  }
-
-  .offer__solution span {
-    flex: none;
-    color: var(--color-clay);
-    font-size: var(--text-md);
+  .offer__promise-line em {
+    font-style: normal;
+    color: var(--color-moss-600);
   }
 
   .offer__package {
-    margin-top: calc(var(--space-section) * 1.2);
+    margin-top: var(--space-section);
   }
 
+  /* ---- The package ---- */
   .offer__package-head {
     display: grid;
     gap: var(--space-4);
@@ -268,155 +190,106 @@ const offer = t.grandSlam;
   }
 
   .offer__package-head h3 {
-    max-width: 20ch;
+    max-width: 24ch;
     font-size: var(--text-2xl);
     line-height: var(--leading-tight);
   }
 
-  .offer__package-grid {
+  /* The two panels split at the same seam, so the launch text stands under
+     the modules. */
+  .offer__package-grid,
+  .offer__launch {
     display: grid;
-    grid-template-columns: minmax(16rem, 0.78fr) minmax(0, 1.22fr);
-    border: 1px solid rgb(23 27 18 / 0.12);
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    overflow: hidden;
     border-radius: var(--radius-lg);
+  }
+
+  .offer__package-grid {
+    border: 1px solid var(--color-rule-strong);
     background: var(--color-surface);
-    box-shadow: 0 1.5rem 3.5rem rgb(24 28 18 / 0.08);
   }
 
   .offer__core,
   .offer__modules {
-    padding: clamp(1.5rem, 3.5vw, 3rem);
+    padding: var(--panel-inset);
   }
 
   .offer__core {
-    position: relative;
-    isolation: isolate;
-    overflow: hidden;
-    border-radius: var(--radius-lg) 0 0 var(--radius-lg);
-    background:
-      radial-gradient(circle at 95% 0%, rgb(197 208 99 / 0.17), transparent 34%),
-      var(--color-dark-bg);
+    display: flex;
+    flex-direction: column;
+    background: var(--color-dark-bg);
     color: var(--color-dark-text);
   }
 
-  .offer__core::after {
-    position: absolute;
-    z-index: -1;
-    right: -2.5rem;
-    bottom: -4rem;
-    width: 13rem;
-    aspect-ratio: 1;
-    border: 1px solid rgb(197 208 99 / 0.15);
-    border-radius: 50%;
-    box-shadow: 0 0 0 1.5rem rgb(197 208 99 / 0.035), 0 0 0 3rem rgb(197 208 99 / 0.025);
-    content: '';
+  .offer__core .label,
+  .offer__launch .label {
+    color: var(--color-dark-accent);
   }
 
-  .offer__package-label {
-    margin-bottom: var(--space-5);
-    font-family: var(--font-mono);
-    font-size: var(--text-xs);
-    font-weight: 500;
-    letter-spacing: var(--tracking-mono);
-    text-transform: uppercase;
+  .offer__core ul,
+  .offer__modules ul {
+    margin-top: var(--space-4);
   }
 
-  .offer__core ul {
-    display: grid;
-    gap: 0;
+  /* Rooted in the panel's lower edge, in the room the short list leaves. */
+  .offer__core-plant {
+    flex: none;
+    align-self: flex-end;
+    height: 9rem;
+    margin-top: auto;
+    margin-bottom: calc(var(--panel-inset) * -1);
+    --growth-ink: var(--color-fern-400);
+    --growth-bloom: var(--color-dark-emphasis);
+    --growth-ground: var(--color-dark-bg);
   }
 
   .offer__core li {
-    display: flex;
-    align-items: baseline;
-    gap: var(--space-4);
     padding-block: var(--space-4);
     border-top: 1px solid var(--color-dark-rule);
-  }
-
-  .offer__core-number {
-    color: var(--color-dark-accent);
-    font-family: var(--font-mono);
-    font-size: var(--text-xs);
-  }
-
-  .offer__modules ul {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--space-3);
+    font-family: var(--font-display);
+    font-size: var(--text-xl);
+    line-height: 1.2;
+    letter-spacing: var(--tracking-display);
   }
 
   .offer__modules li {
     display: grid;
-    align-content: start;
-    gap: var(--space-2);
-    min-height: 6rem;
-    padding: var(--space-4);
-    border: 1px solid var(--color-rule);
-    border-radius: var(--radius-md);
-    background: rgb(236 232 218 / 0.34);
-    transition:
-      background-color var(--duration-fast) var(--ease-out),
-      border-color var(--duration-fast) var(--ease-out);
-  }
-
-  .offer__modules li:hover {
-    border-color: var(--color-rule-strong);
-    background: var(--color-wash-face);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-1) var(--space-5);
+    align-items: baseline;
+    padding-block: var(--space-3);
+    border-top: 1px solid var(--color-rule);
   }
 
   .offer__modules li strong {
-    font-family: var(--font-serif);
-    font-size: var(--text-md);
+    font-family: var(--font-display);
+    font-size: var(--text-lg);
     font-weight: var(--weight-heading);
-    line-height: 1.2;
-  }
-
-  .offer__modules li:nth-child(5) {
-    grid-column: 1 / -1;
-    min-height: 0;
+    line-height: 1.25;
+    letter-spacing: var(--tracking-display);
   }
 
   .offer__modules li span {
     color: var(--color-text-soft);
-    font-size: var(--text-sm);
   }
 
   .offer__launch {
-    position: relative;
-    isolation: isolate;
-    overflow: hidden;
-    display: grid;
-    grid-template-columns: 8rem minmax(0, 0.8fr) minmax(16rem, 1fr) auto;
-    gap: var(--space-6);
     align-items: center;
     margin-top: var(--col-gap);
-    padding: clamp(1.5rem, 3.5vw, 2.5rem);
-    border-radius: var(--radius-lg);
-    background:
-      radial-gradient(ellipse at 100% 0%, rgb(197 208 99 / 0.13), transparent 36%),
-      var(--color-moss-800);
+    background: var(--color-moss-800);
     color: var(--color-dark-text);
+    --color-focus: var(--color-dark-accent);
   }
 
-  .offer__launch::after {
-    position: absolute;
-    z-index: -1;
-    right: 5%;
-    bottom: -4rem;
-    width: 10rem;
-    aspect-ratio: 1;
-    border: 1px solid rgb(236 232 218 / 0.12);
-    border-radius: 50%;
-    box-shadow: 0 0 0 1.25rem rgb(236 232 218 / 0.035), 0 0 0 2.5rem rgb(236 232 218 / 0.025);
-    content: '';
+  .offer__launch-head,
+  .offer__launch-body {
+    padding: var(--space-inset-lg) var(--panel-inset);
   }
 
-  .offer__launch-label {
-    font-family: var(--font-mono);
-    font-size: var(--text-xs);
-    letter-spacing: var(--tracking-mono);
-    text-transform: uppercase;
-    color: var(--color-dark-accent);
+  .offer__launch-head {
+    display: grid;
+    gap: var(--space-3);
   }
 
   .offer__launch h3 {
@@ -424,26 +297,48 @@ const offer = t.grandSlam;
     line-height: 1.15;
   }
 
-  .offer__launch > p:not(.offer__launch-label) {
-    color: var(--color-dark-text-muted);
-    font-size: var(--text-sm);
+  .offer__launch-body {
+    display: flex;
+    align-items: center;
+    gap: var(--space-6);
   }
 
+  .offer__launch-body p {
+    flex: 1;
+    color: var(--color-dark-text-muted);
+  }
+
+  /* The button goes under its text. */
+  @media (max-width: 1100px) {
+    .offer__launch {
+      align-items: start;
+    }
+
+    .offer__launch-body {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-5);
+    }
+  }
+
+  /* The problem takes its own line; the vine runs from under it. */
   @media (max-width: 900px) {
-    .offer__grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .offer__package-grid {
-      grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
-    }
-
-    .offer__modules ul {
+    .offer__modules li {
       grid-template-columns: minmax(0, 1fr);
     }
 
-    .offer__modules li:nth-child(5) {
-      grid-column: auto;
+    /* The cariblanco hangs at the top right; the promise starts under it. */
+    .offer__promise {
+      --hang-w: 4.75rem;
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .offer__canopy :global(.offer__monkey) {
+      left: calc(80% - var(--hang-w) * 0.52);
+    }
+
+    .offer__promise-body {
+      padding-top: calc(3.2cqw + var(--hang-w) * 1.3);
     }
   }
 
@@ -458,69 +353,26 @@ const offer = t.grandSlam;
       grid-column: 1;
     }
 
-    .offer__text {
-      justify-self: start;
-    }
-
     .offer__promise {
-      grid-template-columns: minmax(0, 1fr);
-      gap: var(--space-3);
       margin-top: var(--space-7);
     }
 
-    .offer__promise::after {
-      right: -0.05em;
-      bottom: -0.25em;
-      font-size: 9rem;
-    }
-
-    .offer__grid {
-      grid-template-columns: minmax(0, 1fr);
-      gap: var(--space-3);
-    }
-
-    .offer__card {
-      min-height: 11rem;
-    }
-
-    .offer__problems,
-    .offer__package {
-      margin-top: var(--space-section);
-    }
-
-    .offer__promise {
-      padding: var(--space-5);
-    }
-
-    .offer__package-grid {
-      grid-template-columns: minmax(0, 1fr);
-    }
-
-    .offer__core,
-    .offer__modules,
-    .offer__launch {
-      padding: var(--space-5);
-    }
-
-    .offer__core {
-      border-radius: var(--radius-lg) var(--radius-lg) 0 0;
-    }
-
+    .offer__package-grid,
     .offer__launch {
       grid-template-columns: minmax(0, 1fr);
-      justify-items: start;
-      gap: var(--space-3);
     }
 
-    .offer__launch h3 {
-      max-width: 15ch;
+    /* Stacked, the list leaves no room to fill. */
+    .offer__core-plant {
+      display: none;
     }
-  }
 
-  @media (prefers-reduced-motion: reduce) {
-    .offer__card,
-    .offer__modules li {
-      transition: none;
+    .offer__launch-head {
+      padding-bottom: 0;
+    }
+
+    .offer__launch-body {
+      padding-top: var(--space-3);
     }
   }
 </style>

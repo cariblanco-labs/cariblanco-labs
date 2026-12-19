@@ -4,9 +4,9 @@
  */
 export const es = {
   meta: {
-    siteShortDescription: 'Sitios web, automatización y cuidado mensual en Costa Rica',
+    siteShortDescription: 'Páginas web, tarjetas de lealtad, reservas, e-commerce y marketing en Costa Rica',
     siteDescription:
-      'Construimos y cuidamos el sitio de su negocio, con perfil de Google, tienda con SINPE Móvil y automatización con IA cuando hace falta. Para empresas y organizaciones en Costa Rica.',
+      'Construimos y cuidamos el sitio de su negocio, con perfil de Google, tarjetas de lealtad, reservas, tienda con SINPE Móvil y marketing. Para empresas y organizaciones en Costa Rica.',
     ogImageAlt:
       'Ilustración de una tienda en línea en un marco de navegador: ejemplo de oficio, no el sitio de un cliente.',
     skipToContent: 'Saltar al contenido',
@@ -17,7 +17,6 @@ export const es = {
     founderJobTitles: ['Cofundador · Ingeniero en software', 'Cofundador · Ingeniero en mecatrónica'],
     knowsAbout: [
       'Desarrollo web',
-      'Automatización de procesos',
       'Integración de WhatsApp Business',
       'Comercio electrónico',
       'SEO local',
@@ -25,7 +24,7 @@ export const es = {
     ],
     servicesCatalogName: 'Servicios de Cariblanco Labs',
     whatsappMessage:
-      'Hola, Cariblanco Labs. Me interesa conversar sobre un sitio web y automatización para mi negocio.',
+      'Hola, Cariblanco Labs. Me interesa conversar sobre sus servicios para mi negocio.',
     emailSubject: 'Consulta desde el sitio web',
   },
   footer: {
@@ -50,15 +49,6 @@ export const es = {
     items: {
       servicios: {
         label: 'Servicios',
-        summary: 'Sitio y Google, tienda, automatización, correo, sistemas a la medida y más.',
-      },
-      automatizacion: {
-        label: 'Automatización',
-        summary: 'Asistente inteligente, citas, facturación, cobros y más.',
-      },
-      proceso: {
-        label: 'Proceso',
-        summary: 'Cómo trabajamos, de la conversación al mes a mes.',
       },
       nosotros: {
         label: 'Nosotros',
@@ -72,38 +62,20 @@ export const es = {
   },
   pages: {
     servicios: {
-      title: 'Servicios: sitio web, tienda, automatización y más',
+      title: 'Servicios: páginas web, lealtad, reservas, e-commerce y marketing',
       description:
-        'Sitio web con perfil de Google, tienda o reservas con tarjeta y SINPE Móvil, asistente y automatización, rediseño, correo profesional, sistemas a la medida, analítica, seguridad, capacitación en IA y cuidado mensual. Para empresas y organizaciones en Costa Rica.',
+        'Páginas web con perfil de Google, tarjetas de lealtad en Apple o Google Wallet, sistema de reservas con recordatorios, e-commerce con tarjeta y SINPE Móvil, y marketing con videos cortos y reseñas. Para empresas y organizaciones en Costa Rica.',
       eyebrow: 'Servicios',
       heading: 'Lo que construimos, conectamos y cuidamos.',
-      lede: 'Los servicios principales, los que se suman y el cuidado que los sostiene. Para empresas, negocios y organizaciones; cada trabajo empieza con una conversación y un alcance por escrito.',
-    },
-    automatizacion: {
-      title: 'Automatización e IA para su negocio',
-      description:
-        'Asistente inteligente, citas y recordatorios, facturación electrónica, cobros, pedidos, seguimiento de clientes, reseñas y reportes automáticos. El alcance se escribe antes de encender nada.',
-      eyebrow: 'Automatización',
-      heading: 'Lo que su negocio hace a mano todos los días, hecho solo.',
-      lede: 'Un asistente inteligente, citas, facturación, cobros, pedidos y reportes. El alcance se escribe antes de encender nada.',
-      closeTitle: 'Cuéntenos qué le quita tiempo.',
-      closeText: 'Vemos qué se puede automatizar en su operación. Si seguimos, el alcance va por escrito.',
-    },
-    proceso: {
-      title: 'Cómo trabajamos',
-      description:
-        'Conversación, propuesta por escrito, construcción, puesta en marcha y trabajo mes a mes. El dominio, las cuentas y el código quedan a su nombre desde el primer día.',
-      eyebrow: 'Proceso',
-      heading: 'Sin sorpresas: una conversación, una propuesta por escrito y trabajo mes a mes.',
-      lede: 'La construcción deja el sitio listo. El cuidado mensual lo mantiene, lo mejora y le reporta.',
+      lede: 'Servicios que se contratan solos o juntos. Para empresas, negocios y organizaciones; cada trabajo empieza con una conversación y un alcance por escrito.',
     },
     nosotros: {
       title: 'Sobre Cariblanco Labs',
       description:
-        'Cariblanco Labs cuida el sitio de negocios en Costa Rica. El trabajo es técnico y queda a su nombre. No somos una agencia de mercadeo.',
+        'Cariblanco Labs es una consultora boutique nativa en IA, con sede en Costa Rica. Un servicio premium para empresas y organizaciones.',
       eyebrow: 'Nosotros',
       heading: 'Cuidamos el sitio de su negocio.',
-      lede: 'Para empresas y organizaciones en Costa Rica. El sitio queda a su nombre.',
+      lede: 'Una consultora boutique nativa en IA, con sede en Costa Rica. Un servicio premium para empresas y organizaciones.',
       closeTitle: 'Conversemos sobre su negocio.',
     },
     contacto: {
@@ -126,62 +98,37 @@ export const es = {
   },
   hero: {
     place: 'Costa Rica',
-    offer: 'Sitios web · Automatización · Cuidado mensual',
+    /** One sentence in two parts: `titleEm` is the accent, on its own line. */
     title: 'Transformamos su negocio para una nueva era de',
     titleEm: 'inteligencia artificial',
-    lede: 'Un estudio basado en Costa Rica con la misión de entregar infraestructura digital moderna a negocios.',
+    lede: 'Somos una consultora nativa en IA con sede en Costa Rica. Brindamos un servicio premium y cercano para que su negocio crezca.',
+    /** The extra root in the hero diagram: SEO and GEO, part of every website. Short: it shares the diagram with the service names. */
+    rootGeo: 'SEO para IA',
     startConversation: 'Conversemos',
     writeWhatsApp: 'Conversemos',
-    cueSite: 'Sitio web',
-    cueAuto: 'Automatización',
-    cueCare: 'Cuidado',
   },
   grandSlam: {
     eyebrow: 'Negocio en piloto automático',
-    title: 'Su negocio encontrado, reservado y elegido otra vez.',
-    text: 'Centralizamos su presencia digital y la atención al cliente en un sistema sencillo. Nosotros escribimos, configuramos y conectamos todo; usted solo aprueba.',
+    title: 'Que lo encuentren, le reserven y lo vuelvan a elegir.',
+    text: 'Un solo equipo para su sitio, sus reseñas, sus reservas y sus clientes frecuentes.',
     promiseLabel: 'La oferta',
-    promise: 'Presencia digital moderna, atención por WhatsApp con asistencia inteligente y reseñas más fáciles de recibir.',
-    outcomesLabel: 'Lo que resolvemos',
-    problems: [
-      { problem: 'No lo encuentran en línea', solution: 'Sitio moderno + perfil de Google Business' },
-      { problem: 'Pierden reseñas por falta de seguimiento', solution: 'Etiqueta NFC para pedir una reseña de Google' },
-      { problem: 'Los mensajes de WhatsApp llegan tarde', solution: 'WhatsApp Business + asistente disponible 24/7' },
-      { problem: 'Los clientes no vuelven', solution: 'Tarjeta de fidelidad en Apple o Google Wallet' },
-      { problem: 'Les falta contenido para redes', solution: 'Videos cortos de marketing cada mes' },
-      { problem: 'No venden ni reservan en línea', solution: 'Reservas, tienda en línea y pagos digitales' },
-    ],
-    packageLabel: 'Cómo se adapta',
-    packageTitle: 'Un sistema central. Soluciones según su industria.',
-    coreLabel: 'Base',
-    core: ['Sitio web', 'WhatsApp Business con asistente', 'Etiqueta NFC de reseñas'],
-    modulesLabel: 'Módulos',
+    /** One sentence: `promiseEm` ends it, in the accent colour. */
+    promise: 'Nos encargamos de que su negocio prospere en la era de la inteligencia artificial, con soluciones integrales que le atraen',
+    promiseEm: 'más clientes.',
+    packageLabel: 'Cómo se arma su plan',
+    packageTitle: 'Un plan base. Módulos según lo que necesite su negocio.',
+    coreLabel: 'Plan base',
+    core: ['Sitio web', 'Etiqueta NFC de reseñas'],
+    modulesLabel: 'Módulos que se suman',
     modules: [
-      { name: 'Restaurantes y cafeterías', text: 'Reservas, fidelidad y videos.' },
-      { name: 'Hoteles', text: 'Reservas, reseñas y videos.' },
-      { name: 'Clínicas', text: 'Citas y recordatorios por WhatsApp.' },
-      { name: 'Gimnasios', text: 'Membresías y tarjeta de fidelidad.' },
-      { name: 'Comercios', text: 'Tienda en línea, pagos y fidelidad.' },
+      { name: 'Tarjeta de fidelidad', text: 'Sellos o puntos en Apple o Google Wallet. Para cafeterías, gimnasios y comercios.' },
+      { name: 'Reservas y citas', text: 'Agenda en línea y recordatorio automático el día antes. Para clínicas, hoteles y restaurantes.' },
+      { name: 'Tienda en línea y pagos', text: 'Catálogo y cobro con tarjeta o SINPE Móvil. Para comercios y tiendas.' },
+      { name: 'Videos de marketing', text: 'Videos cortos cada mes para sus redes. Para restaurantes, hoteles y gimnasios.' },
     ],
     setupLabel: 'Puesta en marcha',
-    setupTitle: 'Todo listo en 14 días.',
-    setupText: 'Trabajamos con una sola estructura: configuración inicial más cuidado mensual. El cuidado incluye la asistencia inteligente, el alojamiento y el mantenimiento.',
-  },
-  /** The automation page's header: one example day, as a log. */
-  automationLog: {
-    label: 'Ejemplo de un día',
-    title: 'Bitácora de hoy',
-    status: 'Siete tareas, ninguna a mano',
-    caption: 'Cada línea es una de las automatizaciones de abajo.',
-    rows: [
-      { id: 'reportes', time: '07:00', text: 'Resumen de la semana, enviado a su correo' },
-      { id: 'citas', time: '08:30', text: 'Recordatorio enviado: Luis Vargas, cita a las 10:00' },
-      { id: 'facturacion', time: '09:12', text: 'Factura electrónica emitida y enviada al cliente' },
-      { id: 'cobros', time: '11:40', text: 'Pago recibido por enlace de cobro: ₡18 500' },
-      { id: 'pedidos', time: '14:05', text: 'Pedido del sitio anotado; quedan 3 en inventario' },
-      { id: 'resenas', time: '17:30', text: 'Reseña pedida a los clientes de hoy' },
-      { id: 'asistente', time: '21:47', text: 'El asistente apartó una cita: Ana Mora, mañana a las 10:00' },
-    ],
+    setupTitle: 'Configuración inicial y cuidado mensual.',
+    setupText: 'Una sola estructura: una configuración inicial y luego un plan mensual que incluye el alojamiento y el mantenimiento.',
   },
   positioning: {
     eyebrow: 'El punto de partida',
@@ -190,7 +137,6 @@ export const es = {
     statementEm: 'Nosotros lo ordenamos.',
     p1: 'El horario, el contacto y la respuesta suelen vivir en lugares distintos.',
     p2: 'El cobro se resuelve a mano: un SINPE Móvil y una captura de pantalla en el chat.',
-    p3: 'No somos una agencia de mercadeo, ni llevamos sus redes ni trabajamos con influencers.',
     audienceTitle: 'Algunos ejemplos',
     audiences: [
       'Empresas y organizaciones',
@@ -202,7 +148,6 @@ export const es = {
     ],
     outcomesLabel: 'Resultados concretos',
     outcomes: [
-      'Responda a sus clientes mientras está ocupado o cerrado.',
       'Que lo encuentren: servicios, horario y contacto claros en Google y en su sitio.',
       'Menos citas perdidas y menos seguimiento manual.',
       'Cobre en línea con tarjeta o SINPE Móvil, sin perseguir comprobantes.',
@@ -231,17 +176,6 @@ export const es = {
       'Un toque para escribir por WhatsApp',
     ],
   },
-  homeServices: {
-    label: 'Servicios',
-    title: 'Lo que hacemos por su negocio.',
-    seeAll: 'Ver los servicios',
-    /** Technical tags on each lead card, by service id. */
-    tags: {
-      sitio: ['SEO local', 'Google Business', 'Datos estructurados'],
-      tienda: ['SINPE Móvil', 'Pago con tarjeta', 'Reservas'],
-      asistente: ['IA', 'Citas y facturación', 'Cobros y reportes'],
-    } as Record<string, string[]>,
-  },
   homeProcess: {
     label: 'Cómo trabajamos',
     title: 'De entender su negocio a mejorarlo cada mes.',
@@ -257,7 +191,7 @@ export const es = {
       },
       {
         title: 'Publicamos',
-        text: 'Su landing page sale en línea con dominio, formulario y WhatsApp conectados.',
+        text: 'Su sitio sale en línea con dominio, formulario y WhatsApp conectados.',
       },
       {
         title: 'Mejoramos cada mes',
@@ -272,26 +206,19 @@ export const es = {
     title: 'El siguiente paso es una conversación.',
     text: 'Hablamos de su operación. Si seguimos, la propuesta va por escrito.',
     goContact: 'Ir a contacto',
-    otherContact: 'Otras formas de contacto',
     writeWhatsApp: 'Escríbanos por WhatsApp',
   },
   services: {
-    talk: 'Conversemos sobre este servicio.',
-    automationLink: 'Ver todas las automatizaciones',
+    talk: 'Conversemos sobre este servicio',
     includesLabel: 'Incluye',
     separateLabel: 'Se paga aparte, a su nombre',
-    baseLabel: 'La base',
-    baseTitle: 'Todo lo que construimos sigue con cuidado mensual.',
-    unsure: 'Si todavía no sabe por dónde empezar.',
-    moreLabel: 'Más servicios',
-    moreTitle: 'Lo que también hacemos.',
-    moreText: 'Servicios que se suman a los de arriba o se contratan solos. Cada uno con su alcance por escrito.',
-    startLabel: 'Para empezar',
-    startText: 'Empiece por un diagnóstico.',
-    startCta: 'Pedir un diagnóstico',
     faqLabel: 'Preguntas frecuentes',
     faqTitle: 'Lo que suelen preguntarnos.',
     faq: [
+      {
+        q: '¿Qué es SEO y GEO?',
+        a: 'SEO es lo que hace que su negocio aparezca cuando alguien lo busca en Google. GEO (Generative Engine Optimization) es lo mismo para la inteligencia artificial: que cuando alguien le pide a ChatGPT, Gemini o a un agente de IA un negocio como el suyo, la IA lo conozca y tenga con qué recomendarlo. Ambos vienen con su sitio: texto claro, datos estructurados, su perfil de Google al día y reseñas reales.',
+      },
       {
         q: '¿Cuánto cuesta?',
         a: 'Depende del alcance. Después de la conversación le enviamos una propuesta por escrito con el precio, los tiempos y lo que se paga aparte. Sin sorpresas después.',
@@ -302,7 +229,7 @@ export const es = {
       },
       {
         q: '¿Puedo empezar con una parte?',
-        a: 'Sí. Muchos empiezan con el sitio y suman la tienda o una automatización después. Todo queda hecho para conectarse.',
+        a: 'Sí. Muchos empiezan con el sitio y suman la tienda o las reservas después. Todo queda hecho para conectarse.',
       },
       {
         q: '¿Qué necesito tener listo?',
@@ -315,7 +242,7 @@ export const es = {
     ],
     items: {
       sitio: {
-        name: 'Sitio web y perfil de Google',
+        name: 'Páginas web',
         summary: 'Un sitio claro en el celular y su negocio en Google Maps, con horario y contacto al día.',
         purpose: 'Que lo encuentren y le escriban.',
         support:
@@ -324,20 +251,48 @@ export const es = {
           'Diseño y construcción para celular y computadora',
           'Perfil de Google Business verificado: horario, fotos, servicios y ubicación',
           'Botón y formulario que llegan a su WhatsApp o a su correo',
-          'SEO local y un texto que una herramienta de IA puede leer',
+          'SEO y GEO: que su negocio aparezca en Google y que asistentes de IA como ChatGPT o Gemini lo entiendan y puedan recomendarlo',
         ],
         separate: ['El dominio .cr o .com, registrado a su nombre'],
       },
+      lealtad: {
+        name: 'Tarjetas de lealtad',
+        summary: 'Una tarjeta digital con su marca, en Apple Wallet o Google Wallet, que su cliente lleva en el celular.',
+        purpose: 'Que sus clientes vuelvan.',
+        support:
+          'Para cafeterías, restaurantes, gimnasios y comercios que hoy sellan una tarjeta de cartón, o que no tienen cómo premiar a quien regresa.',
+        includes: [
+          'Diseño de la tarjeta con su marca',
+          'Lista para Apple Wallet y Google Wallet',
+          'Un código o un enlace para guardarla en el celular',
+          'Las reglas que usted defina: sellos, visitas o puntos',
+        ],
+        separate: [],
+      },
+      reservas: {
+        name: 'Sistema de reservas',
+        summary: 'Su cliente reserva en línea, la cita entra a su calendario y el recordatorio sale solo el día antes.',
+        purpose: 'Que le reserven sin esperar respuesta.',
+        support:
+          'Para clínicas, restaurantes, hoteles y servicios que hoy apartan citas por mensaje o por teléfono, y las anotan a mano.',
+        includes: [
+          'Agenda en línea con sus horarios y servicios',
+          'Un enlace para reservar desde su sitio, su WhatsApp o sus redes',
+          'Cada reserva en su calendario, como Google Calendar',
+          'Recordatorio automático el día antes',
+        ],
+        separate: ['Los cargos por mensaje de WhatsApp, si los recordatorios salen por ahí'],
+      },
       tienda: {
-        name: 'Tienda, pagos y reservas',
-        summary: 'Para vender o reservar en línea y cobrar con tarjeta o SINPE Móvil.',
+        name: 'E-commerce',
+        summary: 'Para vender en línea y cobrar con tarjeta o SINPE Móvil.',
         purpose: 'Que le puedan pagar sin pasar por el chat.',
         support:
-          'Para negocios que hoy cobran por SINPE Móvil y confirman con una captura de pantalla, o que llevan pedidos, reservas o inventario a mano.',
+          'Para negocios que hoy cobran por SINPE Móvil y confirman con una captura de pantalla, o que llevan pedidos o inventario a mano.',
         includes: [
-          'Tienda en línea, catálogo o agenda de reservas',
+          'Tienda en línea o catálogo',
           'Cobro con tarjeta y SINPE Móvil, en colones o dólares',
-          'Pedidos y reservas que le llegan ordenados',
+          'Pedidos que le llegan ordenados',
           'SEO técnico: velocidad y datos estructurados',
         ],
         separate: [
@@ -346,317 +301,20 @@ export const es = {
           'Fotos o video nuevos, si no tiene material',
         ],
       },
-      asistente: {
-        name: 'Asistente y automatización',
-        summary: 'Responde lo que usted ya responde y hace solo lo que se repite, dentro de un alcance escrito.',
-        purpose: 'Que lo que se repite se haga solo.',
+      marketing: {
+        name: 'Marketing',
+        summary: 'Videos cortos cada mes y una forma fácil de pedir reseñas en Google.',
+        purpose: 'Que lo vean y lo recomienden.',
         support:
-          'Para quienes contestan las mismas preguntas, persiguen pagos o pasan datos a mano todos los días. Muchos empiezan con un asistente en su sitio, WhatsApp o redes, y suman lo demás. Siempre dentro de lo que usted aprobó, y junto a su sitio: no lo reemplaza.',
+          'Para negocios a los que les falta contenido para redes, o que pierden reseñas por falta de seguimiento.',
         includes: [
-          'Asistente inteligente, también fuera de horario, que pasa a una persona cuando no sabe',
-          'Citas, recordatorios y solicitudes de reseña',
-          'Facturación electrónica y cobros',
-          'Pedidos, seguimiento de clientes y reportes',
-        ],
-        separate: [
-          'Los cargos por mensaje de cada canal, como WhatsApp, que se facturan a su cuenta',
-          'El plan de las herramientas que se conecten, como su sistema de facturación, si tiene costo',
-        ],
-      },
-      rediseno: {
-        name: 'Rediseño y migración',
-        summary: 'Su sitio actual, en Wix, WordPress u otro, pasado a uno nuevo y rápido sin perder lo que Google ya conoce de usted.',
-        purpose: '',
-        support: '',
-        includes: [
-          'Diseño nuevo con su contenido de siempre',
-          'Redirecciones para no perder posiciones en Google',
-          'Dominio y correo intactos durante el cambio',
+          'Videos cortos de marketing cada mes',
+          'Etiqueta NFC para pedir una reseña de Google',
+          'Perfil de Google al día: horario, fotos y servicios',
         ],
         separate: [],
-      },
-      correo: {
-        name: 'Correo profesional y herramientas',
-        summary: 'Correo con su dominio en Google Workspace o Microsoft 365, con su equipo, su calendario y sus archivos en orden.',
-        purpose: '',
-        support: '',
-        includes: [
-          'Una cuenta con su dominio para cada persona',
-          'Calendario y archivos compartidos',
-          'El correo que ya usa, pasado sin perder nada',
-        ],
-        separate: ['La licencia de Google Workspace o Microsoft 365, por usuario'],
-      },
-      medida: {
-        name: 'Sistemas a la medida',
-        summary: 'Cuando ninguna herramienta calza: un portal para sus clientes, un cotizador o un panel interno, hecho para su operación.',
-        purpose: '',
-        support: '',
-        includes: [
-          'Portal de clientes o panel para su equipo',
-          'Cotizadores y formularios que hacen las cuentas',
-          'Conectado a sus datos y a sus herramientas',
-        ],
-        separate: [],
-      },
-      medicion: {
-        name: 'Medición y analítica',
-        summary: 'Sepa de dónde llegan sus clientes y qué funciona: la medición bien instalada y un tablero que se entiende.',
-        purpose: '',
-        support: '',
-        includes: [
-          'Google Analytics y Search Console',
-          'Clics a WhatsApp, llamadas y formularios medidos',
-          'Un tablero mensual en lenguaje claro',
-        ],
-        separate: [],
-      },
-      seguridad: {
-        name: 'Seguridad de cuentas',
-        summary: 'Contraseñas, verificación en dos pasos y respaldos, para que una cuenta perdida no detenga su negocio.',
-        purpose: '',
-        support: '',
-        includes: [
-          'Revisión de accesos: quién entra a qué',
-          'Verificación en dos pasos en correo, redes y banca',
-          'Respaldos de lo que no puede perder',
-        ],
-        separate: [],
-      },
-      capacitacion: {
-        name: 'Capacitación en IA',
-        summary: 'Talleres prácticos para que su equipo use la IA y sus herramientas en el trabajo de cada día, con criterio.',
-        purpose: '',
-        support: '',
-        includes: [
-          'Talleres en línea o en su oficina',
-          'Ejercicios con los casos de su negocio',
-          'Una guía escrita para después',
-        ],
-        separate: [],
-      },
-      diagnostico: {
-        name: 'Diagnóstico digital',
-        summary: 'Revisamos su sitio, su perfil de Google y cómo atiende hoy, y le entregamos por escrito qué conviene hacer primero.',
-        purpose: '',
-        support: '',
-        includes: [
-          'Revisión de su sitio, su velocidad y su presencia en Google',
-          'Lo que hoy se hace a mano y podría automatizarse',
-          'Un informe con prioridades y un estimado de cada una',
-        ],
-        separate: [],
-      },
-      cuidado: {
-        name: 'Cuidado mensual',
-        summary: 'Lo que construimos no se queda quieto: lo mantenemos, lo actualizamos y le reportamos cada mes.',
-        purpose: '',
-        support: '',
-        includes: [
-          'Hosting, certificado de seguridad, respaldos y actualizaciones',
-          'Cambios de textos, horario, fotos o precios',
-          'Perfil de Google al día',
-          'Revisión y ajuste de sus automatizaciones, si las tiene',
-          'Reporte breve por escrito y soporte por WhatsApp o correo',
-        ],
-        separate: [] as string[],
       },
     },
-  },
-  automation: {
-    doesNot: 'Lo que ninguna automatización hace',
-    catalog: {
-      label: 'Soluciones',
-      title: 'Lo que podemos automatizar.',
-      text: 'Empezamos por lo que más tiempo le quita. Cada automatización se escribe antes de encenderse, queda a su nombre y se revisa con el uso.',
-      detail: 'Ver el asistente en detalle',
-      moreTitle: '¿Tiene otra tarea que se repite?',
-      moreText: 'Si se hace igual cada vez, probablemente se puede automatizar. Cuéntenos cuál es y le decimos, por escrito, si vale la pena.',
-      moreLink: 'Contarnos la tarea',
-      items: [
-        {
-          id: 'asistente',
-          title: 'Asistente inteligente',
-          text: 'Responde las preguntas de siempre, toma los datos de una cita o un pedido y pasa a una persona cuando no sabe.',
-          tags: ['IA', 'Sitio, WhatsApp y redes'],
-        },
-        {
-          id: 'citas',
-          title: 'Citas y recordatorios',
-          text: 'Su cliente reserva en línea, la cita entra a su calendario y el recordatorio sale solo el día antes.',
-          tags: ['Agenda en línea', 'Google Calendar'],
-        },
-        {
-          id: 'facturacion',
-          title: 'Facturación electrónica',
-          text: 'Cada venta o pago emite su comprobante en su sistema de facturación y le llega al cliente, sin volver a digitarlo.',
-          tags: ['Hacienda', 'Comprobantes'],
-        },
-        {
-          id: 'cobros',
-          title: 'Cobros y pagos',
-          text: 'Enlaces de pago, cobros mensuales que se hacen solos y recordatorios amables a quien tiene un saldo pendiente.',
-          tags: ['Tarjeta', 'Suscripciones'],
-        },
-        {
-          id: 'pedidos',
-          title: 'Pedidos e inventario',
-          text: 'Los pedidos del sitio y de WhatsApp llegan a una sola lista, el inventario se descuenta y le avisamos cuando algo se acaba.',
-          tags: ['Una sola lista', 'Alertas'],
-        },
-        {
-          id: 'clientes',
-          title: 'Clientes y seguimiento',
-          text: 'Cada contacto de su sitio, WhatsApp o redes queda registrado, con un recordatorio para seguir a quien preguntó y no volvió.',
-          tags: ['CRM', 'Formularios'],
-        },
-        {
-          id: 'resenas',
-          title: 'Reseñas y clientes que vuelven',
-          text: 'Después de cada visita se pide una reseña en Google, y en fechas acordadas sale un mensaje a quien aceptó recibirlo.',
-          tags: ['Google', 'Correo y WhatsApp'],
-        },
-        {
-          id: 'reportes',
-          title: 'Reportes para usted',
-          text: 'Cada lunes le llega un resumen de ventas, citas, mensajes y pendientes, sin abrir cinco aplicaciones.',
-          tags: ['Resumen semanal', 'Tableros'],
-        },
-        {
-          id: 'documentos',
-          title: 'Documentos y datos',
-          text: 'Cotizaciones y contratos desde una plantilla, y facturas de proveedores leídas con IA y pasadas a su contabilidad.',
-          tags: ['IA', 'Plantillas'],
-        },
-      ],
-    },
-    workLabel: 'Cómo se arma',
-    workTitle: 'Cuatro pasos, para cualquiera de ellas.',
-    work: [
-      {
-        title: 'Entender',
-        text: 'Vemos cómo trabaja hoy: qué se repite, qué se pierde y qué le quita tiempo.',
-      },
-      {
-        title: 'Elegir',
-        text: 'Marcamos lo que se hace a mano y puede hacerse solo, y empezamos por lo que más pesa.',
-      },
-      {
-        title: 'Conectar',
-        text: 'Lo escribimos, lo conectamos a su sitio y sus herramientas, y lo encendemos.',
-      },
-      {
-        title: 'Ajustar',
-        text: 'Revisamos cómo funciona en el día a día y afinamos lo escrito.',
-      },
-    ],
-    hours: {
-      label: 'El asistente, fuera de horario',
-      title: 'Su negocio cierra. La conversación sigue.',
-      text: 'Usted atiende en su horario. Fuera de él, el asistente responde lo que usted aprobó y le deja todo anotado para la mañana.',
-      open: 'Su horario',
-      openValue: '9:00 a 18:00, por ejemplo',
-      assistant: 'El asistente',
-      assistantValue: 'El resto del día y los fines de semana',
-      arrival: 'Llega un mensaje',
-      arrivalValue: '21:47, como el del ejemplo de arriba',
-    },
-    flowLabel: 'Lo que hace el asistente',
-    flowTitle: 'Un mensaje, dentro de lo que usted aprobó.',
-    /** One short exchange per capability, in the same order as stepTitles. */
-    examples: [
-      [
-        { from: 'client', text: '¿Aceptan SINPE Móvil?' },
-        { from: 'assistant', text: 'Sí. También tarjeta y efectivo en el local.' },
-      ],
-      [
-        { from: 'client', text: '¿Todavía están abiertos?' },
-        { from: 'assistant', text: 'Ya cerramos. Su mensaje quedó anotado y mañana a las 9:00 le responde el equipo.' },
-      ],
-      [
-        { from: 'client', text: 'Quiero dos casados para recoger a las 12.' },
-        { from: 'assistant', text: 'Anotado: dos casados a las 12:00. Ya le confirmamos.' },
-      ],
-      [
-        { from: 'assistant', text: 'Le recordamos su cita de mañana a las 10:00. ¿Nos confirma?' },
-        { from: 'client', text: 'Confirmado, gracias.' },
-      ],
-    ] as Array<Array<{ from: 'client' | 'assistant'; text: string }>>,
-    stepTitles: [
-      'Lo que puede decir',
-      'Fuera de horario',
-      'Cita o pedido',
-      'Recordatorio y reseña',
-    ],
-    planTitle: 'Junto a su sitio.',
-    planText: 'Cada automatización se escribe antes de encenderse y queda a su nombre. Funciona junto a su sitio y sus herramientas; no las reemplaza.',
-    planLink: 'Ver el servicio',
-    doesItems: [
-      'Responde preguntas frecuentes que usted define: horario, ubicación, servicios y formas de pago.',
-      'Recibe mensajes fuera de horario, confirma al cliente que fueron recibidos y se los notifica a usted.',
-      'Toma los datos para una cita o un pedido y los organiza para que usted confirme.',
-      'Envía recordatorios de cita y solicitudes de reseña en el momento acordado.',
-    ],
-    doesNotItems: [
-      'No inventa respuestas ni datos fuera de lo que usted aprobó.',
-      'No toma decisiones por usted: lo que importa le llega para que lo confirme.',
-      'No reemplaza a su equipo: cuando algo se sale de lo previsto, avisa a una persona.',
-      'No se instala y se olvida: se revisa y se ajusta con el uso.',
-    ],
-  },
-  process: {
-    stepsTitle: 'Etapas del trabajo',
-    /** Decorative scenes beside each step, in step order. */
-    scenes: {
-      example: 'Ejemplo',
-      chat: [
-        { from: 'client', text: 'Tenemos una clínica dental y las citas por WhatsApp se nos pierden.' },
-        { from: 'us', text: 'Cuénteme un día normal: ¿quién responde y a qué hora?' },
-      ] as Array<{ from: 'client' | 'us'; text: string }>,
-      proposal: 'Propuesta',
-      proposalRows: ['Alcance', 'Tiempos', 'Límites', 'Se paga aparte'],
-      review: '¿Podemos cambiar esta foto?',
-      launch: [
-        { label: 'Dominio', optional: false },
-        { label: 'Hosting', optional: false },
-        { label: 'Perfil de Google Business', optional: false },
-        { label: 'Pagos en línea', optional: true },
-        { label: 'WhatsApp Business', optional: true },
-        { label: 'Sesión con su equipo', optional: false },
-      ],
-      optional: 'si aplica',
-      live: 'En línea',
-      rings: 'Cada mes, un anillo más.',
-      monthly: ['Mantenimiento', 'Cambios', 'SEO', 'Reporte'],
-    },
-    own: {
-      label: 'Desde el primer día',
-      stamp: 'A su nombre',
-      items: ['Dominio', 'Cuentas', 'Código', 'Accesos'],
-    },
-    note: 'Todo lo que construimos es suyo: el dominio, las cuentas, el código y los accesos quedan a su nombre desde el primer día.',
-    steps: [
-      {
-        title: 'Conversación',
-        text: 'Nos reunimos virtualmente para conversar sobre cómo funciona su negocio hoy y qué le quita tiempo.',
-      },
-      {
-        title: 'Propuesta por escrito',
-        text: 'Le enviamos el alcance, los tiempos, los límites y lo que se paga aparte: el dominio, la comisión de pagos o los cargos de WhatsApp, cuando aplican.',
-      },
-      {
-        title: 'Construcción',
-        text: 'Construimos el sitio, las integraciones o el asistente, según la propuesta. Usted revisa avances reales, no maquetas.',
-      },
-      {
-        title: 'Puesta en marcha',
-        text: 'Dominio, hosting, Perfil de Google Business y, si aplica, la pasarela de pago y WhatsApp Business. Una sesión para que su equipo sepa usarlo. Ahí empieza el cuidado mensual.',
-      },
-      {
-        title: 'Mes a mes',
-        text: 'Mantenimiento, cambios acordados, SEO y el texto para herramientas de IA, un reporte y, si aplica, el ajuste del asistente.',
-      },
-    ],
   },
   about: {
     statementTitle: 'Un trabajo de cerca.',
@@ -665,8 +323,6 @@ export const es = {
     statement: 'Conversamos, dejamos el alcance por escrito y usted ve avances reales.',
     statementMore:
       'Preferimos pocas herramientas, bien conectadas, hechas para durar y para quien las usa cada día.',
-    /** Tag on each founder portrait until real photos are added. */
-    portraitPending: 'Foto próximamente',
     cariblanco: {
       label: 'El nombre',
       title: '¿Por qué cariblanco?',
@@ -678,7 +334,7 @@ export const es = {
         },
         {
           title: 'Usa herramientas',
-          text: 'Escogemos la herramienta justa para cada trabajo, y queda a su nombre.',
+          text: 'Escogemos la herramienta justa para cada trabajo.',
         },
         {
           title: 'Anda en tropa',
@@ -690,20 +346,16 @@ export const es = {
     principlesTitle: 'Así queda el acuerdo.',
     principles: [
       {
-        title: 'A su nombre',
-        text: 'El dominio, las cuentas, el código y los accesos quedan a su nombre desde el primer día.',
-      },
-      {
         title: 'Trabajo técnico',
-        text: 'Que lo encuentren, que puedan pagar y que reciban respuesta.',
+        text: 'Que lo encuentren, que le reserven y que le puedan pagar.',
       },
       {
-        title: 'Costos a la vista',
-        text: 'Lo que se paga a terceros (dominio, comisión de pagos, WhatsApp) va aparte, a su nombre y sin recargo.',
+        title: 'Cuidado mensual',
+        text: 'Su plan incluye el alojamiento y el mantenimiento del sitio, mes a mes.',
       },
       {
-        title: 'No es mercadeo',
-        text: 'No somos una agencia, ni llevamos sus redes ni trabajamos con influencers.',
+        title: 'Marketing concreto',
+        text: 'Videos cortos cada mes y una forma fácil de pedir reseñas en Google. No trabajamos con influencers.',
       },
     ],
   },
@@ -715,14 +367,14 @@ export const es = {
     prepareTitle: 'Qué conviene contar',
     prepareItems: [
       'Cómo atiende hoy: sitio, WhatsApp, citas o pedidos.',
-      'Qué quiere resolver primero: que lo encuentren, que pueda vender o que respondan fuera de horario.',
+      'Qué quiere resolver primero: que lo encuentren, que le reserven o que pueda vender.',
       'Cómo cobra hoy: SINPE Móvil, tarjeta, transferencia o en el local.',
     ],
     openChat: 'Abrir conversación',
     writeWhatsApp: 'Escríbanos por WhatsApp',
     formTitle: 'Cuéntenos de su negocio',
     formIntro: 'Hola, me gustaría conversar sobre mi negocio.',
-    formDescription: 'Le responderemos con una recomendación concreta: sitio, automatización o ambos.',
+    formDescription: 'Le responderemos con una recomendación concreta.',
     nameLabel: 'Nombre',
     contactLabel: 'WhatsApp o correo electrónico',
     businessTypeLabel: 'Tipo de negocio',
@@ -730,7 +382,8 @@ export const es = {
     businessTypes: ['Restaurante', 'Clínica o consultorio', 'Profesional independiente', 'Comercio', 'Otro'],
     interestLabel: '¿Qué le interesa?',
     interestPlaceholder: 'Seleccione una opción',
-    interests: ['Marca + Web', 'Automatización con IA', 'Ambos', 'No estoy seguro'],
+    /** Last option, after the services. */
+    interestUnsure: 'No estoy seguro',
     improveLabel: '¿Qué le gustaría mejorar?',
     improvePlaceholder: 'Cuéntenos brevemente qué necesita resolver.',
     hint: 'Al enviar se abrirá WhatsApp con sus respuestas. Este sitio no guarda sus datos.',

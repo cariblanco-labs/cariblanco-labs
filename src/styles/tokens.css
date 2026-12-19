@@ -6,23 +6,26 @@
 
 :root {
   /* ---- Colour: primitives ----
-     The cariblanco in its forest. Its own three colours set the grounds:
-     fur (the near-black of its body) for dark sections, hood (the cream
-     of its head and shoulders) for the page and its sheets, and face (the
-     bare pink of its face) as the soft warm note. Around it, the canopy:
+     The cariblanco in its forest. The page is the mist it lives in, a
+     pale moss grey. The animal brings three colours of its own: fur (the
+     near-black of its body) for dark sections, hood (the cream of its head
+     and shoulders) for text on them, and face (the bare pink of its face)
+     as the soft warm note. Around it, the canopy:
      moss for line work, leaf (lichen) as the accent on dark, and poró
      (the Erythrina's coral flower) for emphasis. Leaf is for dark
      grounds; on light grounds it is a fill behind ink, never text. */
-  --color-mist-50: #ece8da; /* page: hood cream */
-  --color-mist-100: #dfdcc8; /* recessed wash */
-  --color-paper: #f6f3e8; /* sheets: cards, header, forms */
-  --color-ink: #171b12; /* text: 14.2:1 on the page */
+  --color-mist-50: #e4e9da; /* page: forest mist */
+  --color-mist-100: #d7ddc8; /* recessed wash */
+  --color-paper: #f5f7ee; /* sheets: cards, header, forms */
+  --color-hood: #ece8da; /* the cariblanco's hood; text on dark */
+  --color-ink: #171b12; /* text: 14.1:1 on the page */
   --color-fur: #0c0e09; /* the cariblanco's body, on every ground */
   --color-moss-950: #0e110a; /* deepest ground */
   --color-moss-900: #181c12; /* dark sections: fur */
-  --color-moss-800: #252c18; /* primary: 11.8:1 with page-cream text */
+  --color-moss-800: #252c18; /* primary: 11.7:1 on the page */
   --color-moss-700: #3b4527; /* line work on light */
-  --color-soft-700: #343b2d; /* soft text: ~9.5:1 on the page */
+  --color-moss-600: #5d7023; /* living vine: line work on light, 4.4:1 */
+  --color-soft-700: #343b2d; /* soft text: 9.4:1 on the page */
   --color-muted-500: #596050; /* muted text: 5.3:1 on the page, 4.7:1 on wash */
   --color-lichen-300: #c5d063; /* leaf: accent on dark, 10.4:1 on moss-900 */
   --color-lichen-200: #dce3a0; /* text on moss-800: 10.7:1 */
@@ -30,7 +33,7 @@
   --color-fern-400: #9ea88d; /* decorative line work only */
   --color-blush-200: #e8c4ae; /* face: the cariblanco's skin */
   --color-blush-100: #f2ddd0; /* pale face fill: ink 13.3:1, muted 5.0:1 */
-  --color-poro-600: #a8442a; /* emphasis on light: 4.9:1 on the page */
+  --color-poro-600: #a8442a; /* emphasis on light: 4.8:1 on the page */
   --color-poro-400: #de6b45; /* emphasis on dark: 5.2:1 on moss-900 */
 
   /* ---- Colour: semantic ---- */
@@ -58,7 +61,7 @@
   --color-dark-bg: var(--color-moss-900);
   --color-dark-deep: var(--color-moss-950);
   --color-dark-raised: var(--color-moss-800);
-  --color-dark-text: var(--color-mist-50);
+  --color-dark-text: var(--color-hood);
   --color-dark-text-muted: rgb(236 232 218 / 0.74);
   --color-dark-text-faint: rgb(236 232 218 / 0.62);
   --color-dark-rule: rgb(236 232 218 / 0.14);
@@ -66,8 +69,7 @@
   --color-dark-emphasis: var(--color-poro-400);
 
   /* ---- Typography ---- */
-  /* --font-serif, --font-sans and --font-mono are injected by Astro's <Font> component. */
-  --tracking-mono: 0.04em;
+  /* --font-display and --font-sans are injected by Astro's <Font> component. */
   --text-xs: 0.75rem;
   --text-sm: 0.875rem;
   --text-base: 1rem;
@@ -83,8 +85,8 @@
   --weight-display: 400;
   --leading-tight: 1.06;
   --leading-snug: 1.14;
+  --leading-lead: 1.55; /* --text-md in a short measure */
   --leading-body: 1.65;
-  --tracking-caps: 0.06em;
   --tracking-display: -0.018em;
 
   /* ---- Spacing scale ----
@@ -147,7 +149,7 @@
    See-through surfaces, used only where something shows through them:
    the header, the mobile menu, and cards on the dark terrain. Visitors who ask for reduced transparency get solid sheets. */
 :root {
-  --glass-header: rgb(236 232 218 / 0.58);
+  --glass-header: rgb(228 233 218 / 0.58);
   --glass-moss: rgb(37 44 24 / 0.4);
   --glass-deep: rgb(24 28 18 / 0.82);
   --glass-edge-dark: rgb(236 232 218 / 0.1);
