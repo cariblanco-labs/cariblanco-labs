@@ -1,7 +1,7 @@
 /**
  * Nonessential motion. Loaded only when the visitor has not asked for
  * reduced motion. Scroll reveals run once. A section's animations wait
- * while it is off-screen. Pointer sway is event-driven, not a continuous
+ * while it is off-screen. Pointer depth is event-driven, not a continuous
  * render.
  */
 export {};
@@ -45,35 +45,54 @@ if (regions.length > 0 && 'IntersectionObserver' in window) {
   for (const region of regions) visibility.observe(region);
 }
 
-const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+/*
+ * Depth: inside a `[data-scene]`, each `[data-depth="x y"]` layer moves up to
+ * that far (px, or drawing units inside an SVG) as the pointer goes from the
+ * middle to an edge; negative goes against the pointer. Transforms are
+ * written on the layers themselves: a custom property on an ancestor would
+ * restyle everything under it on every move.
+ */
+const canMove = window.matchMedia(
+  '(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)',
+);
 
-if (finePointer) {
-  const root = document.documentElement;
+for (const scene of document.querySelectorAll<HTMLElement>('[data-scene]')) {
+  const layers = Array.from(scene.querySelectorAll<HTMLElement | SVGElement>('[data-depth]'), (node) => {
+    const [dx = 0, dy = 0] = (node.dataset.depth ?? '').split(' ').map(Number);
+    return { node, dx, dy };
+  });
   let x = 0;
   let y = 0;
   let frame = 0;
 
-  const write = (): void => {
+  const draw = (): void => {
     frame = 0;
-    root.style.setProperty('--px', x.toFixed(3));
-    root.style.setProperty('--py', y.toFixed(3));
+    for (const { node, dx, dy } of layers) {
+      node.style.transform =
+        x === 0 && y === 0 ? '' : `translate(${(x * dx).toFixed(2)}px, ${(y * dy).toFixed(2)}px)`;
+    }
   };
 
-  window.addEventListener(
+  /** Pointer position from the middle of the scene: -1 to 1 on each axis. */
+  const aim = (nextX: number, nextY: number): void => {
+    x = nextX;
+    y = nextY;
+    if (frame === 0) frame = window.requestAnimationFrame(draw);
+  };
+
+  const rest = (): void => aim(0, 0);
+
+  scene.addEventListener(
     'pointermove',
     (event) => {
-      x = event.clientX / window.innerWidth - 0.5;
-      y = event.clientY / window.innerHeight - 0.5;
-      if (frame !== 0) return;
-      frame = window.requestAnimationFrame(write);
+      if (!canMove.matches) return rest();
+      const box = scene.getBoundingClientRect();
+      aim(
+        ((event.clientX - box.left) / box.width) * 2 - 1,
+        ((event.clientY - box.top) / box.height) * 2 - 1,
+      );
     },
     { passive: true },
   );
-
-  window.addEventListener('pointerleave', () => {
-    x = 0;
-    y = 0;
-    if (frame !== 0) return;
-    frame = window.requestAnimationFrame(write);
-  });
+  scene.addEventListener('pointerleave', rest);
 }

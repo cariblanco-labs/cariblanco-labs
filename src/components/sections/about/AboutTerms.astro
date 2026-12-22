@@ -1,7 +1,9 @@
 ---
 /**
- * About page, part 3: the commitments, as the clauses of one sheet.
+ * About page, part 3: the commitments, as the clauses of one sheet. Two
+ * cariblancos on its top edge shake on it, their tails crossed.
  */
+import Cariblanco from '@/components/visuals/Cariblanco.astro';
 import LineGlyph, { type GlyphName } from '@/components/visuals/LineGlyph.astro';
 import { useI18n } from '@/i18n';
 
@@ -20,15 +22,18 @@ const principles = about.principles.map((item, index) => ({
     <p class="eyebrow">{about.principlesLabel}</p>
     <h2 id="story-terms-title">{about.principlesTitle}</h2>
 
-    <ul class="story-terms__sheet">
-      {principles.map((item, index) => (
-        <li class="clause reveal" style={`--i:${index}`}>
-          <LineGlyph name={item.glyph} class="glyph--draw clause__glyph" delay={0.2} />
-          <h3>{item.title}</h3>
-          <p>{item.text}</p>
-        </li>
-      ))}
-    </ul>
+    <div class="story-terms__sheet">
+      <Cariblanco pose="pact" class="story-terms__pact" />
+      <ul>
+        {principles.map((item, index) => (
+          <li class="clause reveal" style={`--i:${index}`}>
+            <LineGlyph name={item.glyph} class="glyph--draw clause__glyph" delay={0.2} />
+            <h3>{item.title}</h3>
+            <p>{item.text}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
   </div>
 </section>
 
@@ -52,11 +57,27 @@ const principles = about.principles.map((item, index) => ({
   }
 
   .story-terms__sheet {
+    position: relative;
     margin-top: var(--space-7);
     padding-inline: var(--space-inset-lg);
     background: var(--color-surface);
     border: 1px solid var(--color-rule-strong);
     border-radius: var(--radius-lg);
+  }
+
+  /* Seated on the sheet's top edge (seat at y = 116 of a 150 x 160 box),
+     their tails hanging in front of it. */
+  .story-terms__sheet :global(.story-terms__pact) {
+    --pact-w: clamp(5.5rem, 17.2vw - 4.2rem, 10.5rem);
+    --cb-ring: var(--color-wash-face);
+    position: absolute;
+    top: calc(var(--pact-w) * -116 / 150);
+    right: var(--space-inset-lg);
+    width: var(--pact-w);
+  }
+
+  .story-terms__sheet :global(.story-terms__pact .cb__tail) {
+    --cb-ring: var(--color-surface);
   }
 
   .clause {
@@ -84,7 +105,8 @@ const principles = about.principles.map((item, index) => ({
   /* Phones: the text goes under its title, beside the drawing. */
   @media (max-width: 699px) {
     .story-terms__sheet {
-      margin-top: var(--space-6);
+      /* Room for the pair under the title, which can reach the edge. */
+      margin-top: calc(var(--space-7) + var(--space-6));
     }
 
     .clause {

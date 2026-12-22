@@ -24,12 +24,13 @@
   --color-moss-900: #181c12; /* dark sections: fur */
   --color-moss-800: #252c18; /* primary: 11.7:1 on the page */
   --color-moss-700: #3b4527; /* line work on light */
-  --color-moss-600: #5d7023; /* living vine: line work on light, 4.4:1 */
+  --color-moss-600: #556a1d; /* living vine: line work and emphasis on light, 4.9:1 on the page */
   --color-soft-700: #343b2d; /* soft text: 9.4:1 on the page */
   --color-muted-500: #596050; /* muted text: 5.3:1 on the page, 4.7:1 on wash */
   --color-lichen-300: #c5d063; /* leaf: accent on dark, 10.4:1 on moss-900 */
   --color-lichen-200: #dce3a0; /* text on moss-800: 10.7:1 */
-  --color-lichen-100: #e7ebc4; /* pale leaf fill */
+  --color-lichen-100: #e4e9c9; /* pale leaf fill: muted 5.2:1, poró 4.8:1 */
+  --color-fern-500: #7a836b; /* form field edges: 3.2:1 on the page, 3.7:1 on paper */
   --color-fern-400: #9ea88d; /* decorative line work only */
   --color-blush-200: #e8c4ae; /* face: the cariblanco's skin */
   --color-blush-100: #f2ddd0; /* pale face fill: ink 13.3:1, muted 5.0:1 */
@@ -55,6 +56,7 @@
   --color-line-soft: var(--color-fern-400);
   --color-rule: rgb(23 27 18 / 0.1);
   --color-rule-strong: rgb(23 27 18 / 0.22);
+  --color-field-edge: var(--color-fern-500);
   --color-focus: var(--color-poro-600);
 
   /* Dark grounds (hero, plans, closing, footer) */
@@ -81,13 +83,13 @@
   --weight-body: 400;
   --weight-medium: 500;
   --weight-semibold: 600;
-  --weight-heading: 400;
-  --weight-display: 400;
+  --weight-heading: 500;
+  --weight-display: 500;
   --leading-tight: 1.06;
   --leading-snug: 1.14;
   --leading-lead: 1.55; /* --text-md in a short measure */
   --leading-body: 1.65;
-  --tracking-display: -0.018em;
+  --tracking-display: -0.024em;
 
   /* ---- Spacing scale ----
      1–8 are the only fixed steps. Semantic tokens below are for repeated

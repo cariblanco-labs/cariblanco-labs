@@ -11,7 +11,7 @@ Costa Rican Spanish lives at `/es/`; English at `/en/`. There is no database, CM
 | Site | Astro 7, static output, TypeScript (`astro/tsconfigs/strict` plus extra flags) |
 | Runtime | Node.js 22.12 or newer (see `.nvmrc`) |
 | i18n | `es` (html `es-CR`) default, `en`. Default locale is prefixed. Slugs differ by language. |
-| Fonts | Fontsource at build time: Newsreader (serif: headings), Instrument Sans (sans: text, labels) |
+| Fonts | Fontsource at build time: Petrona 500 (serif: headings), Chivo (sans: text, labels) |
 | Images | No photos ship today; the drawings are inline SVG built at compile time. `astro:assets` + sharp generate the Open Graph image. |
 | Tests | Vitest (`npm test`) for logic; `npm run verify` for the built site |
 | Deploy | Cloudflare Workers: static `dist/` plus `src/edge/worker.ts`. Wrangler is not a project dependency; use `npx wrangler`. |
@@ -115,9 +115,11 @@ and posed by `Cariblanco.astro`:
 | Pose | Where |
 |---|---|
 | `head` | Wordmark (tilts on hover) and `public/favicon.svg` |
-| `hang` (`swing`, `look`) | Under the hero's branch (two hold points), 404, About troop, the reservations drawing |
+| `hang` (`swing`, `look`) | Under the hero's branch (two hold points), the zero of the 404 (written by a liana), About troop, the reservations drawing |
 | `leap` | Between the hero's two hold points, once as the page opens: wind-up, arc over the branch, catch and swing |
 | `walk` (`stride`) | Not placed on a page today |
+| `climb` | The services index, on a vine: points at the row under the pointer or focus (wide screens, CSS only) |
+| `pact` | About commitments: two shake hands on the sheet's edge |
 | `sit` (`hold`, `think`, `curious`) | The hero troop (mother and young, thinker, one with a stone), on the contact form, the troop on `CtaBand`'s liana, three service drawings, About traits |
 | `peek` | Footer, mobile menu, the e-commerce drawing's bag |
 | busts | Founder portraits (`FounderPortraits.astro`) |
