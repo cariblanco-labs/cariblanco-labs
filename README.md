@@ -11,7 +11,7 @@ Costa Rican Spanish lives at `/es/`; English at `/en/`. There is no database, CM
 | Site | Astro 7, static output, TypeScript (`astro/tsconfigs/strict` plus extra flags) |
 | Runtime | Node.js 22.12 or newer (see `.nvmrc`) |
 | i18n | `es` (html `es-CR`) default, `en`. Default locale is prefixed. Slugs differ by language. |
-| Fonts | Fontsource at build time: Newsreader (serif: headings), Instrument Sans (sans: text, labels) |
+| Fonts | Fontsource at build time: Petrona 500 (serif: headings), Chivo (sans: text, labels) |
 | Images | No photos ship today; the drawings are inline SVG built at compile time. `astro:assets` + sharp generate the Open Graph image. |
 | Tests | Vitest (`npm test`) for logic; `npm run verify` for the built site |
 | Deploy | Cloudflare Workers: static `dist/` plus `src/edge/worker.ts`. Wrangler is not a project dependency; use `npx wrangler`. |

@@ -167,8 +167,11 @@ const nav = primaryNav(locale);
     letter-spacing: -0.045em;
     text-align: center;
     white-space: nowrap;
-    color: transparent;
-    -webkit-text-stroke: 1px rgb(197 208 99 / 0.3);
+    /* The fill covers the inner half of the stroke, and with it the seams
+       where Petrona's contours overlap. */
+    color: var(--color-dark-bg);
+    -webkit-text-stroke: 2px rgb(197 208 99 / 0.3);
+    paint-order: stroke fill;
     user-select: none;
   }
 

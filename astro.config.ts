@@ -49,27 +49,27 @@ export default defineConfig({
   fonts: [
     {
       provider: fontProviders.fontsource(),
-      name: 'Newsreader',
+      name: 'Petrona',
       cssVariable: '--font-display',
-      // Headings are set at 400 (`--weight-display`); heavier cuts were
-      // never rendered on any page, so they are not downloaded.
-      weights: [400],
+      // Headings are set at 500 (`--weight-display`); no other cut is
+      // rendered on any page, so none is downloaded.
+      weights: [500],
       styles: ['normal'],
       subsets: ['latin'],
       fallbacks: ['Georgia', 'serif'],
     },
     {
       provider: fontProviders.fontsource(),
-      name: 'Newsreader',
+      name: 'Petrona',
       cssVariable: '--font-display',
-      weights: [400],
+      weights: [500],
       styles: ['italic'],
       subsets: ['latin'],
       fallbacks: ['Georgia', 'serif'],
     },
     {
       provider: fontProviders.fontsource(),
-      name: 'Instrument Sans',
+      name: 'Chivo',
       cssVariable: '--font-sans',
       weights: [400, 500, 600],
       styles: ['normal'],

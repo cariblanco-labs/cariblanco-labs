@@ -81,13 +81,13 @@
   --weight-body: 400;
   --weight-medium: 500;
   --weight-semibold: 600;
-  --weight-heading: 400;
-  --weight-display: 400;
+  --weight-heading: 500;
+  --weight-display: 500;
   --leading-tight: 1.06;
   --leading-snug: 1.14;
   --leading-lead: 1.55; /* --text-md in a short measure */
   --leading-body: 1.65;
-  --tracking-display: -0.018em;
+  --tracking-display: -0.024em;
 
   /* ---- Spacing scale ----
      1–8 are the only fixed steps. Semantic tokens below are for repeated
