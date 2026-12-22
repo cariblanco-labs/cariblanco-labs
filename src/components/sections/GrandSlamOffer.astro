@@ -2,17 +2,18 @@
 /**
  * The offer: what it does; the promise, on a card with a vine draped along
  * its top and a cariblanco hanging from it, looking out (for customers);
- * then the plan (the base, and the modules that add to it) and the launch.
+ * then the service catalog and the launch.
  */
 import Plate from '@/components/ui/Plate.astro';
 import Button from '@/components/ui/Button.astro';
 import Cariblanco from '@/components/visuals/Cariblanco.astro';
-import GrowthStage from '@/components/visuals/GrowthStage.astro';
 import Vine from '@/components/visuals/Vine.astro';
+import { getServices } from '@/data/services';
 import { routes, useI18n } from '@/i18n';
 
-const { t, path } = useI18n(Astro);
+const { locale, t, path } = useI18n(Astro);
 const offer = t.grandSlam;
+const services = getServices(locale);
 ---
 
 <section class="section offer" aria-labelledby="offer-title">
@@ -42,27 +43,16 @@ const offer = t.grandSlam;
         <h3>{offer.packageTitle}</h3>
       </header>
 
-      <div class="offer__package-grid">
-        <div class="offer__core">
-          <p class="label">{offer.coreLabel}</p>
-          <ul>
-            {offer.core.map((item) => <li>{item}</li>)}
-          </ul>
-          <div class="offer__core-plant reveal reveal--still" aria-hidden="true"><GrowthStage stage={2} /></div>
-        </div>
-
-        <div class="offer__modules">
-          <p class="label">{offer.modulesLabel}</p>
-          <ul>
-            {offer.modules.map((module) => (
-              <li>
-                <strong>{module.name}</strong>
-                <span>{module.text}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </div>
+      <ul class="offer__package-grid">
+        {services.map((service) => (
+          <li class="offer__service">
+            <a href={service.href}>
+              <h4>{service.name}</h4>
+              <p>{service.summary}</p>
+            </a>
+          </li>
+        ))}
+      </ul>
 
       <div class="offer__launch">
         <div class="offer__launch-head">
@@ -195,74 +185,55 @@ const offer = t.grandSlam;
     line-height: var(--leading-tight);
   }
 
-  /* The two panels split at the same seam, so the launch text stands under
-     the modules. */
   .offer__package-grid,
   .offer__launch {
     display: grid;
-    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
     overflow: hidden;
     border-radius: var(--radius-lg);
   }
 
   .offer__package-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     border: 1px solid var(--color-rule-strong);
     background: var(--color-surface);
+    list-style: none;
+    margin: 0;
+    padding: 0;
   }
 
-  .offer__core,
-  .offer__modules {
+  .offer__service {
     padding: var(--panel-inset);
   }
 
-  .offer__core {
-    display: flex;
-    flex-direction: column;
-    background: var(--color-dark-bg);
-    color: var(--color-dark-text);
+  .offer__service:nth-child(n + 3) {
+    border-top: 1px solid var(--color-rule);
   }
 
-  .offer__core .label,
+  .offer__service:nth-child(even) {
+    border-left: 1px solid var(--color-rule);
+  }
+
+  .offer__service:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+
+  .offer__service:last-child:nth-child(odd) a {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: baseline;
+  }
+
   .offer__launch .label {
     color: var(--color-dark-accent);
   }
 
-  .offer__core ul,
-  .offer__modules ul {
-    margin-top: var(--space-4);
-  }
-
-  /* Rooted in the panel's lower edge, in the room the short list leaves. */
-  .offer__core-plant {
-    flex: none;
-    align-self: flex-end;
-    height: 9rem;
-    margin-top: auto;
-    margin-bottom: calc(var(--panel-inset) * -1);
-    --growth-ink: var(--color-fern-400);
-    --growth-bloom: var(--color-dark-emphasis);
-    --growth-ground: var(--color-dark-bg);
-  }
-
-  .offer__core li {
-    padding-block: var(--space-4);
-    border-top: 1px solid var(--color-dark-rule);
-    font-family: var(--font-display);
-    font-size: var(--text-xl);
-    line-height: 1.2;
-    letter-spacing: var(--tracking-display);
-  }
-
-  .offer__modules li {
+  .offer__service a {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--space-1) var(--space-5);
-    align-items: baseline;
-    padding-block: var(--space-3);
-    border-top: 1px solid var(--color-rule);
+    gap: var(--space-3);
+    height: 100%;
+    color: inherit;
   }
 
-  .offer__modules li strong {
+  .offer__service h4 {
     font-family: var(--font-display);
     font-size: var(--text-lg);
     font-weight: var(--weight-heading);
@@ -270,11 +241,17 @@ const offer = t.grandSlam;
     letter-spacing: var(--tracking-display);
   }
 
-  .offer__modules li span {
+  .offer__service p {
     color: var(--color-text-soft);
   }
 
+  .offer__service a:hover h4,
+  .offer__service a:focus-visible h4 {
+    color: var(--color-moss-700);
+  }
+
   .offer__launch {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
     align-items: center;
     margin-top: var(--col-gap);
     background: var(--color-moss-800);
@@ -323,10 +300,6 @@ const offer = t.grandSlam;
 
   /* The problem takes its own line; the vine runs from under it. */
   @media (max-width: 900px) {
-    .offer__modules li {
-      grid-template-columns: minmax(0, 1fr);
-    }
-
     /* The cariblanco hangs at the top right; the promise starts under it. */
     .offer__promise {
       --hang-w: 4.75rem;
@@ -357,14 +330,28 @@ const offer = t.grandSlam;
       margin-top: var(--space-7);
     }
 
-    .offer__package-grid,
-    .offer__launch {
+    .offer__package-grid {
       grid-template-columns: minmax(0, 1fr);
     }
 
-    /* Stacked, the list leaves no room to fill. */
-    .offer__core-plant {
-      display: none;
+    .offer__service:nth-child(even) {
+      border-left: 0;
+    }
+
+    .offer__service:nth-child(n + 2) {
+      border-top: 1px solid var(--color-rule);
+    }
+
+    .offer__service:last-child:nth-child(odd) {
+      grid-column: auto;
+    }
+
+    .offer__service:last-child:nth-child(odd) a {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .offer__launch {
+      grid-template-columns: minmax(0, 1fr);
     }
 
     .offer__launch-head {

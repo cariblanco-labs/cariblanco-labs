@@ -111,20 +111,11 @@ export const es = {
     /** One sentence: `promiseEm` ends it, in the accent colour. */
     promise: 'Nos encargamos de que su negocio prospere en la era de la inteligencia artificial, con soluciones integrales que le atraen',
     promiseEm: 'más clientes.',
-    packageLabel: 'Cómo se arma su plan',
-    packageTitle: 'Un plan base. Módulos según lo que necesite su negocio.',
-    coreLabel: 'Plan base',
-    core: ['Sitio web', 'Etiqueta NFC de reseñas'],
-    modulesLabel: 'Módulos que se suman',
-    modules: [
-      { name: 'Tarjeta de fidelidad', text: 'Sellos o puntos en Apple o Google Wallet. Para cafeterías, gimnasios y comercios.' },
-      { name: 'Reservas y citas', text: 'Agenda en línea y recordatorio automático el día antes. Para clínicas, hoteles y restaurantes.' },
-      { name: 'Tienda en línea y pagos', text: 'Catálogo y cobro con tarjeta o SINPE Móvil. Para comercios y tiendas.' },
-      { name: 'Videos de marketing', text: 'Videos cortos cada mes para sus redes. Para restaurantes, hoteles y gimnasios.' },
-    ],
+    packageLabel: 'Nuestros servicios',
+    packageTitle: 'Soluciones digitales para su negocio.',
     setupLabel: 'Puesta en marcha',
     setupTitle: 'Configuración inicial y cuidado mensual.',
-    setupText: 'Una sola estructura: una configuración inicial y luego un plan mensual que incluye el alojamiento y el mantenimiento.',
+    setupText: 'La primera consulta para analizar su negocio es gratuita.',
   },
   positioning: {
     eyebrow: 'El punto de partida',
@@ -200,7 +191,7 @@ export const es = {
   cta: {
     eyebrow: 'Empecemos',
     title: 'El siguiente paso es una conversación.',
-    text: 'Hablamos de su operación. Si seguimos, la propuesta va por escrito.',
+    text: 'La primera consulta para analizar su negocio es gratuita. Hablamos de su operación. Si seguimos, la propuesta va por escrito.',
     goContact: 'Ir a contacto',
   },
   services: {

@@ -110,20 +110,11 @@ export const en = {
     /** One sentence: `promiseEm` ends it, in the accent colour. */
     promise: 'We make sure your business thrives in the age of artificial intelligence, with end-to-end solutions that bring you',
     promiseEm: 'more customers.',
-    packageLabel: 'How your plan is built',
-    packageTitle: 'One base plan. Modules for what your business needs.',
-    coreLabel: 'Base plan',
-    core: ['Website', 'Review NFC tag'],
-    modulesLabel: 'Modules you can add',
-    modules: [
-      { name: 'Loyalty card', text: 'Stamps or points in Apple or Google Wallet. For cafés, gyms and shops.' },
-      { name: 'Bookings and appointments', text: 'Online booking and an automatic reminder the day before. For clinics, hotels and restaurants.' },
-      { name: 'Online store and payments', text: 'A catalog, with card and SINPE Móvil payments. For shops and stores.' },
-      { name: 'Marketing videos', text: 'Short videos every month for your social media. For restaurants, hotels and gyms.' },
-    ],
+    packageLabel: 'Our services',
+    packageTitle: 'Digital solutions for your business.',
     setupLabel: 'Launch',
     setupTitle: 'Initial setup, then monthly care.',
-    setupText: 'One clear structure: an initial setup, then a monthly plan that covers hosting and maintenance.',
+    setupText: 'Your first consultation to assess your business is free.',
   },
   positioning: {
     eyebrow: 'Where we start',
@@ -198,7 +189,7 @@ export const en = {
   cta: {
     eyebrow: "Let's begin",
     title: 'The next step is a conversation.',
-    text: 'We talk about your operation. If we continue, the proposal is in writing.',
+    text: 'Your first consultation to assess your business is free. We talk about your operation. If we continue, the proposal is in writing.',
     goContact: 'Go to contact',
   },
   services: {
