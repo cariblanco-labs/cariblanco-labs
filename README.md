@@ -155,8 +155,6 @@ accent on dark, poró for emphasis.
 
 Anything the business has not confirmed is `null` in `src/data/site.ts` (or the matching i18n field) and marked `TODO(business)` or `TODO(assets)`. While a field is `null`, the matching UI is omitted rather than filled with a placeholder:
 
-- **WhatsApp** (`contact.whatsappNumber`): WhatsApp buttons and the contact form.
-- **Email** (`contact.email`).
 - **Hours** (`contact.hoursValue` in both i18n dictionaries).
 - **Social** (`social.linkedin`, `social.instagram`, `social.facebook`).
 - **Official logo**: text wordmark (`Wordmark.astro`) and `public/favicon.svg`.
@@ -164,13 +162,13 @@ Anything the business has not confirmed is `null` in `src/data/site.ts` (or the 
 - **Legal name** (`legalName`): the "Legal name" line on the privacy page.
 - **Ley 8968 note** (`privacy.lawNote` in both i18n dictionaries): the Costa Rica data-protection line on the privacy page.
 
-The services are listed once, in order, in `src/data/services.ts` (`serviceIds`); their copy is under `services.items` in each dictionary. The services page, home hero, mobile menu, footer, contact form and JSON-LD all read that list. No prices are published.
+The services are listed once, in order, in `src/data/services.ts` (`serviceIds`); their copy is under `services.items` in each dictionary. The services page, home hero, mobile menu, footer and JSON-LD all read that list. No prices are published.
 
-`ContactPanel.astro` logs a console warning in dev and builds when neither WhatsApp nor email is set.
+`ContactPanel.astro` logs a console warning in dev and builds when no public contact email is set.
 
-## Contact form
+## Contact
 
-There is no form backend. When a WhatsApp number is configured, the form is a `GET` to `https://wa.me/<number>`: the message travels in the `text` query parameter and WhatsApp opens with it ready. Nothing is stored here. The form is not rendered until a number exists.
+The contact page displays the configured public email address and contact form. Submitting the form opens the visitor's email app with the answers filled in; the site does not receive or store the message. Site-wide contact buttons link to the localized contact page.
 
 ## Deploy on Cloudflare Workers
 

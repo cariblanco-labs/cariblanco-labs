@@ -1,7 +1,7 @@
 ---
 /**
  * Dark closing invitation used at the end of each page. Routes visitors to
- * WhatsApp when a number is configured, otherwise to the contact page.
+ * the contact page.
  * Along its foot runs a liana with a troop of cariblancos sitting on it
  * (two adults and a young one; they live in troops, and we work as one),
  * looking out at the reader.
@@ -10,7 +10,6 @@ import Button from '@/components/ui/Button.astro';
 import Cariblanco from '@/components/visuals/Cariblanco.astro';
 import Terrain from '@/components/visuals/Terrain.astro';
 import Vine from '@/components/visuals/Vine.astro';
-import { whatsappUrl } from '@/data/site';
 import { routes, useI18n } from '@/i18n';
 
 interface Props {
@@ -20,7 +19,6 @@ interface Props {
 
 const { t, path } = useI18n(Astro);
 const { title = t.cta.title, text = t.cta.text } = Astro.props;
-const whatsapp = whatsappUrl(t.meta.whatsappMessage);
 const splitAt = text.indexOf('. ');
 const mobileLine = splitAt === -1 ? text : text.slice(0, splitAt + 1);
 const mobileRest = splitAt === -1 ? '' : text.slice(splitAt + 2);
@@ -38,14 +36,7 @@ const mobileRest = splitAt === -1 ? '' : text.slice(splitAt + 2);
         {mobileRest && <span class="cta-band__text-more"> {mobileRest}</span>}
       </p>
       <div class="cta-band__actions">
-        {whatsapp !== null ? (
-          <Button href={whatsapp} external onDark>{t.cta.writeWhatsApp}</Button>
-        ) : (
-          <Button href={path(routes.contacto)} onDark>{t.cta.goContact}</Button>
-        )}
-        {whatsapp !== null && (
-          <Button href={path(routes.contacto)} variant="text" onDark>{t.cta.goContact}</Button>
-        )}
+        <Button href={path(routes.contacto)} onDark>{t.cta.goContact}</Button>
       </div>
     </div>
   </div>

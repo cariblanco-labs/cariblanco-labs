@@ -10,12 +10,11 @@ import Cariblanco from '@/components/visuals/Cariblanco.astro';
 import Terrain from '@/components/visuals/Terrain.astro';
 import { primaryNav } from '@/data/navigation';
 import { getServices } from '@/data/services';
-import { site, whatsappUrl } from '@/data/site';
+import { site } from '@/data/site';
 import { routes, useI18n } from '@/i18n';
 
 const { locale, t, path } = useI18n(Astro);
 const year = new Date().getFullYear();
-const whatsapp = whatsappUrl(t.meta.whatsappMessage);
 const nav = primaryNav(locale);
 ---
 
@@ -32,15 +31,9 @@ const nav = primaryNav(locale);
       </ul>
     </div>
 
-    {whatsapp !== null ? (
-      <a class="site-footer__cta" href={whatsapp} target="_blank" rel="noopener noreferrer">
-        {t.footer.write}<span aria-hidden="true"> →</span><span class="sr-only">{t.nav.newWindow}</span>
-      </a>
-    ) : (
-      <a class="site-footer__cta" href={path(routes.contacto)}>
-        {t.nav.letsTalk}<span aria-hidden="true"> →</span>
-      </a>
-    )}
+    <a class="site-footer__cta" href={path(routes.contacto)}>
+      {t.nav.letsTalk}<span aria-hidden="true"> →</span>
+    </a>
   </div>
 
   <div class="container site-footer__bottom">

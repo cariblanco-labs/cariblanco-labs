@@ -9,13 +9,7 @@
  */
 
 export interface ContactInfo {
-  /**
-   * WhatsApp number in international format, digits only (no "+", spaces or
-   * dashes), e.g. "50688887777".
-   * TODO(business): confirm the WhatsApp Business number.
-   */
-  readonly whatsappNumber: string | null;
-  /** TODO(business): confirm the public contact email. */
+  /** Public contact email, confirmed by the business. */
   readonly email: string | null;
   /** Where privacy questions go (the privacy page). The company's shared Google account. */
   readonly privacyEmail: string;
@@ -63,8 +57,7 @@ export const site: SiteConfig = {
     { name: 'Ernesto Pocasangre', alumniOf: 'Tecnológico de Costa Rica' },
   ],
   contact: {
-    whatsappNumber: '50684047487',
-    email: null,
+    email: 'cariblancolabs@cariblanco.com',
     privacyEmail: 'cariblancolabs@gmail.com',
     hours: null,
   },
@@ -74,34 +67,3 @@ export const site: SiteConfig = {
     facebook: null,
   },
 };
-
-/**
- * Builds a wa.me deep link, or returns null when no number is configured so
- * callers can fall back to another contact path instead of a broken link.
- */
-export function whatsappUrl(message: string): string | null {
-  const number = site.contact.whatsappNumber;
-  if (number === null) return null;
-
-  const url = new URL(`https://wa.me/${number}`);
-  url.searchParams.set('text', message);
-  return url.toString();
-}
-
-/**
- * The WhatsApp number as people read it: "+506 8404 7487" for Costa Rican
- * numbers (country code, then 4 + 4 digits); other numbers as "+digits".
- */
-export function formatWhatsapp(number: string): string {
-  const local = number.startsWith('506') ? number.slice(3) : null;
-  if (local !== null && local.length === 8) return `+506 ${local.slice(0, 4)} ${local.slice(4)}`;
-  return `+${number}`;
-}
-
-/** Builds a mailto: link, or null when no email is configured. */
-export function emailUrl(subject: string): string | null {
-  const email = site.contact.email;
-  if (email === null) return null;
-
-  return `mailto:${email}?subject=${encodeURIComponent(subject)}`;
-}

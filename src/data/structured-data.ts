@@ -35,7 +35,6 @@ export function businessJsonLd(
   };
 
   if (site.contact.email !== null) data['email'] = site.contact.email;
-  if (site.contact.whatsappNumber !== null) data['telephone'] = `+${site.contact.whatsappNumber}`;
 
   const sameAs = Object.values(site.social).filter((url): url is string => url !== null);
   if (sameAs.length > 0) data['sameAs'] = sameAs;

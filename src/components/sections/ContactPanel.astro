@@ -1,27 +1,21 @@
 ---
 /**
- * Contact methods and optional WhatsApp form. Lives on the dedicated contact
- * page so the form is not buried in a dark band. A cariblanco sits on top
- * of the form, tail hanging over it, and tilts its head while you type.
+ * The public contact email and inquiry form, with optional opening hours.
  */
-import Button from '@/components/ui/Button.astro';
 import Cariblanco from '@/components/visuals/Cariblanco.astro';
 import { getServices } from '@/data/services';
-import { emailUrl, formatWhatsapp, site, whatsappUrl } from '@/data/site';
+import { site } from '@/data/site';
 import { useI18n } from '@/i18n';
 
 const { locale, t } = useI18n(Astro);
 const interests = [...getServices(locale).map((service) => service.name), t.contact.interestUnsure];
-const whatsapp = whatsappUrl(t.meta.whatsappMessage);
-const email = emailUrl(t.meta.emailSubject);
-const formAction = site.contact.whatsappNumber !== null ? `https://wa.me/${site.contact.whatsappNumber}` : null;
-const showEmail = email !== null && site.contact.email !== null;
+const showEmail = site.contact.email !== null;
 const showHours = t.contact.hoursValue !== null;
-const hasMethods = whatsapp !== null || showEmail || showHours;
+const hasMethods = showEmail || showHours;
 
-if (whatsapp === null && email === null) {
+if (!showEmail) {
   console.warn(
-    '[Contact] No WhatsApp number or email configured in src/data/site.ts; the contact page has no working call to action.',
+    '[Contact] No public email configured in src/data/site.ts; the contact page has no contact details.',
   );
 }
 ---
@@ -32,29 +26,14 @@ if (whatsapp === null && email === null) {
 >
   <div class="container contact-panel__grid">
     {hasMethods && (
-      <div class:list={['contact-panel__copy', { 'contact-panel__copy--solo': formAction === null }]}>
+      <div class="contact-panel__copy">
         <h2 class="sr-only" id="contact-methods-title">{t.contact.methodsTitle}</h2>
 
         <dl class="contact-panel__list panel">
-          {whatsapp !== null && (
-            <div>
-              <dt class="label">WhatsApp</dt>
-              <dd>
-                <a class="link-underline" href={whatsapp} target="_blank" rel="noopener noreferrer">
-                  {t.contact.openChat}<span class="sr-only">{t.nav.newWindow}</span>
-                </a>
-                {site.contact.whatsappNumber !== null && (
-                  <span class="contact-panel__number">{formatWhatsapp(site.contact.whatsappNumber)}</span>
-                )}
-              </dd>
-            </div>
-          )}
-          {showEmail && email !== null && site.contact.email !== null && (
+          {showEmail && site.contact.email !== null && (
             <div>
               <dt class="label">{t.contact.email}</dt>
-              <dd>
-                <a class="link-underline" href={email}>{site.contact.email}</a>
-              </dd>
+              <dd>{site.contact.email}</dd>
             </div>
           )}
           {showHours && t.contact.hoursValue !== null && (
@@ -64,12 +43,6 @@ if (whatsapp === null && email === null) {
             </div>
           )}
         </dl>
-
-        {whatsapp !== null && (
-          <div class="contact-panel__actions">
-            <Button href={whatsapp} external>{t.contact.writeWhatsApp}</Button>
-          </div>
-        )}
       </div>
     )}
 
@@ -82,8 +55,14 @@ if (whatsapp === null && email === null) {
       </div>
     )}
 
-    {formAction !== null && (
-      <form class="contact-form panel" action={formAction} method="get" target="_blank" data-whatsapp-form>
+    {showEmail && site.contact.email !== null && (
+      <form
+        class="contact-form panel"
+        data-email={site.contact.email}
+        data-subject={t.meta.emailSubject}
+        data-intro={t.contact.formIntro}
+        data-email-form
+      >
         <Cariblanco pose="sit" class="contact-form__cariblanco" />
         <div class="contact-form__head">
           <h2>{t.contact.formTitle}</h2>
@@ -99,7 +78,7 @@ if (whatsapp === null && email === null) {
               required
               maxlength="100"
               autocomplete="name"
-              data-whatsapp-field
+              data-contact-field
               data-label={t.contact.nameLabel}
             />
           </div>
@@ -108,10 +87,11 @@ if (whatsapp === null && email === null) {
             <input
               class="contact-form__field"
               id="contact-reply"
-              type="text"
+              type="email"
               required
               maxlength="120"
-              data-whatsapp-field
+              autocomplete="email"
+              data-contact-field
               data-label={t.contact.contactLabel}
             />
           </div>
@@ -121,7 +101,7 @@ if (whatsapp === null && email === null) {
               class="contact-form__field"
               id="contact-business-type"
               required
-              data-whatsapp-field
+              data-contact-field
               data-label={t.contact.businessTypeLabel}
             >
               <option value="" disabled selected>{t.contact.businessTypePlaceholder}</option>
@@ -134,7 +114,7 @@ if (whatsapp === null && email === null) {
               class="contact-form__field"
               id="contact-interest"
               required
-              data-whatsapp-field
+              data-contact-field
               data-label={t.contact.interestLabel}
             >
               <option value="" disabled selected>{t.contact.interestPlaceholder}</option>
@@ -151,18 +131,16 @@ if (whatsapp === null && email === null) {
               minlength="10"
               maxlength="1000"
               spellcheck="true"
-              data-whatsapp-field
+              data-contact-field
               data-label={t.contact.improveLabel}
             ></textarea>
           </div>
         </div>
-        <input type="hidden" name="text" value={t.contact.formIntro} />
         <p class="contact-form__hint" id="contact-form-hint">
           {t.contact.hint}
         </p>
         <button class="contact-form__submit" type="submit">
           {t.contact.submit} <span aria-hidden="true">→</span>
-          <span class="sr-only">{t.nav.newWindow}</span>
         </button>
       </form>
     )}
@@ -170,13 +148,14 @@ if (whatsapp === null && email === null) {
 </section>
 
 <script>
-  const forms = document.querySelectorAll<HTMLFormElement>('[data-whatsapp-form]');
+  const forms = document.querySelectorAll<HTMLFormElement>('[data-email-form]');
 
   for (const form of forms) {
-    form.addEventListener('submit', () => {
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
       const fields = form.querySelectorAll<
         HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement
-      >('[data-whatsapp-field]');
+      >('[data-contact-field]');
       const lines = [...fields]
         .map((field) => {
           const value = field.value.trim();
@@ -184,18 +163,19 @@ if (whatsapp === null && email === null) {
 
           const label = field.dataset.label;
           if (label === undefined) {
-            throw new Error('A WhatsApp form field is missing its message label.');
+            throw new Error('A contact form field is missing its message label.');
           }
 
           return `${label}: ${value}`;
         })
         .filter((line): line is string => line !== null);
-      const message = form.querySelector<HTMLInputElement>('input[name="text"]');
-      if (message === null) {
-        throw new Error('The WhatsApp form is missing its message field.');
+      const { email, subject, intro } = form.dataset;
+      if (email === undefined || subject === undefined || intro === undefined) {
+        throw new Error('The contact form is missing its email details.');
       }
 
-      message.value = lines.join('\n');
+      const body = `${intro}\n\n${lines.join('\n')}`;
+      window.location.href = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     });
   }
 </script>
@@ -211,10 +191,6 @@ if (whatsapp === null && email === null) {
 
   .contact-panel__copy {
     grid-column: 1 / 6;
-  }
-
-  .contact-panel__copy--solo {
-    grid-column: 1 / 8;
   }
 
   .contact-panel__list {
@@ -260,10 +236,6 @@ if (whatsapp === null && email === null) {
     border-bottom: 1px solid var(--color-rule);
   }
 
-  .contact-panel__actions {
-    margin-top: var(--space-6);
-  }
-
   .contact-form {
     position: relative;
     grid-column: 7 / 13;
@@ -305,8 +277,6 @@ if (whatsapp === null && email === null) {
     grid-column: 1 / -1;
   }
 
-  /* Sits on the panel's top edge (seat 1.45 widths down its box), tail
-     hanging in front of the panel. */
   .contact-form :global(.contact-form__cariblanco) {
     --sit-w: 3.8rem;
     position: absolute;
@@ -322,16 +292,8 @@ if (whatsapp === null && email === null) {
     transition: rotate var(--duration-base) var(--ease-out);
   }
 
-  /* Watches you type. */
   .contact-form:focus-within :global(.contact-form__cariblanco .cb__head) {
     rotate: -16deg;
-  }
-
-  /* Stacked: room above the form for the lookout. */
-  @media (max-width: 699px) {
-    .contact-form {
-      margin-top: var(--space-7);
-    }
   }
 
   .contact-form__field {
@@ -413,8 +375,6 @@ if (whatsapp === null && email === null) {
     }
   }
 
-  /* Tablet: the ways to reach us and the form share the row, a little
-     more room for the form. */
   @media (min-width: 700px) and (max-width: 900px) {
     .contact-panel__copy {
       grid-column: 1 / 6;
@@ -435,14 +395,9 @@ if (whatsapp === null && email === null) {
     .contact-form {
       grid-column: 1 / -1;
     }
-  }
 
-  .contact-panel__number {
-    display: block;
-    margin-top: 0.25rem;
-    font-size: var(--text-base);
-    font-weight: var(--weight-body);
-    font-variant-numeric: tabular-nums;
-    color: var(--color-text-muted);
+    .contact-form {
+      margin-top: var(--space-7);
+    }
   }
 </style>

@@ -14,12 +14,10 @@ import RootField from '@/components/visuals/RootField.astro';
 import Vine from '@/components/visuals/Vine.astro';
 import { ropeBottom, ropeY, type RopeShape } from '@/lib/vine';
 import { getServices } from '@/data/services';
-import { whatsappUrl } from '@/data/site';
 import { routes, useI18n } from '@/i18n';
 
 const { locale, t, path } = useI18n(Astro);
 const services = getServices(locale);
-const whatsapp = whatsappUrl(t.meta.whatsappMessage);
 
 /**
  * The troop's branch: it rises and dips across the full width. Its lowest
@@ -55,11 +53,7 @@ const tribeStyle = [
       </h1>
       <p class="hero__lede">{t.hero.lede}</p>
       <div class="hero__actions">
-        {whatsapp !== null ? (
-          <Button href={whatsapp} external onDark>{t.hero.writeWhatsApp}</Button>
-        ) : (
-          <Button href={path(routes.contacto)} onDark>{t.hero.startConversation}</Button>
-        )}
+        <Button href={path(routes.contacto)} onDark>{t.hero.startConversation}</Button>
       </div>
     </div>
 

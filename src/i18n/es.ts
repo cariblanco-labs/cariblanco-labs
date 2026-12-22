@@ -23,12 +23,9 @@ export const es = {
       'Optimización para búsqueda con IA',
     ],
     servicesCatalogName: 'Servicios de Cariblanco Labs',
-    whatsappMessage:
-      'Hola, Cariblanco Labs. Me interesa conversar sobre sus servicios para mi negocio.',
     emailSubject: 'Consulta desde el sitio web',
   },
   footer: {
-    write: 'Escribir por WhatsApp',
     privacy: 'Privacidad',
   },
   nav: {
@@ -105,7 +102,6 @@ export const es = {
     /** The extra root in the hero diagram: SEO and GEO, part of every website. Short: it shares the diagram with the service names. */
     rootGeo: 'SEO para IA',
     startConversation: 'Conversemos',
-    writeWhatsApp: 'Conversemos',
   },
   grandSlam: {
     eyebrow: 'Negocio en piloto automático',
@@ -206,7 +202,6 @@ export const es = {
     title: 'El siguiente paso es una conversación.',
     text: 'Hablamos de su operación. Si seguimos, la propuesta va por escrito.',
     goContact: 'Ir a contacto',
-    writeWhatsApp: 'Escríbanos por WhatsApp',
   },
   services: {
     talk: 'Conversemos sobre este servicio',
@@ -366,17 +361,15 @@ export const es = {
     hoursValue: null as string | null,
     prepareTitle: 'Qué conviene contar',
     prepareItems: [
-      'Cómo atiende hoy: sitio, WhatsApp, citas o pedidos.',
+      'Cómo atiende hoy: sitio, mensajes, citas o pedidos.',
       'Qué quiere resolver primero: que lo encuentren, que le reserven o que pueda vender.',
       'Cómo cobra hoy: SINPE Móvil, tarjeta, transferencia o en el local.',
     ],
-    openChat: 'Abrir conversación',
-    writeWhatsApp: 'Escríbanos por WhatsApp',
     formTitle: 'Cuéntenos de su negocio',
     formIntro: 'Hola, me gustaría conversar sobre mi negocio.',
     formDescription: 'Le responderemos con una recomendación concreta.',
     nameLabel: 'Nombre',
-    contactLabel: 'WhatsApp o correo electrónico',
+    contactLabel: 'Correo electrónico',
     businessTypeLabel: 'Tipo de negocio',
     businessTypePlaceholder: 'Seleccione una opción',
     businessTypes: ['Restaurante', 'Clínica o consultorio', 'Profesional independiente', 'Comercio', 'Otro'],
@@ -386,8 +379,8 @@ export const es = {
     interestUnsure: 'No estoy seguro',
     improveLabel: '¿Qué le gustaría mejorar?',
     improvePlaceholder: 'Cuéntenos brevemente qué necesita resolver.',
-    hint: 'Al enviar se abrirá WhatsApp con sus respuestas. Este sitio no guarda sus datos.',
-    submit: 'Enviar por WhatsApp',
+    hint: 'Al enviar se abrirá su aplicación de correo con sus respuestas. Este sitio no guarda sus datos.',
+    submit: 'Enviar por correo',
   },
   privacy: {
     title: 'Política de privacidad',
@@ -401,7 +394,7 @@ export const es = {
     who: 'Cariblanco Labs es un estudio de Costa Rica que construye y cuida sitios web para negocios y organizaciones. Lo dirigen sus dos fundadores.',
     legalNameLabel: 'Razón social',
     siteTitle: 'Este sitio',
-    site: 'Este sitio no tiene cuentas ni guarda los datos del formulario de contacto. Si lo envía, sus respuestas se convierten en un mensaje y se abren en WhatsApp; el sitio no las recibe ni las guarda. El navegador solo guarda el idioma que eligió, para mostrarle el mismo la próxima vez.',
+    site: 'Este sitio no tiene cuentas ni guarda los datos del formulario de contacto. Si lo envía, sus respuestas se convierten en un correo y se abren en su aplicación de correo; el sitio no las recibe ni las guarda. El navegador solo guarda el idioma que eligió, para mostrarle el mismo la próxima vez.',
     monkeyTitle: 'Monkey, nuestro asistente interno',
     monkey: [
       'Monkey es un asistente que usamos solo los fundadores. No atiende a clientes ni al público.',

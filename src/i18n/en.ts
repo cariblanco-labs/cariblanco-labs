@@ -23,12 +23,9 @@ export const en = {
       'Optimization for AI search',
     ],
     servicesCatalogName: 'Cariblanco Labs services',
-    whatsappMessage:
-      'Hello, Cariblanco Labs. I would like to talk about your services for my business.',
     emailSubject: 'Inquiry from the website',
   },
   footer: {
-    write: 'Message us on WhatsApp',
     privacy: 'Privacy',
   },
   nav: {
@@ -104,7 +101,6 @@ export const en = {
     lede: 'We are an AI-native consultancy based in Costa Rica. We provide a premium, hands-on service to help your business grow.',
     rootGeo: 'AI SEO',
     startConversation: "Let's talk",
-    writeWhatsApp: "Let's talk",
   },
   grandSlam: {
     eyebrow: 'Business on autopilot',
@@ -204,7 +200,6 @@ export const en = {
     title: 'The next step is a conversation.',
     text: 'We talk about your operation. If we continue, the proposal is in writing.',
     goContact: 'Go to contact',
-    writeWhatsApp: 'Write to us on WhatsApp',
   },
   services: {
     talk: 'Let’s talk about this service',
@@ -364,17 +359,15 @@ export const en = {
     hoursValue: null as string | null,
     prepareTitle: 'What helps to have ready',
     prepareItems: [
-      'How you serve people today: website, WhatsApp, appointments, or orders.',
+      'How you serve people today: website, messages, appointments, or orders.',
       'What you want solved first: being found, taking bookings, or being able to sell.',
       'How you take payment today: SINPE Móvil, card, bank transfer, or in person.',
     ],
-    openChat: 'Open a conversation',
-    writeWhatsApp: 'Write to us on WhatsApp',
     formTitle: 'Tell us about your business',
     formIntro: 'Hello, I would like to talk about my business.',
     formDescription: 'We will reply with a clear recommendation.',
     nameLabel: 'Name',
-    contactLabel: 'WhatsApp or email',
+    contactLabel: 'Email address',
     businessTypeLabel: 'Type of business',
     businessTypePlaceholder: 'Choose an option',
     businessTypes: ['Restaurant', 'Clinic or practice', 'Independent professional', 'Shop', 'Other'],
@@ -384,8 +377,8 @@ export const en = {
     interestUnsure: 'Not sure yet',
     improveLabel: 'What would you like to improve?',
     improvePlaceholder: 'Briefly tell us what you want to solve.',
-    hint: 'Submitting opens WhatsApp with your answers. This site does not store your data.',
-    submit: 'Send on WhatsApp',
+    hint: 'Submitting opens your email app with your answers. This site does not store your data.',
+    submit: 'Send by email',
   },
   privacy: {
     title: 'Privacy policy',
@@ -399,7 +392,7 @@ export const en = {
     who: 'Cariblanco Labs is a Costa Rica studio that builds and looks after websites for businesses and organizations. It is run by its two founders.',
     legalNameLabel: 'Legal name',
     siteTitle: 'This website',
-    site: 'This website has no accounts and does not store contact-form data. When you submit the form, your answers are put into a message and opened in WhatsApp; this site does not receive or keep them. Your browser only keeps the language you chose so it can show you the same one next time.',
+    site: 'This website has no accounts and does not store contact-form data. When you submit the form, your answers are put into an email and opened in your email app; this site does not receive or keep them. Your browser only keeps the language you chose so it can show you the same one next time.',
     monkeyTitle: 'Monkey, our internal assistant',
     monkey: [
       'Monkey is an assistant used only by the founders. It does not serve clients or the public.',
