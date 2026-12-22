@@ -371,11 +371,10 @@ main > .section--page:first-of-type {
   }
 }
 
-/* The hero's root drawing eases a few pixels with the pointer. Touch screens
-   keep the still drawing; the entrance is their motion. */
+/* Layers that shift with the pointer (scripts/motion.ts) ease into place.
+   Touch screens keep the still drawing; the entrance is their motion. */
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  [data-sway] {
-    transform: translate3d(calc(var(--px, 0) * -0.7rem), calc(var(--py, 0) * -0.45rem), 0);
+  [data-depth] {
     transition: transform 1s var(--ease-out);
   }
 }

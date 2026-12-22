@@ -6,6 +6,9 @@
  * cariblancos lives: a mother turning over a leaf with her young one, one
  * hanging underneath that leaps further along as the page opens, one
  * scratching its head and one with a stone. The drawings are decorative.
+ *
+ * With a mouse the hillside, the faint roots and the map shift at different
+ * depths. The branch is the still foreground: moved, it would show its ends.
  */
 import Button from '@/components/ui/Button.astro';
 import Contours from '@/components/visuals/Contours.astro';
@@ -42,8 +45,8 @@ const tribeStyle = [
 ].join(';');
 ---
 
-<section class="hero" aria-labelledby="hero-title">
-  <div class="hero__terrain" aria-hidden="true">
+<section class="hero" data-scene aria-labelledby="hero-title">
+  <div class="hero__terrain" data-depth="4 3" aria-hidden="true">
     <Contours preset="hero" />
   </div>
 
@@ -63,7 +66,7 @@ const tribeStyle = [
       </div>
     </div>
 
-    <div class="hero__field" data-sway aria-hidden="true">
+    <div class="hero__field" data-depth="-7 -4.5" aria-hidden="true">
       <RootField services={services} geo={t.hero.rootGeo} />
     </div>
   </div>
@@ -100,6 +103,13 @@ const tribeStyle = [
     z-index: -1;
     --contour-color: var(--color-lichen-300);
     --contour-opacity: 0.13;
+  }
+
+  /* Spare drawing past every edge, more than it shifts with the pointer. */
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .hero__terrain {
+      inset: -0.5rem;
+    }
   }
 
   /* Mist settles at the foot of the hill, so the notes sit on calm ground. */

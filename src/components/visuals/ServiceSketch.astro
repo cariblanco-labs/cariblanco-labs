@@ -18,6 +18,10 @@
  * draws itself in three beats (first, later, last) when the sketch scrolls
  * into view. Colours come from custom properties so the same drawing sits
  * on mist or on moss. Reduced motion shows it finished. Decorative.
+ *
+ * With a mouse, the pointer is a lamp over the plate: the emboss and the
+ * ground are the shadow, and fall away from it; the cariblanco stands
+ * proud of the sheet and leans the other way.
  */
 import type { ServiceId } from '@/data/services';
 import Cariblanco from './Cariblanco.astro';
@@ -159,15 +163,15 @@ const [gx, gy, grx, gry] = art.ground;
 
 <div class="sketch reveal">
   <svg class="plan__draw" viewBox="0 0 320 240" fill="none" aria-hidden="true" focusable="false">
-    <ellipse class="plan__ground" cx={gx} cy={gy} rx={grx} ry={gry} />
+    <ellipse class="plan__ground" data-depth="-3 -2.5" cx={gx} cy={gy} rx={grx} ry={gry} />
 
-    <g class="plan__emboss" stroke-linecap="round" stroke-linejoin="round">
+    <g class="plan__emboss" data-depth="-3 -2.5" stroke-linecap="round" stroke-linejoin="round">
       {art.lines.map((line) => <path d={line.d} />)}
     </g>
 
     {/* In the bag: drawn before the ink, so the bag's front covers it. */}
     {stage === 'tienda' && (
-      <g class="plan__monkey">
+      <g class="plan__monkey" data-depth="2 1.2">
         <Cariblanco pose="peek" x={125} y={46} width={70} height={52.5} />
       </g>
     )}
@@ -197,7 +201,7 @@ const [gx, gy, grx, gry] = art.ground;
           {[0, 1, 2, 3, 4].map((i) => <path d={star(210 + i * 12, 212, 4.6)} />)}
         </g>
         {/* Sits on the pin's top (seat 116 of its 150-tall box). */}
-        <g class="plan__monkey">
+        <g class="plan__monkey" data-depth="2 1.2">
           <Cariblanco pose="sit" x={229} y={79} width={34} height={63.75} />
         </g>
       </>
@@ -212,7 +216,7 @@ const [gx, gy, grx, gry] = art.ground;
         </g>
         <path class="plan__bud plan__bud--clay" d={star(254, 163, 6.5)} />
         {/* Sits on the card's top edge. */}
-        <g class="plan__monkey">
+        <g class="plan__monkey" data-depth="2 1.2">
           <Cariblanco pose="sit" hold="stone" x={218} y={34.3} width={37} height={69.4} />
         </g>
       </>
@@ -237,7 +241,7 @@ const [gx, gy, grx, gry] = art.ground;
           />
         </g>
         {/* Holds the vine (at 10 of its 150-tall box) by its tail and a hand. */}
-        <g class="plan__monkey">
+        <g class="plan__monkey" data-depth="2 1.2">
           <Cariblanco pose="hang" look vine={false} x={228} y={18.5} width={64} height={96} />
         </g>
       </>
@@ -257,7 +261,7 @@ const [gx, gy, grx, gry] = art.ground;
           <use href={`#${LEAF_ID}`} transform="translate(122 142) rotate(52) scale(.8)" />
           <use href={`#${LEAF_ID}`} transform="translate(193 141.6) rotate(44) scale(.8)" />
         </g>
-        <g class="plan__monkey">
+        <g class="plan__monkey" data-depth="2 1.2">
           <Cariblanco pose="sit" curious x={134} y={67.5} width={52} height={97.5} />
         </g>
       </>
@@ -302,7 +306,7 @@ const [gx, gy, grx, gry] = art.ground;
   .sketch :global(.plan__emboss) {
     color: var(--sketch-emboss);
     opacity: 0.9;
-    transform: translate(1.6px, 2px);
+    translate: 1.6px 2px;
   }
 
   .sketch :global(.plan__ink) {
