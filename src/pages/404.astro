@@ -5,7 +5,7 @@ import LanguageSwitcher from '@/components/LanguageSwitcher.astro';
 import Wordmark from '@/components/Wordmark.astro';
 import Cariblanco from '@/components/visuals/Cariblanco.astro';
 import CariblancoDefs from '@/components/visuals/CariblancoDefs.astro';
-import Vine from '@/components/visuals/Vine.astro';
+import { LEAF_ID } from '@/components/visuals/cariblanco-parts';
 import { site } from '@/data/site';
 import {
   defaultLocale,
@@ -37,6 +37,21 @@ const packs = {
   en: packFor('en'),
 };
 const fallback = packs[defaultLocale];
+
+/** "404" as one liana: each four's arm and stem, and the zero between. The
+    first arm runs on into the zero. */
+const strokes = [
+  'M104 26 C86 68 60 108 34 142 C66 147 108 147 134 143 C154 140 160 134 160 118',
+  'M106 88 C101 130 109 178 103 222',
+  'M160 125 C160 70 182 33 210 33 C238 33 260 72 260 125 C260 178 238 217 210 217 C182 217 160 180 160 125',
+  'M344 26 C326 68 300 108 272 142 C306 147 356 146 394 134',
+  'M346 88 C341 130 349 178 343 222',
+];
+/** x, y, turn. */
+const leaves = [
+  [104, 26, 24], [62, 104, -68], [103, 222, 150], [128, 144, 168], [252, 80, 74],
+  [236, 203, 118], [168, 178, -112], [344, 26, 20], [303, 104, -66], [394, 134, 66], [345, 180, 100],
+] as const;
 ---
 
 <!doctype html>
@@ -127,7 +142,13 @@ const fallback = packs[defaultLocale];
                     </div>
                   </div>
                   <div class="not-found__scene" aria-hidden="true">
-                    <Vine span={400} sag={20} leaves={6} class="not-found__vine" />
+                    <svg class="not-found__liana" viewBox="0 0 420 240" fill="none" focusable="false">
+                      {strokes.map((d, i) => <path pathLength="100" d={d} style={`--i:${i}`} />)}
+                      {strokes.map((d, i) => <path class="not-found__strand" pathLength="100" transform="translate(2.5 3)" d={d} style={`--i:${i}`} />)}
+                      {leaves.map(([x, y, turn], i) => (
+                        <g transform={`translate(${x} ${y}) rotate(${turn}) scale(1.5)`}><use href={`#${LEAF_ID}`} style={`--i:${i}`} /></g>
+                      ))}
+                    </svg>
                     <Cariblanco pose="hang" look vine={false} swing class="not-found__cariblanco" />
                   </div>
                 </div>
@@ -179,26 +200,74 @@ const fallback = packs[defaultLocale];
 
   .not-found__layout {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(12rem, 0.6fr);
+    grid-template-columns: minmax(0, 1fr) minmax(12rem, 0.8fr);
     gap: var(--space-7);
-    align-items: end;
+    align-items: center;
   }
 
-  /* A vine across the scene, and a cariblanco hanging from its middle,
-     shading its eyes: searching. Rope at the middle of a 400 span with
-     sag 20 is 29.5 units down (7.4cqw); grip at (52, 10) of 100 x 150. */
+  /* The liana writes the number, and a cariblanco hangs in the zero,
+     shading its eyes: searching. The zero's top is at (210, 33) of the
+     420 x 240 drawing (a unit is 0.238cqw); the grip is (52, 10) of the
+     100 x 150 hang box. */
   .not-found__scene {
     position: relative;
     container-type: inline-size;
-    min-height: 17rem;
+  }
+
+  .not-found__liana {
+    display: block;
+    width: 100%;
+    overflow: visible;
+    stroke: var(--color-moss-600);
+    stroke-width: 3.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .not-found__liana .not-found__strand {
+    stroke-width: 1.4;
+    opacity: 0.7;
+  }
+
+  .not-found__liana use {
+    fill: var(--color-lichen-100);
+    stroke-width: 0.8;
   }
 
   .not-found__scene :global(.not-found__cariblanco) {
-    --hang-w: min(8rem, 38cqw);
+    --hang-w: 25.5cqw;
     position: absolute;
-    top: calc(7.4cqw - var(--hang-w) * 0.1);
+    top: calc(7.86cqw - var(--hang-w) * 0.1);
     left: calc(50% - var(--hang-w) * 0.52);
     width: var(--hang-w);
+    /* The hard ink shadow of the offer's cariblanco. */
+    filter: drop-shadow(calc(var(--hang-w) * 0.07) calc(var(--hang-w) * 0.06) 0 var(--color-mist-100));
+  }
+
+  /* The number is written left to right, then the leaves open. */
+  @media (prefers-reduced-motion: no-preference) {
+    .not-found__liana path {
+      stroke-dasharray: 100 110;
+      animation: liana-write 0.9s var(--ease-out) calc(var(--i) * 0.22s) backwards;
+    }
+
+    .not-found__liana use {
+      transform-box: fill-box;
+      transform-origin: 50% 100%;
+      animation: liana-leaf 0.4s var(--ease-out) calc(0.7s + var(--i) * 0.08s) backwards;
+    }
+  }
+
+  @keyframes liana-write {
+    from {
+      stroke-dashoffset: 105;
+    }
+  }
+
+  @keyframes liana-leaf {
+    from {
+      scale: 0;
+    }
   }
 
   @media (max-width: 700px) {
@@ -207,7 +276,6 @@ const fallback = packs[defaultLocale];
     }
 
     .not-found__scene {
-      min-height: 14rem;
       max-width: 22rem;
     }
   }

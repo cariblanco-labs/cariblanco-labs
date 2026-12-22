@@ -1,12 +1,15 @@
 ---
 /**
  * The services page: an index of the services beside the title, each one in
- * full, the questions people ask, and the closing band.
+ * full, the questions people ask, and the closing band. On wide screens a
+ * cariblanco climbs a vine beside the index and points at the row in hand.
  */
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import CtaBand from '@/components/CtaBand.astro';
 import ServiceDetails from '@/components/sections/ServiceDetails.astro';
 import ServiceFaq from '@/components/sections/ServiceFaq.astro';
+import Cariblanco from '@/components/visuals/Cariblanco.astro';
+import { LEAF_ID } from '@/components/visuals/cariblanco-parts';
 import PageHeader from '@/components/ui/PageHeader.astro';
 import { getServices } from '@/data/services';
 import { breadcrumbJsonLd, servicesJsonLd } from '@/data/structured-data';
@@ -19,6 +22,8 @@ if (!Astro.site) {
 const { locale, t, path } = useI18n(Astro);
 const meta = t.pages.servicios;
 const services = getServices(locale);
+/** Leaves on the index's vine: x, y, turn. */
+const leaves = [[12, 330, 70], [8, 404, -60], [13, 560, 62], [9, 655, -70], [11, 716, 150]] as const;
 ---
 
 <BaseLayout
@@ -30,7 +35,7 @@ const services = getServices(locale);
   ]}
 >
   <PageHeader eyebrow={meta.eyebrow} title={meta.heading} lede={meta.lede}>
-    <nav slot="visual" aria-label={meta.eyebrow}>
+    <nav slot="visual" class="index-nav" aria-label={meta.eyebrow}>
       <ul class="index">
         {services.map((service) => (
           <li>
@@ -43,6 +48,12 @@ const services = getServices(locale);
           </li>
         ))}
       </ul>
+      <svg class="index-vine" viewBox="0 0 20 720" fill="none" aria-hidden="true" focusable="false">
+        <path d="M10 0 C2 90 18 170 10 260 S4 420 11 500 S6 640 11 716" />
+        <path class="index-vine__thin" d="M12 0 C18 90 4 170 12 260 S14 420 9 500 S14 640 11 716" />
+        {leaves.map(([x, y, turn]) => <use href={`#${LEAF_ID}`} transform={`translate(${x} ${y}) rotate(${turn}) scale(1.2)`} />)}
+      </svg>
+      <Cariblanco pose="climb" class="index-climber" />
     </nav>
   </PageHeader>
 
@@ -93,5 +104,58 @@ const services = getServices(locale);
   .index__link:hover .index__arrow,
   .index__link:focus-visible .index__arrow {
     translate: 0 3px;
+  }
+
+  /* ---- The climber ----
+     The vine drops from the top of the page header (which clips it) to just
+     past the list. A row is 3rem and its rule; the pointing hand is at
+     y = 52 of a 90 x 120 box, level with the row's middle. */
+  .index-nav {
+    position: relative;
+  }
+
+  .index-vine,
+  .index-nav :global(.index-climber) {
+    display: none;
+  }
+
+  @media (min-width: 1200px) {
+    .index-vine {
+      display: block;
+      position: absolute;
+      bottom: -1.75rem;
+      left: -4.75rem;
+      width: 20px;
+      overflow: visible;
+      stroke: var(--color-moss-600);
+      stroke-width: 2.2;
+      stroke-linecap: round;
+    }
+
+    .index-vine__thin {
+      stroke-width: 1.1;
+      opacity: 0.7;
+    }
+
+    .index-vine use {
+      fill: var(--color-lichen-100);
+      stroke-width: 1;
+    }
+
+    .index-nav :global(.index-climber) {
+      --climb-w: 4.25rem;
+      display: block;
+      position: absolute;
+      top: calc(1.5rem - var(--climb-w) * 52 / 90);
+      left: calc(-4.75rem + 10px - var(--climb-w) * 14 / 90);
+      width: var(--climb-w);
+      translate: 0 calc(var(--row, 0) * (3rem + 1px));
+      transition: translate 0.7s var(--ease-out);
+    }
+
+    .index-nav:has(li:nth-child(2) > a:is(:hover, :focus-visible)) { --row: 1; }
+    .index-nav:has(li:nth-child(3) > a:is(:hover, :focus-visible)) { --row: 2; }
+    .index-nav:has(li:nth-child(4) > a:is(:hover, :focus-visible)) { --row: 3; }
+    .index-nav:has(li:nth-child(5) > a:is(:hover, :focus-visible)) { --row: 4; }
   }
 </style>
