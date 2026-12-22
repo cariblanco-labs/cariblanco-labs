@@ -117,7 +117,7 @@ and posed by `Cariblanco.astro`:
 | `head` | Wordmark (tilts on hover) and `public/favicon.svg` |
 | `hang` (`swing`, `look`) | Under the hero's branch (two hold points), the zero of the 404 (written by a liana), About troop, the reservations drawing |
 | `leap` | Between the hero's two hold points, once as the page opens: wind-up, arc over the branch, catch and swing |
-| `walk` (`stride`) | Home process: out from behind the third plant, up to the grown one |
+| `walk` (`stride`) | Not placed on a page today |
 | `climb` | The services index, on a vine: points at the row under the pointer or focus (wide screens, CSS only) |
 | `pact` | About commitments: two shake hands on the sheet's edge |
 | `sit` (`hold`, `think`, `curious`) | The hero troop (mother and young, thinker, one with a stone), on the contact form, the troop on `CtaBand`'s liana, three service drawings, About traits |
