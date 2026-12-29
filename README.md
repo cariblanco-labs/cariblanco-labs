@@ -69,6 +69,14 @@ Facts that do not change with language (business name, founder, contact IDs, the
 
 The cookie itself is written in one place: an inline script in `BaseLayout.astro`, on every page load, so whichever language a visitor last read is remembered. The worker does not touch ordinary responses.
 
+The worker also answers, in one hop:
+
+- `http://cariblancolabs.com/…` → HTTPS. Files served without the worker (`robots.txt`, the sitemap, `/_astro/*`) need "Always Use HTTPS" in Cloudflare.
+- Known pages without the trailing slash → the canonical URL (301).
+- Removed pages → the page that covers their content now (`retiredSlugs` in `src/i18n/paths.ts`): `/automatizacion/`, `/automation/` → services; `/proceso/`, `/process/` → home. When you remove a page, add its slugs there.
+
+`/` stays a 302 because its target depends on the cookie; a cached 301 would pin a visitor to one language.
+
 No cookie means Spanish. `astro.config.ts` only fixes cross-language slugs (`/en/servicios/` → `/en/services/`). Unprefixed URLs are **not** pinned to Spanish at build time; if they were, the cookie could not choose English.
 
 In `astro dev`, `src/edge/dev-locale.ts` is inserted at the front of Vite’s middleware stack so it can read the request `Cookie` header. Astro middleware on prerendered pages does not see `Cookie` reliably, which is why the Vite integration exists.
@@ -94,6 +102,7 @@ src/
   layouts/BaseLayout.astro  <head>, SEO, fonts, header and footer, locale cookie
   lib/                      build-time geometry and contour generation
   pages/index.astro         fallback redirect for `/`
+  pages/llms.txt.ts         plain-text summary for AI tools, from the i18n copy
   pages/[locale]/           home, plus `[slug].astro` for every inner page
   pages/decor/              static contour backgrounds (`/decor/contours-*.svg`)
   templates/                page bodies
@@ -186,5 +195,7 @@ npx wrangler deploy
 ```
 
 `wrangler.jsonc` serves `dist/` and runs `src/edge/worker.ts` for page URLs, so `/` and legacy URLs respect the saved language. Its `name` must match the Worker that Cloudflare Workers Builds deploys (`cariblancolabs`). There are no secrets in this repository.
+
+To try the worker locally, run `npx wrangler dev --host localhost`. Without `--host`, Wrangler uses the production hostname over HTTP and every page redirects to itself.
 
 `dist/` is gitignored. Do not deploy a stale `dist/` folder: run `npm run build` immediately before `npx wrangler deploy`.

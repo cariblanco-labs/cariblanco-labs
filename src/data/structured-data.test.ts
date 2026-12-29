@@ -1,12 +1,32 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'vitest';
-import { servicesJsonLd } from './structured-data';
+import { getMessages } from '@/i18n';
+import { businessJsonLd, faqJsonLd, servicesJsonLd } from './structured-data';
 
 /** The whole offer, in the order the business presents it. */
 const offer = {
   es: ['Páginas web', 'Tarjetas de lealtad', 'Sistema de reservas', 'E-commerce', 'Marketing'],
   en: ['Webpage', 'Loyalty Cards', 'Reservation system', 'E-commerce', 'Marketing'],
 };
+
+describe('businessJsonLd', () => {
+  it('is an Organization, with no address or rating the site does not state', () => {
+    const site = new URL('https://cariblancolabs.com');
+    const data = businessJsonLd(site, new URL('/og.jpg', site), 'es');
+    assert.equal(data['@type'], 'Organization');
+    for (const key of ['address', 'aggregateRating', 'review', 'priceRange']) assert.equal(key in data, false);
+  });
+});
+
+describe('faqJsonLd', () => {
+  it('repeats the visible questions and answers word for word', () => {
+    const items = faqJsonLd('en')['mainEntity'] as Array<{ name: string; acceptedAnswer: { text: string } }>;
+    assert.deepEqual(
+      items.map((item) => ({ q: item.name, a: item.acceptedAnswer.text })),
+      getMessages('en').services.faq,
+    );
+  });
+});
 
 describe('servicesJsonLd', () => {
   for (const locale of ['es', 'en'] as const) {

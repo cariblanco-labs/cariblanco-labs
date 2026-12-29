@@ -5,7 +5,7 @@ import type { es } from './es';
  */
 export const en = {
   meta: {
-    siteShortDescription: 'Webpages, loyalty cards, reservations, e-commerce, and marketing in Costa Rica',
+    siteShortDescription: 'Websites, reservations, and e-commerce in Costa Rica',
     siteDescription:
       'We build and look after your business’s website, with a Google profile, loyalty cards, reservations, a store that takes SINPE Móvil, and marketing. For businesses and organizations in Costa Rica.',
     ogImageAlt: 'Illustration of an online shop in a browser frame: an example of the craft, not a client site.',
@@ -17,7 +17,6 @@ export const en = {
     founderJobTitles: ['Co-founder · Software engineer', 'Co-founder · Mechatronics engineer'],
     knowsAbout: [
       'Web development',
-      'WhatsApp Business integration',
       'E-commerce',
       'Local SEO',
       'Optimization for AI search',
@@ -62,9 +61,9 @@ export const en = {
   },
   pages: {
     servicios: {
-      title: 'Services: webpages, loyalty cards, reservations, e-commerce, and marketing',
+      title: 'Services: web, loyalty, reservations, e-commerce, and marketing',
       description:
-        'Webpages with a Google profile, loyalty cards in Apple or Google Wallet, a reservation system with reminders, e-commerce that takes card and SINPE Móvil, and marketing with short videos and reviews. For companies and organizations in Costa Rica.',
+        'Webpages with a Google profile, loyalty cards, reservations with reminders, e-commerce with SINPE Móvil, and marketing for businesses in Costa Rica.',
       eyebrow: 'Services',
       heading: 'What we build, connect, and look after.',
       lede: 'On their own or together. Every job starts with a conversation and a written scope.',
@@ -72,7 +71,7 @@ export const en = {
     nosotros: {
       title: 'About Cariblanco Labs',
       description:
-        'Cariblanco Labs is a boutique, AI-native consultancy based in Costa Rica. A premium service for businesses and organizations.',
+        'Cariblanco Labs is a boutique, AI-native consultancy based in Costa Rica, founded by Erick Alpízar Prendas and Ernesto Pocasangre.',
       eyebrow: 'About',
       heading: "We look after your business's website.",
       lede: 'A boutique, AI-native consultancy based in Costa Rica.',
@@ -215,7 +214,7 @@ export const en = {
     faq: [
       {
         q: 'What are SEO and GEO?',
-        a: 'SEO makes your business show up on Google. GEO (Generative Engine Optimization) does the same with artificial intelligence: ChatGPT or Gemini know about you and have what they need to recommend you. Both come with your website.',
+        a: 'SEO helps your business show up on Google. GEO (Generative Engine Optimization) aims for the same with artificial intelligence: that ChatGPT or Gemini find clear information about your business. Both come with your website. No one can guarantee a ranking or a recommendation.',
       },
       {
         q: 'How much does it cost?',
@@ -227,7 +226,7 @@ export const en = {
       },
       {
         q: 'Can I start with one part?',
-        a: 'Yes. Many start with the site and add the store or bookings later. Everything is built to connect.',
+        a: 'Yes. You can start with the site and add the store or bookings later. Everything is built to connect.',
       },
       {
         q: 'What do I need to have ready?',
@@ -248,7 +247,7 @@ export const en = {
           'Design for mobile and desktop',
           'A verified Google Business Profile',
           'A button and form to your WhatsApp or email',
-          'SEO and GEO: visible on Google and to AI',
+          'SEO and GEO: ready for Google and for AI',
         ],
         separate: ['The .cr or .com domain'],
       },

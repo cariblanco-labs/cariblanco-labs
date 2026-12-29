@@ -4,7 +4,7 @@
  */
 export const es = {
   meta: {
-    siteShortDescription: 'Páginas web, tarjetas de lealtad, reservas, e-commerce y marketing en Costa Rica',
+    siteShortDescription: 'Páginas web, reservas y e-commerce en Costa Rica',
     siteDescription:
       'Construimos y cuidamos el sitio de su negocio, con perfil de Google, tarjetas de lealtad, reservas, tienda con SINPE Móvil y marketing. Para empresas y organizaciones en Costa Rica.',
     ogImageAlt:
@@ -17,7 +17,6 @@ export const es = {
     founderJobTitles: ['Cofundador · Ingeniero en software', 'Cofundador · Ingeniero en mecatrónica'],
     knowsAbout: [
       'Desarrollo web',
-      'Integración de WhatsApp Business',
       'Comercio electrónico',
       'SEO local',
       'Optimización para búsqueda con IA',
@@ -62,9 +61,9 @@ export const es = {
   },
   pages: {
     servicios: {
-      title: 'Servicios: páginas web, lealtad, reservas, e-commerce y marketing',
+      title: 'Servicios: web, lealtad, reservas, e-commerce y marketing',
       description:
-        'Páginas web con perfil de Google, tarjetas de lealtad en Apple o Google Wallet, sistema de reservas con recordatorios, e-commerce con tarjeta y SINPE Móvil, y marketing con videos cortos y reseñas. Para empresas y organizaciones en Costa Rica.',
+        'Páginas web con perfil de Google, tarjetas de lealtad, reservas con recordatorios, e-commerce con SINPE Móvil y marketing para negocios en Costa Rica.',
       eyebrow: 'Servicios',
       heading: 'Lo que construimos, conectamos y cuidamos.',
       lede: 'Solos o juntos. Cada trabajo empieza con una conversación y un alcance por escrito.',
@@ -72,7 +71,7 @@ export const es = {
     nosotros: {
       title: 'Sobre Cariblanco Labs',
       description:
-        'Cariblanco Labs es una consultora boutique nativa en IA, con sede en Costa Rica. Un servicio premium para empresas y organizaciones.',
+        'Cariblanco Labs es una consultora boutique nativa en IA, con sede en Costa Rica, fundada por Erick Alpízar Prendas y Ernesto Pocasangre.',
       eyebrow: 'Nosotros',
       heading: 'Cuidamos el sitio de su negocio.',
       lede: 'Una consultora boutique nativa en IA, con sede en Costa Rica.',
@@ -217,7 +216,7 @@ export const es = {
     faq: [
       {
         q: '¿Qué es SEO y GEO?',
-        a: 'SEO hace que su negocio aparezca en Google. GEO (Generative Engine Optimization) hace lo mismo con la inteligencia artificial: que ChatGPT o Gemini lo conozcan y tengan con qué recomendarlo. Ambos vienen con su sitio.',
+        a: 'SEO ayuda a que su negocio aparezca en Google. GEO (Generative Engine Optimization) busca lo mismo con la inteligencia artificial: que ChatGPT o Gemini encuentren información clara sobre su negocio. Ambos vienen con su sitio. Nadie puede garantizar una posición ni una recomendación.',
       },
       {
         q: '¿Cuánto cuesta?',
@@ -229,7 +228,7 @@ export const es = {
       },
       {
         q: '¿Puedo empezar con una parte?',
-        a: 'Sí. Muchos empiezan con el sitio y suman la tienda o las reservas después. Todo queda hecho para conectarse.',
+        a: 'Sí. Puede empezar con el sitio y sumar la tienda o las reservas después. Todo queda hecho para conectarse.',
       },
       {
         q: '¿Qué necesito tener listo?',
@@ -250,7 +249,7 @@ export const es = {
           'Diseño para celular y computadora',
           'Perfil de Google Business verificado',
           'Botón y formulario a su WhatsApp o correo',
-          'SEO y GEO: visible en Google y para la IA',
+          'SEO y GEO: preparado para Google y para la IA',
         ],
         separate: ['El dominio .cr o .com'],
       },

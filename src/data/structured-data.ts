@@ -1,7 +1,9 @@
-import { type Locale, htmlLang, getMessages } from '@/i18n';
+import { type Locale, getMessages } from '@/i18n';
 import { localizePath, routes } from '@/i18n/paths';
 import { getServices } from './services';
 import { site } from './site';
+
+const businessId = (siteUrl: URL): string => new URL('#business', siteUrl).href;
 
 /**
  * JSON-LD for the business. Only facts we can verify are emitted; optional
@@ -17,13 +19,13 @@ export function businessJsonLd(
   const home = new URL(localizePath(routes.home, locale), siteUrl).href;
   const data: Record<string, unknown> = {
     '@context': 'https://schema.org',
-    '@type': 'ProfessionalService',
-    '@id': new URL('#business', siteUrl).href,
+    // Not a LocalBusiness type: those need a public address.
+    '@type': 'Organization',
+    '@id': businessId(siteUrl),
     name: site.name,
     url: home,
     description: t.meta.siteDescription,
     image: ogImageUrl.href,
-    inLanguage: htmlLang(locale),
     areaServed: { '@type': 'Country', name: 'Costa Rica' },
     founder: site.founders.map((person, index) => ({
       '@type': 'Person',
@@ -83,7 +85,6 @@ export function servicesJsonLd(siteUrl: URL, locale: Locale): Record<string, unk
     '@context': 'https://schema.org',
     '@type': 'OfferCatalog',
     name: t.meta.servicesCatalogName,
-    inLanguage: htmlLang(locale),
     itemListElement: getServices(locale).map((service, index) => ({
       '@type': 'Service',
       name: service.name,
@@ -91,7 +92,20 @@ export function servicesJsonLd(siteUrl: URL, locale: Locale): Record<string, unk
       url: new URL(service.href, siteUrl).href,
       position: index + 1,
       areaServed: { '@type': 'Country', name: 'Costa Rica' },
-      provider: { '@id': new URL('#business', siteUrl).href },
+      provider: { '@type': 'Organization', '@id': businessId(siteUrl), name: site.name },
+    })),
+  };
+}
+
+/** The questions and answers shown on the services page, word for word. */
+export function faqJsonLd(locale: Locale): Record<string, unknown> {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: getMessages(locale).services.faq.map(({ q, a }) => ({
+      '@type': 'Question',
+      name: q,
+      acceptedAnswer: { '@type': 'Answer', text: a },
     })),
   };
 }
