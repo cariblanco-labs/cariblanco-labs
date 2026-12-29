@@ -1,9 +1,9 @@
 ---
 /**
- * The services in full, one plate each: its name, what it is for, its
- * drawing on a mounted sheet with a line on what it is, who it is for, what
- * it includes and what the client pays third parties directly. On phones the
- * drawing opens each service, edge to edge, like the plate of a chapter.
+ * The services in full, along the edge of the forest. Behind and in front of
+ * each drawing stand palm fronds at three depths, which drift past at their
+ * own speeds as the page scrolls: pale and slow far away, dark and quick up
+ * close. They keep to the drawing's side, clear of the words.
  */
 import Button from '@/components/ui/Button.astro';
 import ServiceSketch from '@/components/visuals/ServiceSketch.astro';
@@ -12,67 +12,91 @@ import { routes, useI18n } from '@/i18n';
 
 const { locale, t, path } = useI18n(Astro);
 const contact = path(routes.contacto);
+
+/** A palm frond, growing up from (0, 0): leaflets in pairs along a bent rib. */
+const frond = Array.from({ length: 13 }, (_, i) => {
+  const at = (i + 1) / 13;
+  const [x, y] = [46 * at * at, -190 * at];
+  const length = 30 + 62 * Math.sin(Math.PI * (0.2 + 0.72 * at));
+  return [-1, 1].map((side) => {
+    const turn = 0.45 * at + side * (1.25 - 0.75 * at);
+    const point = (reach: number, off: number) =>
+      `${Math.round(x + Math.sin(turn) * reach + Math.cos(turn) * off)} ${Math.round(y - Math.cos(turn) * reach + Math.sin(turn) * off)}`;
+    return `M${point(0, 0)}Q${point(length * 0.45, -9)} ${point(length, 0)}Q${point(length * 0.45, 7)} ${point(0, 0)}`;
+  }).join('');
+}).join('');
+const depths = ['far', 'mid', 'near'];
 ---
 
-{getServices(locale).map((service, index) => (
-  <section
-    class:list={['section', 'section--page', 'detail', { 'detail--flip': index % 2 === 1 }]}
-    id={service.id}
-    aria-labelledby={`${service.id}-title`}
-  >
-    <div class="container detail__layout">
-      <div class="detail__head">
-        <h2 class="detail__name" id={`${service.id}-title`}>{service.name}</h2>
-        <p class="detail__purpose">{service.purpose}</p>
-      </div>
-
-      <figure class="detail__mount">
-        <ServiceSketch stage={service.id} />
-        <figcaption>{service.summary}</figcaption>
-      </figure>
-
-      <div class="detail__body">
-        <p class="detail__support">{service.support}</p>
-        <div class="detail__list">
+<section class="services" aria-label={t.pages.servicios.eyebrow}>
+  <svg width="0" height="0" class="services__defs" aria-hidden="true" focusable="false">
+    <path id="service-frond" d={`M0 0Q4-110 46-190${frond}`} />
+  </svg>
+  {getServices(locale).map((service) => (
+    <article class="detail" id={service.id} aria-labelledby={`${service.id}-title`}>
+      <div class="container detail__layout">
+        <div class="detail__words">
+          <h2 class="detail__name" id={`${service.id}-title`}>{service.name}</h2>
+          <p class="detail__purpose">{service.purpose}</p>
+          <p class="detail__what">{`${service.summary} ${service.support}`}</p>
           <h3 class="detail__label">{t.services.includesLabel}</h3>
-          <ul class="detail__includes">
+          <ul class="detail__includes" role="list">
             {service.includes.map((item) => <li>{item}</li>)}
           </ul>
+          {service.separate.length > 0 && (
+            <>
+              <h3 class="detail__label">{t.services.separateLabel}</h3>
+              <ul class="detail__separate" role="list">
+                {service.separate.map((item) => <li>{item}</li>)}
+              </ul>
+            </>
+          )}
+          <Button href={contact} variant="outline" class="btn--wrap detail__cta">
+            {t.services.talk}<span class="sr-only">: {service.name}</span>
+          </Button>
         </div>
-        {service.separate.length > 0 && (
-          <div class="detail__list">
-            <h3 class="detail__label">{t.services.separateLabel}</h3>
-            <ul class="detail__separate">
-              {service.separate.map((item) => <li>{item}</li>)}
-            </ul>
-          </div>
-        )}
-        <Button href={contact} variant="outline" class="btn--wrap detail__cta">
-          {t.services.talk}<span class="sr-only">: {service.name}</span>
-        </Button>
+        <div class="detail__plate" aria-hidden="true">
+          {depths.map((depth) => (
+            <svg class={`detail__frond detail__frond--${depth}`} viewBox="-90 -210 220 212" focusable="false">
+              <use href="#service-frond" />
+            </svg>
+          ))}
+          <ServiceSketch stage={service.id} />
+        </div>
       </div>
-    </div>
-  </section>
-))}
+    </article>
+  ))}
+</section>
 
 <style>
-  .detail {
-    padding-block: var(--space-section-gap);
+  .services {
+    position: relative;
+    isolation: isolate;
+    overflow: clip;
+    padding-block: var(--space-6);
     border-bottom: 1px solid var(--color-rule-strong);
-    /* Reached from the index and the menus: starts right under the sticky
-       header, without the page's extra scroll-padding. */
-    scroll-margin-top: calc(var(--space-4) * -1);
   }
 
-  /* One column, in reading order: name, drawing, the rest. */
+  .services__defs {
+    position: absolute;
+  }
+
+  .detail {
+    padding-block: clamp(3.5rem, 7vw, 6.5rem);
+    scroll-margin-top: calc(var(--space-4) * -1);
+    view-timeline: --service block;
+  }
+
   .detail__layout {
     display: grid;
-    gap: var(--space-5);
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    align-items: center;
+    gap: clamp(3rem, 8vw, 8rem);
   }
 
-  .detail__head {
-    display: grid;
-    gap: var(--space-3);
+  .detail__words {
+    position: relative;
+    z-index: 1;
   }
 
   .detail__name {
@@ -82,6 +106,7 @@ const contact = path(routes.contacto);
 
   .detail__purpose {
     max-width: 26ch;
+    margin-top: var(--space-3);
     font-family: var(--font-display);
     font-size: var(--text-xl);
     font-style: italic;
@@ -90,24 +115,16 @@ const contact = path(routes.contacto);
     color: var(--color-moss-600);
   }
 
-  .detail__body {
-    display: grid;
-    align-content: start;
-    justify-items: start;
-    gap: var(--space-5);
-  }
-
-  .detail__support {
-    max-width: 50ch;
+  .detail__what {
+    max-width: 44ch;
+    margin-top: var(--space-4);
     font-size: var(--text-md);
+    line-height: var(--leading-lead);
     color: var(--color-text-soft);
   }
 
-  .detail__list {
-    width: min(100%, 34rem);
-  }
-
   .detail__label {
+    margin-top: var(--space-5);
     margin-bottom: var(--space-2);
     font-family: inherit;
     font-size: var(--text-sm);
@@ -117,10 +134,11 @@ const contact = path(routes.contacto);
     color: var(--color-text-muted);
   }
 
-  .detail__includes li {
+  .detail__includes li,
+  .detail__separate li {
     display: grid;
     grid-template-columns: 1.25rem minmax(0, 1fr);
-    padding-block: 0.4rem;
+    padding-block: 0.3rem;
   }
 
   .detail__includes li::before {
@@ -138,126 +156,124 @@ const contact = path(routes.contacto);
     color: var(--color-text-soft);
   }
 
-  .detail__separate li {
-    display: grid;
-    grid-template-columns: 1.25rem minmax(0, 1fr);
-    padding-block: 0.25rem;
-  }
-
   .detail__separate li::before {
     content: '+';
     font-weight: var(--weight-semibold);
-    line-height: inherit;
+    color: var(--color-moss-700);
+  }
+
+  .detail__words :global(.detail__cta) {
+    margin-top: var(--space-5);
+  }
+
+  .detail__plate {
+    --side: 1;
+    position: relative;
+  }
+
+  .detail__plate :global(.sketch) {
+    position: relative;
+    border-radius: var(--radius-lg);
+  }
+
+  /* Each frond grows from --x, --y of the drawing, as wide as --w, turned by
+     --turn; `--side` mirrors it when the drawing changes sides. */
+  .detail__frond {
+    position: absolute;
+    left: calc(50% + var(--x) * var(--side) - var(--w) * 0.41);
+    top: calc(var(--y) - var(--w) * 0.954);
+    width: var(--w);
+    overflow: visible;
+    fill: currentColor;
+    rotate: calc(var(--turn) * var(--side));
+    transform-origin: 41% 99%;
+    pointer-events: none;
+  }
+
+  .detail__frond--far {
+    --x: 15rem;
+    --y: 44%;
+    --w: 22rem;
+    --turn: 34deg;
+    --drift: -5rem;
+    color: #d2dbbc; /* between the mist and the leaf */
+  }
+
+  .detail__frond--mid {
+    --x: 12rem;
+    --y: 70%;
+    --w: 21rem;
+    --turn: 98deg;
+    --drift: 3.5rem;
+    color: var(--color-fern-400);
+  }
+
+  .detail__frond--near {
+    --x: 19rem;
+    --y: 122%;
+    --w: 13rem;
+    --turn: -34deg;
+    --drift: 9rem;
+    z-index: 1;
+    color: var(--color-moss-800);
+  }
+
+  /* In front of the night drawing, a frond that shows on it. */
+  .detail:nth-of-type(3) .detail__frond--near {
     color: var(--color-moss-600);
   }
 
-  .detail__body :global(.detail__cta) {
-    margin-top: var(--space-2);
+  @media (min-width: 701px) {
+    .detail:nth-of-type(even) .detail__layout {
+      grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+    }
+
+    .detail:nth-of-type(even) .detail__plate {
+      --side: -1;
+      order: -1;
+    }
   }
 
-  /* The drawing sits on a mounted sheet, like a plate in a field guide. */
-  .detail__mount {
-    background: var(--color-surface);
-    border: 1px solid var(--color-rule-strong);
-  }
-
-  .detail__mount figcaption {
-    padding: var(--space-4) var(--space-5);
-    font-size: var(--text-sm);
-    line-height: 1.5;
-    color: var(--color-text-soft);
-  }
-
-  /* Phones: the drawing opens the chapter, edge to edge, and its colour
-     parts one service from the next. The figure steps aside so its line can
-     follow the name. */
   @media (max-width: 700px) {
     .detail {
-      border-bottom: 0;
-      scroll-margin-top: calc(var(--space-4) * -1 - 1px);
-    }
-
-    /* Flush under the page's header, over the first section's own gap. */
-    .detail.detail {
-      padding-block: 0 4.5rem;
+      padding-block: 3.5rem;
     }
 
     .detail__layout {
-      gap: var(--space-5);
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-6);
     }
 
-    .detail__mount {
-      display: contents;
-    }
-
-    .detail__mount :global(.sketch) {
+    .detail__plate {
       order: -1;
-      margin-inline: calc(var(--gutter) * -1);
-      margin-bottom: var(--space-4);
-      padding: 2.5rem 14%;
     }
 
-    /* Wide phones: the band stays a band. */
-    .detail__mount :global(.plan__draw) {
-      max-height: 14rem;
+    .detail:nth-of-type(even) .detail__plate {
+      --side: -1;
     }
 
-    .detail__mount figcaption {
-      padding: 0;
-      font-size: var(--text-md);
-    }
+    /* On phones the fronds keep to the drawing's outer edge. */
+    .detail__frond--far { --x: 7rem; --y: 45%; --w: 12rem; --turn: 24deg; --drift: -2rem; }
+    .detail__frond--mid { --x: 7rem; --y: 50%; --w: 12rem; --turn: 52deg; --drift: 2rem; }
+    .detail__frond--near { --x: 11.5rem; --y: 80%; --w: 7.5rem; --turn: -28deg; --drift: 4rem; }
+  }
 
-    .detail__support {
-      font-size: var(--text-base);
-      color: var(--color-text-muted);
-    }
-
-    .detail__list {
-      margin-top: var(--space-2);
-    }
-
-    .detail__label {
-      margin-bottom: var(--space-3);
-    }
-
-    .detail__includes li {
-      padding-block: 0.55rem;
-    }
-
-    .detail__separate li {
-      padding-block: 0.4rem;
-    }
-
-    .detail__body :global(.detail__cta) {
-      margin-top: var(--space-4);
+  /* With reduced motion, or no scroll timelines, the forest stands still. */
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .detail__frond {
+        /* Longhands: the build folds a timeline into the `animation` shorthand,
+           which browsers then drop. */
+        animation-name: service-drift;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: --service;
+      }
     }
   }
 
-  /* Tablet and up: the words on one side and the plate on the other, in turn. */
-  @media (min-width: 701px) {
-    .detail__layout {
-      grid-template: 'head plate' auto 'body plate' 1fr / minmax(0, 1.15fr) minmax(0, 0.85fr);
-      column-gap: clamp(3rem, 7vw, 7rem);
-    }
-
-    .detail--flip .detail__layout {
-      grid-template: 'plate head' auto 'plate body' 1fr / minmax(0, 0.85fr) minmax(0, 1.15fr);
-    }
-
-    .detail__head {
-      grid-area: head;
-    }
-
-    .detail__body {
-      grid-area: body;
-    }
-
-    /* The margin holds the outer frame line inside the column. */
-    .detail__mount {
-      grid-area: plate;
-      align-self: center;
-      margin: calc(0.5rem + 1px);
-      box-shadow: 0 0 0 0.5rem var(--color-bg), 0 0 0 calc(0.5rem + 1px) var(--color-rule);
-    }
+  @keyframes service-drift {
+    from { translate: 0 var(--drift); }
+    to { translate: 0 calc(var(--drift) * -1); }
   }
 </style>
