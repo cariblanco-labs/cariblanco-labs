@@ -1,11 +1,10 @@
 ---
 /**
- * How we work, in four steps, top to bottom, on one thin stem. The site's
- * cariblanco does each one: it looks closely at the business, sketches the
- * proposal, gets out its toolbox, and tends what grows. It moves for a few
- * seconds when a step comes into view, or is pointed at. On wide screens the
- * title stays beside the steps as they pass. The closing band after it has
- * the call to action.
+ * How we work, in four steps down a path through the forest. Foliage at
+ * three depths drifts past as the page scrolls: pale and slow far away,
+ * dark and quick up close. The site's cariblanco does each step, and moves
+ * for a few seconds when the step comes into view, or is pointed at. The
+ * closing band after it has the call to action.
  */
 import Plate from '@/components/ui/Plate.astro';
 import { body, headAt, limb } from '@/components/visuals/cariblanco-parts';
@@ -42,22 +41,48 @@ const shapes = [
 ];
 /** Where its eyes go at each step: ahead, to the sheet, to the wrench, to the plant. */
 const looks = ['0.5px 0.5px', '-1px 1.6px', '1.8px -0.6px', '1.8px 0.6px'];
+/** A palm frond, growing up from (0, 0): leaflets in pairs along a bent rib. */
+const frond = Array.from({ length: 13 }, (_, i) => {
+  const at = (i + 1) / 13;
+  const [x, y] = [46 * at * at, -190 * at];
+  const length = 30 + 62 * Math.sin(Math.PI * (0.2 + 0.72 * at));
+  return [-1, 1].map((side) => {
+    const turn = 0.45 * at + side * (1.25 - 0.75 * at);
+    const point = (reach: number, off: number) =>
+      `${Math.round(x + Math.sin(turn) * reach + Math.cos(turn) * off)} ${Math.round(y - Math.cos(turn) * reach + Math.sin(turn) * off)}`;
+    return `M${point(0, 0)}Q${point(length * 0.45, -9)} ${point(length, 0)}Q${point(length * 0.45, 7)} ${point(0, 0)}`;
+  }).join('');
+}).join('');
+/** Fronds at each depth, far to near. */
+const depths = { far: 3, mid: 3, near: 3 };
 ---
 
 <section class="section home-process" aria-labelledby="home-process-title">
+  <svg width="0" height="0" class="home-process__defs" aria-hidden="true" focusable="false">
+    <path id="how-frond" d={`M0 0Q4-110 46-190${frond}`} />
+  </svg>
+  {Object.entries(depths).map(([depth, count]) => (
+    <div class={`home-process__depth home-process__depth--${depth}`} aria-hidden="true">
+      {Array.from({ length: count }, () => (
+        <svg viewBox="-90 -210 220 212" focusable="false"><use href="#how-frond" /></svg>
+      ))}
+    </div>
+  ))}
+
   <div class="container home-process__grid">
     <header class="home-process__head">
       <Plate label={t.homeProcess.label} />
       <h2 id="home-process-title">{t.homeProcess.title}</h2>
-      <p>{t.homeProcess.intro}</p>
     </header>
 
     <ol class="home-process__steps" role="list">
       {t.homeProcess.steps.map((step, index) => (
-        <li class="home-process__step reveal reveal--still" style={`--look:${looks[index]}`}>
+        <li class="home-process__step" style={`--look:${looks[index]}`}>
           <svg class="home-process__shape" viewBox="0 0 96 96" fill="none" aria-hidden="true" focusable="false" set:html={shapes[index]} />
-          <h3>{step.title}</h3>
-          <p>{step.text}</p>
+          <div>
+            <h3>{step.title}</h3>
+            <p>{step.text}</p>
+          </div>
         </li>
       ))}
     </ol>
@@ -90,11 +115,64 @@ const looks = ['0.5px 0.5px', '-1px 1.6px', '1.8px -0.6px', '1.8px 0.6px'];
 
 <style>
   .home-process {
+    position: relative;
+    isolation: isolate;
+    overflow: clip;
     border-block: 1px solid var(--color-rule);
     background: var(--color-surface);
+    view-timeline: --how block;
   }
 
-  /* Two halves: the title, and the steps going by. */
+  .home-process__defs {
+    position: absolute;
+  }
+
+  /* The forest, behind the steps. Each frond stands at --x, --y, as wide as
+     --w, turned by --turn. */
+  .home-process__depth {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+  }
+
+  .home-process__depth svg {
+    position: absolute;
+    left: var(--x);
+    top: var(--y);
+    width: var(--w);
+    overflow: visible;
+    rotate: var(--turn);
+    transform-origin: 41% 99%;
+    fill: currentColor;
+  }
+
+  .home-process__depth--far {
+    --drift: -11rem;
+    color: #ebefdf; /* between the paper and the mist */
+  }
+
+  .home-process__depth--mid {
+    --drift: 5rem;
+    color: var(--color-lichen-200);
+  }
+
+  .home-process__depth--near {
+    --drift: 17rem;
+    color: var(--color-moss-800);
+  }
+
+  .home-process__depth--far svg:nth-child(1) { --x: 26%; --y: 2%; --w: 34rem; --turn: 24deg; }
+  .home-process__depth--far svg:nth-child(2) { --x: -8%; --y: 38%; --w: 40rem; --turn: 38deg; }
+  .home-process__depth--far svg:nth-child(3) { --x: 66%; --y: 58%; --w: 38rem; --turn: -30deg; }
+  .home-process__depth--mid svg:nth-child(1) { --x: 91%; --y: 10%; --w: 17rem; --turn: -62deg; }
+  .home-process__depth--mid svg:nth-child(2) { --x: -7%; --y: 60%; --w: 24rem; --turn: 52deg; }
+  .home-process__depth--mid svg:nth-child(3) { --x: 92%; --y: 74%; --w: 18rem; --turn: -48deg; }
+  .home-process__depth--near svg:nth-child(1) { --x: -6%; --y: 78%; --w: 22rem; --turn: 30deg; }
+  .home-process__depth--near svg:nth-child(2) { --x: 7%; --y: 90%; --w: 17rem; --turn: 8deg; }
+  .home-process__depth--near svg:nth-child(3) { --x: 96%; --y: 44%; --w: 15rem; --turn: -58deg; }
+
+  /* The title, and the steps going by. */
   .home-process__grid {
     display: grid;
     grid-template-columns: repeat(12, minmax(0, 1fr));
@@ -103,61 +181,39 @@ const looks = ['0.5px 0.5px', '-1px 1.6px', '1.8px -0.6px', '1.8px 0.6px'];
   }
 
   .home-process__head {
-    position: sticky;
-    top: calc(var(--header-height) + var(--space-7));
-    grid-column: 1 / 7;
-    display: grid;
-    gap: var(--space-4);
+    grid-column: 1 / 6;
   }
 
   .home-process__head :global(.plate) {
-    margin-bottom: var(--space-2);
+    margin-bottom: var(--space-5);
   }
 
   .home-process__head h2 {
-    max-width: 14ch;
+    max-width: 11ch;
     font-size: clamp(2rem, 4.8vw, 4.5rem);
     line-height: var(--leading-tight);
   }
 
-  .home-process__head > p:last-child {
-    max-width: 34ch;
-    color: var(--color-text-soft);
-    font-size: var(--text-md);
-    line-height: var(--leading-lead);
-  }
-
   .home-process__steps {
-    grid-column: 7 / -1;
+    grid-column: 6 / 12;
+    display: grid;
+    gap: clamp(4rem, 8vw, 7rem);
   }
 
+  /* The path bends: every other step stands further in. */
   .home-process__step {
-    --shape: clamp(6rem, 11vw, 9.5rem);
-    --gap: clamp(3rem, 4.7vw, 4rem);
-    position: relative;
+    --shape: clamp(8rem, 14vw, 12rem);
     display: grid;
-    grid-template: 1fr auto auto 1fr / var(--shape) minmax(0, 1fr);
+    grid-template-columns: var(--shape) minmax(0, 1fr);
+    align-items: center;
     column-gap: var(--space-6);
   }
 
-  .home-process__step:not(:last-child) {
-    padding-bottom: var(--gap);
-  }
-
-  /* The stem, from one shape to the next. */
-  .home-process__step:not(:last-child)::before {
-    content: '';
-    position: absolute;
-    top: calc(var(--shape) + var(--space-3));
-    bottom: var(--space-3);
-    left: calc(var(--shape) / 2);
-    width: 1px;
-    background: var(--color-fern-400);
-    transform-origin: top;
+  .home-process__step:nth-child(even) {
+    margin-left: clamp(0rem, 6vw, 5rem);
   }
 
   .home-process__shape {
-    grid-row: 1 / -1;
     width: var(--shape);
     height: var(--shape);
     overflow: visible;
@@ -171,29 +227,28 @@ const looks = ['0.5px 0.5px', '-1px 1.6px', '1.8px -0.6px', '1.8px 0.6px'];
   }
 
   .home-process__step h3 {
-    grid-row: 2;
     margin-bottom: var(--space-2);
-    font-size: var(--text-xl);
-    line-height: 1.2;
+    font-size: var(--text-2xl);
+    line-height: var(--leading-snug);
   }
 
-  .home-process__step > p {
-    grid-row: 3;
-    max-width: 34ch;
+  .home-process__step p {
     color: var(--color-text-soft);
     font-size: var(--text-md);
     line-height: var(--leading-lead);
-    text-wrap: balance;
   }
 
   @media (prefers-reduced-motion: no-preference) {
-    .reveal--wait::before {
-      scale: 1 0;
-    }
-
-    .reveal--wait.is-in::before {
-      scale: 1;
-      transition: scale 1.2s var(--ease-out);
+    /* Where scroll timelines are missing, the forest stands still. */
+    @supports (animation-timeline: view()) {
+      .home-process__depth {
+        /* Longhands: the build folds a timeline into the `animation` shorthand,
+           which browsers then drop. */
+        animation-name: how-drift;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: --how;
+      }
     }
 
     /* As with every cariblanco, each move starts and ends at rest, within
@@ -238,6 +293,11 @@ const looks = ['0.5px 0.5px', '-1px 1.6px', '1.8px -0.6px', '1.8px 0.6px'];
       transform-origin: 50% 100%;
       animation: how-leaf 2.6s var(--ease-out) calc(0.3s + var(--i) * 0.45s);
     }
+  }
+
+  @keyframes how-drift {
+    from { transform: translateY(var(--drift)); }
+    to { transform: translateY(calc(var(--drift) * -1)); }
   }
 
   @keyframes how-look {
@@ -286,42 +346,65 @@ const looks = ['0.5px 0.5px', '-1px 1.6px', '1.8px -0.6px', '1.8px 0.6px'];
     65% { scale: 1.08; }
   }
 
-  /* Tablets: the steps get the wider side, for their text. */
   @media (max-width: 900px) {
-    .home-process__head {
-      grid-column: 1 / 6;
-    }
+    /* The words reach further right here, so the dark frond stands further out. */
+    .home-process__depth--near svg:nth-child(3) { --x: 101%; --w: 9rem; }
 
     .home-process__steps {
       grid-column: 6 / -1;
     }
 
     .home-process__step {
+      --shape: 7rem;
       column-gap: var(--space-5);
+    }
+
+    .home-process__step:nth-child(even) {
+      margin-left: 0;
     }
   }
 
   @media (max-width: 700px) {
+    /* On phones the darker fronds keep to the edges, clear of the words. */
+    .home-process__depth--far { --drift: -7rem; }
+    .home-process__depth--mid { --drift: 3rem; }
+    .home-process__depth--near { --drift: 8rem; }
+    .home-process__depth--far svg:nth-child(n) { --w: 20rem; }
+    .home-process__depth--mid svg:nth-child(1) { --x: 86%; --y: 5%; --w: 11rem; --turn: -52deg; }
+    .home-process__depth--mid svg:nth-child(2) { --x: -36%; --y: 52%; --w: 11rem; --turn: 38deg; }
+    .home-process__depth--mid svg:nth-child(3) { --x: 88%; --y: 74%; --w: 11rem; --turn: -34deg; }
+    .home-process__depth--near svg:nth-child(1) { --x: 95%; --y: 30%; --w: 9rem; --turn: -24deg; }
+    .home-process__depth--near svg:nth-child(2) { display: none; }
+    .home-process__depth--near svg:nth-child(3) { --x: 98%; --y: 62%; --w: 9rem; --turn: -30deg; }
+
     .home-process__grid {
       display: block;
     }
 
-    .home-process__head {
-      position: static;
-    }
-
     .home-process__head h2 {
-      max-width: 22ch;
-      font-size: var(--text-3xl);
+      font-size: clamp(2.5rem, 12vw, 3.25rem);
     }
 
     .home-process__steps {
-      margin-top: var(--space-7);
+      margin-top: var(--space-8);
     }
 
+    /* The path crosses from side to side. */
     .home-process__step {
-      --shape: clamp(3.75rem, 20vw, 6rem);
+      --shape: clamp(6.5rem, 34vw, 9rem);
       column-gap: var(--space-4);
+    }
+
+    .home-process__step:nth-child(even) {
+      grid-template-columns: minmax(0, 1fr) var(--shape);
+    }
+
+    .home-process__step:nth-child(even) .home-process__shape {
+      order: 1;
+    }
+
+    .home-process__step h3 {
+      font-size: var(--text-xl);
     }
   }
 </style>
