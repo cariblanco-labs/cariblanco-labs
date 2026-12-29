@@ -461,16 +461,51 @@ const months = Array.from({ length: 12 }, (_, i) => {
     color: var(--color-dark-text-muted);
   }
 
-  /* Desktop: the promise's words share the panels' left edge, and its points
-     take three even columns, as far apart as the services below. */
+  /* Desktop: the lime band stands at the right, as tall as the card, with the
+     points stacked in it. The promise's words share the panels' left edge, and
+     the cariblanco hangs between the two, where the drape is lowest. */
   @media (min-width: 901px) {
     .offer__promise {
       --promise-inset: var(--panel-inset);
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    }
+
+    .offer__canopy {
+      z-index: 1;
+    }
+
+    .offer__canopy :global(.offer__monkey) {
+      top: calc(3.7cqw - var(--hang-w) * 0.1);
+      left: calc(50.5% - var(--hang-w) * 0.52);
+    }
+
+    /* The middle leaf would stick out over its head. */
+    .offer__canopy :global(.vine__leaf[style='--i:7']) {
+      display: none;
+    }
+
+    .offer__promise-body {
+      width: auto;
     }
 
     .offer__points {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      column-gap: var(--col-gap);
+      grid-template-columns: minmax(0, 1fr);
+      align-content: center;
+      gap: var(--space-6);
+      padding: calc(3.2cqw + var(--space-7)) var(--space-6) var(--space-7) clamp(1.75rem, 3.5cqw, 2.75rem);
+    }
+
+    .offer__points li {
+      align-items: center;
+      max-width: none;
+    }
+
+    /* The ruler fills its box corner to corner: drawn smaller, it weighs the
+       same as the other two. */
+    .offer__points li:first-child svg {
+      scale: 0.88;
+      stroke-width: 1.7;
     }
   }
 
