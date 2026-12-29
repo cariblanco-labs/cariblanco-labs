@@ -14,7 +14,7 @@ import { join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const DIST = fileURLToPath(new URL('../dist/', import.meta.url));
-/** Uncompressed HTML per page. The home page is the largest, at ~90 KB. */
+/** Uncompressed HTML per page. The home page is the largest, at ~110 KB: it carries every service drawing. */
 const HTML_BUDGET_BYTES = 120 * 1024;
 const LOCALES = ['es', 'en'];
 

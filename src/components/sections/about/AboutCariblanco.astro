@@ -118,9 +118,6 @@ const copy = t.about.cariblanco;
     color: var(--color-dark-accent);
   }
 
-  .trait__stage :global(.trait__monkey) {
-  }
-
   /* Seated on the ground line: the seat is 116 of 150 down the box, so
      the box (and the hanging tail) drops below it. */
   .trait__stage :global(.trait__monkey--sit) {
@@ -200,16 +197,34 @@ const copy = t.about.cariblanco;
       margin-bottom: var(--space-7);
     }
 
+    /* One scene: two seated on the same ground, the troop on its vine under
+       them. */
     .story-cariblanco__traits {
-      grid-template-columns: minmax(0, 1fr);
-      gap: var(--space-7);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-6) 0;
+    }
+
+    .trait:last-child {
+      grid-column: 1 / -1;
     }
 
     .trait__stage {
       justify-content: flex-start;
-      height: 8.75rem;
       padding-inline: 0;
     }
 
+    .trait:last-child .trait__stage {
+      height: 7.25rem;
+      margin-bottom: 0;
+      border-bottom: 0;
+    }
+
+    .trait__troop {
+      width: 100%;
+    }
+
+    .trait__text {
+      padding-right: var(--space-4);
+    }
   }
 </style>

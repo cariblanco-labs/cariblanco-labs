@@ -67,7 +67,7 @@ export const es = {
         'Páginas web con perfil de Google, tarjetas de lealtad en Apple o Google Wallet, sistema de reservas con recordatorios, e-commerce con tarjeta y SINPE Móvil, y marketing con videos cortos y reseñas. Para empresas y organizaciones en Costa Rica.',
       eyebrow: 'Servicios',
       heading: 'Lo que construimos, conectamos y cuidamos.',
-      lede: 'Servicios que se contratan solos o juntos. Para empresas, negocios y organizaciones; cada trabajo empieza con una conversación y un alcance por escrito.',
+      lede: 'Solos o juntos. Cada trabajo empieza con una conversación y un alcance por escrito.',
     },
     nosotros: {
       title: 'Sobre Cariblanco Labs',
@@ -75,7 +75,7 @@ export const es = {
         'Cariblanco Labs es una consultora boutique nativa en IA, con sede en Costa Rica. Un servicio premium para empresas y organizaciones.',
       eyebrow: 'Nosotros',
       heading: 'Cuidamos el sitio de su negocio.',
-      lede: 'Una consultora boutique nativa en IA, con sede en Costa Rica. Un servicio premium para empresas y organizaciones.',
+      lede: 'Una consultora boutique nativa en IA, con sede en Costa Rica.',
       closeTitle: 'Conversemos sobre su negocio.',
     },
     contacto: {
@@ -101,7 +101,7 @@ export const es = {
     /** One sentence in two parts: `titleEm` is the accent, on its own line. */
     title: 'Transformamos su negocio para una nueva era de',
     titleEm: 'inteligencia artificial',
-    lede: 'Somos una consultora nativa en IA con sede en Costa Rica. Brindamos un servicio premium y cercano para que su negocio crezca.',
+    lede: 'Consultora nativa en IA, en Costa Rica. Un servicio premium y cercano para que su negocio crezca.',
     /** The extra root in the hero diagram: SEO and GEO, part of every website. Short: it shares the diagram with the service names. */
     rootGeo: 'SEO para IA',
     startConversation: 'Conversemos',
@@ -110,25 +110,23 @@ export const es = {
   grandSlam: {
     eyebrow: 'Negocio en piloto automático',
     title: 'Que lo encuentren, le reserven y lo vuelvan a elegir.',
-    text: 'Un solo equipo para su sitio, sus reseñas, sus reservas y sus clientes frecuentes.',
-    promiseLabel: 'La oferta',
+    text: 'Un solo equipo para todo eso.',
     /** One sentence: `promiseEm` ends it, in the accent colour. */
-    promise: 'Nos encargamos de que su negocio prospere en la era de la inteligencia artificial, con soluciones integrales que le atraen',
+    promise: 'Soluciones integrales, con inteligencia artificial, que le atraen',
     promiseEm: 'más clientes.',
-    packageLabel: 'Cómo se arma su plan',
-    packageTitle: 'Un plan base. Módulos según lo que necesite su negocio.',
+    packageTitle: 'Un plan base. Sume\u00a0lo\u00a0que\u00a0necesite.',
     coreLabel: 'Plan base',
     core: ['Sitio web', 'Etiqueta NFC de reseñas'],
-    modulesLabel: 'Módulos que se suman',
-    modules: [
-      { name: 'Tarjeta de fidelidad', text: 'Sellos o puntos en Apple o Google Wallet. Para cafeterías, gimnasios y comercios.' },
-      { name: 'Reservas y citas', text: 'Agenda en línea y recordatorio automático el día antes. Para clínicas, hoteles y restaurantes.' },
-      { name: 'Tienda en línea y pagos', text: 'Catálogo y cobro con tarjeta o SINPE Móvil. Para comercios y tiendas.' },
-      { name: 'Videos de marketing', text: 'Videos cortos cada mes para sus redes. Para restaurantes, hoteles y gimnasios.' },
-    ],
+    /** One short line each: their names come from `services.items`, their drawings from `ServiceSketch`. */
+    modules: {
+      lealtad: 'Sellos o puntos en Apple o Google Wallet.',
+      reservas: 'Agenda en línea y recordatorio el día antes.',
+      tienda: 'Catálogo y cobro con tarjeta o SINPE Móvil.',
+      marketing: 'Videos cortos cada mes para sus redes.',
+    },
     setupLabel: 'Puesta en marcha',
     setupTitle: 'Configuración inicial y cuidado mensual.',
-    setupText: 'Una sola estructura: una configuración inicial y luego un plan mensual que incluye el alojamiento y el mantenimiento.',
+    setupText: 'El plan mensual incluye el alojamiento y el mantenimiento.',
   },
   positioning: {
     eyebrow: 'El punto de partida',
@@ -179,27 +177,25 @@ export const es = {
   homeProcess: {
     label: 'Cómo trabajamos',
     title: 'De entender su negocio a mejorarlo cada mes.',
-    intro: 'Combinamos criterio humano con herramientas de inteligencia artificial para trabajar con agilidad y cercanía.',
+    intro: 'Criterio humano, con herramientas de inteligencia artificial.',
     steps: [
       {
         title: 'Conocemos su negocio',
-        text: 'Una llamada corta para entender a sus clientes, su oferta y su competencia.',
+        text: 'Una llamada corta sobre sus clientes y su oferta.',
       },
       {
         title: 'Diseñamos con IA',
-        text: 'Preparamos propuestas de marca y textos en días, no semanas, y los afinamos con usted.',
+        text: 'Propuestas de marca y textos en días, no semanas.',
       },
       {
         title: 'Publicamos',
-        text: 'Su sitio sale en línea con dominio, formulario y WhatsApp conectados.',
+        text: 'Su sitio sale en línea, con todo conectado.',
       },
       {
         title: 'Mejoramos cada mes',
-        text: 'Hacemos ajustes, agregamos secciones y actualizamos contenido mientras siga suscrito.',
+        text: 'Ajustes y contenido al día mientras siga suscrito.',
       },
     ],
-    closing: 'Usted nos cuenta qué necesita; nosotros preparamos el camino.',
-    cta: 'Cuéntenos de su negocio',
   },
   cta: {
     eyebrow: 'Empecemos',
@@ -209,7 +205,7 @@ export const es = {
     writeWhatsApp: 'Escríbanos por WhatsApp',
   },
   services: {
-    talk: 'Conversemos sobre este servicio',
+    talk: 'Conversemos',
     includesLabel: 'Incluye',
     separateLabel: 'Se paga aparte, a su nombre',
     faqLabel: 'Preguntas frecuentes',
@@ -217,7 +213,7 @@ export const es = {
     faq: [
       {
         q: '¿Qué es SEO y GEO?',
-        a: 'SEO es lo que hace que su negocio aparezca cuando alguien lo busca en Google. GEO (Generative Engine Optimization) es lo mismo para la inteligencia artificial: que cuando alguien le pide a ChatGPT, Gemini o a un agente de IA un negocio como el suyo, la IA lo conozca y tenga con qué recomendarlo. Ambos vienen con su sitio: texto claro, datos estructurados, su perfil de Google al día y reseñas reales.',
+        a: 'SEO hace que su negocio aparezca en Google. GEO (Generative Engine Optimization) hace lo mismo con la inteligencia artificial: que ChatGPT o Gemini lo conozcan y tengan con qué recomendarlo. Ambos vienen con su sitio.',
       },
       {
         q: '¿Cuánto cuesta?',
@@ -243,74 +239,69 @@ export const es = {
     items: {
       sitio: {
         name: 'Páginas web',
-        summary: 'Un sitio claro en el celular y su negocio en Google Maps, con horario y contacto al día.',
+        summary: 'Un sitio claro en el celular y su negocio al día en Google Maps.',
         purpose: 'Que lo encuentren y le escriban.',
-        support:
-          'Para empresas, negocios y organizaciones cuyos servicios y horario viven en mensajes o en un perfil suelto. Quien lo busca en Google o en el mapa no llega a una página al día.',
+        support: 'Para empresas, negocios y organizaciones.',
         includes: [
-          'Diseño y construcción para celular y computadora',
-          'Perfil de Google Business verificado: horario, fotos, servicios y ubicación',
-          'Botón y formulario que llegan a su WhatsApp o a su correo',
-          'SEO y GEO: que su negocio aparezca en Google y que asistentes de IA como ChatGPT o Gemini lo entiendan y puedan recomendarlo',
+          'Diseño para celular y computadora',
+          'Perfil de Google Business verificado',
+          'Botón y formulario a su WhatsApp o correo',
+          'SEO y GEO: visible en Google y para la IA',
         ],
-        separate: ['El dominio .cr o .com, registrado a su nombre'],
+        separate: ['El dominio .cr o .com'],
       },
       lealtad: {
         name: 'Tarjetas de lealtad',
-        summary: 'Una tarjeta digital con su marca, en Apple Wallet o Google Wallet, que su cliente lleva en el celular.',
+        summary: 'Una tarjeta digital con su marca, en el celular de su cliente.',
         purpose: 'Que sus clientes vuelvan.',
-        support:
-          'Para cafeterías, restaurantes, gimnasios y comercios que hoy sellan una tarjeta de cartón, o que no tienen cómo premiar a quien regresa.',
+        support: 'Para cafeterías, restaurantes, gimnasios y comercios.',
         includes: [
           'Diseño de la tarjeta con su marca',
           'Lista para Apple Wallet y Google Wallet',
-          'Un código o un enlace para guardarla en el celular',
-          'Las reglas que usted defina: sellos, visitas o puntos',
+          'Un código o enlace para guardarla',
+          'Sus reglas: sellos, visitas o puntos',
         ],
         separate: [],
       },
       reservas: {
         name: 'Sistema de reservas',
-        summary: 'Su cliente reserva en línea, la cita entra a su calendario y el recordatorio sale solo el día antes.',
+        summary: 'Su cliente reserva en línea y la cita entra a su calendario.',
         purpose: 'Que le reserven sin esperar respuesta.',
-        support:
-          'Para clínicas, restaurantes, hoteles y servicios que hoy apartan citas por mensaje o por teléfono, y las anotan a mano.',
+        support: 'Para clínicas, restaurantes, hoteles y servicios.',
         includes: [
           'Agenda en línea con sus horarios y servicios',
-          'Un enlace para reservar desde su sitio, su WhatsApp o sus redes',
-          'Cada reserva en su calendario, como Google Calendar',
+          'Un enlace para su sitio, WhatsApp y redes',
+          'Conexión con su calendario, como Google Calendar',
           'Recordatorio automático el día antes',
         ],
-        separate: ['Los cargos por mensaje de WhatsApp, si los recordatorios salen por ahí'],
+        separate: ['Los cargos por mensaje de WhatsApp, si lo usa'],
       },
       tienda: {
         name: 'E-commerce',
         summary: 'Para vender en línea y cobrar con tarjeta o SINPE Móvil.',
         purpose: 'Que le puedan pagar sin pasar por el chat.',
-        support:
-          'Para negocios que hoy cobran por SINPE Móvil y confirman con una captura de pantalla, o que llevan pedidos o inventario a mano.',
+        support: 'Para comercios que cobran o llevan pedidos a mano.',
         includes: [
           'Tienda en línea o catálogo',
-          'Cobro con tarjeta y SINPE Móvil, en colones o dólares',
-          'Pedidos que le llegan ordenados',
-          'SEO técnico: velocidad y datos estructurados',
+          'Cobro en colones o dólares',
+          'Pedidos ordenados',
+          'SEO técnico y velocidad',
         ],
         separate: [
-          'La comisión de la pasarela de pago en cada venta',
-          'El plan de la plataforma, si la tienda va en Shopify',
-          'Fotos o video nuevos, si no tiene material',
+          'La comisión de la pasarela en cada venta',
+          'El plan de Shopify, si la tienda va ahí',
+          'Fotos o video nuevos, si hacen falta',
         ],
       },
       marketing: {
         name: 'Marketing',
         summary: 'Videos cortos cada mes y una forma fácil de pedir reseñas en Google.',
         purpose: 'Que lo vean y lo recomienden.',
-        support:
-          'Para negocios a los que les falta contenido para redes, o que pierden reseñas por falta de seguimiento.',
+        support: 'Para negocios sin tiempo para sus redes ni sus reseñas.',
         includes: [
-          'Videos cortos de marketing cada mes',
-          'Etiqueta NFC para pedir una reseña de Google',
-          'Perfil de Google al día: horario, fotos y servicios',
+          'Videos cortos para sus redes',
+          'Etiqueta NFC para pedir reseñas',
+          'Perfil de Google al día',
         ],
         separate: [],
       },
@@ -322,23 +313,23 @@ export const es = {
     and: 'y',
     statement: 'Conversamos, dejamos el alcance por escrito y usted ve avances reales.',
     statementMore:
-      'Preferimos pocas herramientas, bien conectadas, hechas para durar y para quien las usa cada día.',
+      'Pocas herramientas, bien conectadas y hechas para durar.',
     cariblanco: {
       label: 'El nombre',
       title: '¿Por qué cariblanco?',
-      text: 'El cariblanco es de aquí: anda de rama en rama por los bosques de Costa Rica. Tres cosas suyas son como trabajamos.',
+      text: 'Es de aquí, de los bosques de Costa Rica, y trabajamos como él.',
       traits: [
         {
           title: 'Curioso',
-          text: 'Preguntamos hasta entender cómo funciona su negocio hoy, antes de proponer algo.',
+          text: 'Preguntamos hasta entender su negocio.',
         },
         {
           title: 'Usa herramientas',
-          text: 'Escogemos la herramienta justa para cada trabajo.',
+          text: 'La justa para cada trabajo.',
         },
         {
           title: 'Anda en tropa',
-          text: 'Trabajamos de cerca con usted y su equipo, no por encargo y a distancia.',
+          text: 'Trabajamos de cerca con usted y su equipo.',
         },
       ],
     },
@@ -351,11 +342,11 @@ export const es = {
       },
       {
         title: 'Cuidado mensual',
-        text: 'Su plan incluye el alojamiento y el mantenimiento del sitio, mes a mes.',
+        text: 'Alojamiento y mantenimiento incluidos, mes a mes.',
       },
       {
         title: 'Marketing concreto',
-        text: 'Videos cortos cada mes y una forma fácil de pedir reseñas en Google. No trabajamos con influencers.',
+        text: 'Videos cortos y reseñas en Google. Sin influencers.',
       },
     ],
   },
