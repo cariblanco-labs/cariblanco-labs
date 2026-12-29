@@ -107,6 +107,10 @@ export const es = {
     startConversation: 'Conversemos',
     writeWhatsApp: 'Conversemos',
   },
+  clients: {
+    title: 'Confían en nosotros',
+    pause: 'Pausar el movimiento de los logos',
+  },
   grandSlam: {
     eyebrow: 'Negocio en piloto automático',
     title: 'Que lo encuentren, le reserven y lo vuelvan a elegir.',

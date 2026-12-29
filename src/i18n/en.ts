@@ -106,6 +106,10 @@ export const en = {
     startConversation: "Let's talk",
     writeWhatsApp: "Let's talk",
   },
+  clients: {
+    title: 'Trusted by',
+    pause: 'Pause the moving logos',
+  },
   grandSlam: {
     eyebrow: 'Business on autopilot',
     title: 'Get found, booked and chosen again.',
