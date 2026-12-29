@@ -1,6 +1,6 @@
 import { defaultLocale, isLocale, type Locale } from './locales';
 import { localeFromCookieHeader } from './cookie';
-import { localeRedirect } from './paths';
+import { isRoot, localeRedirect } from './paths';
 
 export interface LocaleNavDecision {
   readonly status: 301 | 302;
@@ -24,6 +24,7 @@ export function applyLocaleNav(
   const locale = target.match(/^\/(es|en)(?=\/|$)/)?.[1];
   if (!isLocale(locale)) return null;
 
-  const status = pathname === '/' || pathname === '' ? 302 : 301;
+  // The root stays temporary: its target depends on the visitor's cookie.
+  const status = isRoot(pathname) ? 302 : 301;
   return { status, location: `${target}${search}`, locale };
 }

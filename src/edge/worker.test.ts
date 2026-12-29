@@ -16,8 +16,8 @@ function assets(): AssetEnv & { served: string[] } {
   };
 }
 
-const get = (path: string, cookie?: string): Request =>
-  new Request(`https://cariblancolabs.com${path}`, cookie ? { headers: { cookie } } : {});
+const get = (path: string, cookie?: string, origin = 'https://cariblancolabs.com'): Request =>
+  new Request(`${origin}${path}`, cookie ? { headers: { cookie } } : {});
 
 describe('edge worker', () => {
   it('sends / to Spanish by default, without caching', async () => {
@@ -47,6 +47,30 @@ describe('edge worker', () => {
     assert.equal(response.status, 200);
     assert.equal(response.headers.get('set-cookie'), null);
     assert.deepEqual(env.served, ['/en/services/']);
+  });
+
+  it('sends /index.html straight to the language home', async () => {
+    const response = await worker.fetch(get('/index.html'), assets());
+    assert.equal(response.status, 302);
+    assert.equal(response.headers.get('location'), '/es/');
+  });
+
+  it('upgrades production HTTP to HTTPS in the same hop as any other redirect', async () => {
+    const http = 'http://cariblancolabs.com';
+    const page = await worker.fetch(get('/es/contacto/?a=1', undefined, http), assets());
+    assert.equal(page.status, 301);
+    assert.equal(page.headers.get('location'), 'https://cariblancolabs.com/es/contacto/?a=1');
+
+    const root = await worker.fetch(get('/', 'fw_locale=en', http), assets());
+    assert.equal(root.status, 302);
+    assert.equal(root.headers.get('location'), 'https://cariblancolabs.com/en/');
+  });
+
+  it('leaves HTTP alone on other hosts (local development)', async () => {
+    const env = assets();
+    const response = await worker.fetch(get('/es/', undefined, 'http://localhost:8787'), env);
+    assert.equal(response.status, 200);
+    assert.deepEqual(env.served, ['/es/']);
   });
 
   it('passes unknown paths to the assets (which serve the 404 page)', async () => {

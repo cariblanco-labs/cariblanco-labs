@@ -22,7 +22,7 @@ interface Props {
   title: string;
   /** Meta description written for this page's actual content. */
   description: string;
-  /** Emit the business structured data. Only the home page should do this. */
+  /** Emit the business structured data. For the home page and the about page, which names the founders. */
   withBusinessSchema?: boolean;
   /** Additional JSON-LD graphs (e.g. breadcrumbs on inner pages). */
   extraJsonLd?: Record<string, unknown>[];

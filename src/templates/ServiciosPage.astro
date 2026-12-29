@@ -9,7 +9,7 @@ import ServiceDetails from '@/components/sections/ServiceDetails.astro';
 import ServiceFaq from '@/components/sections/ServiceFaq.astro';
 import PageHeader from '@/components/ui/PageHeader.astro';
 import { getServices } from '@/data/services';
-import { breadcrumbJsonLd, servicesJsonLd } from '@/data/structured-data';
+import { breadcrumbJsonLd, faqJsonLd, servicesJsonLd } from '@/data/structured-data';
 import { routes, useI18n } from '@/i18n';
 
 if (!Astro.site) {
@@ -27,6 +27,7 @@ const services = getServices(locale);
   extraJsonLd={[
     breadcrumbJsonLd(Astro.site, [{ name: meta.eyebrow, path: path(routes.servicios) }], locale),
     servicesJsonLd(Astro.site, locale),
+    faqJsonLd(locale),
   ]}
 >
   <PageHeader eyebrow={meta.eyebrow} title={meta.heading} lede={meta.lede}>

@@ -22,6 +22,14 @@ export const routeSlugs: Record<PageKey, Record<Locale, string>> = {
   privacidad: { es: '/privacidad/', en: '/privacy/' },
 };
 
+/** Slugs of removed pages, and the page that covers their content now. */
+const retiredSlugs: Readonly<Record<string, RouteKey>> = {
+  '/automatizacion/': 'servicios',
+  '/automation/': 'servicios',
+  '/proceso/': 'home',
+  '/process/': 'home',
+};
+
 const LOCALE_PREFIX = /^\/(es|en)(?=\/|$)/;
 
 const slugToKey = new Map<string, PageKey>();
@@ -61,6 +69,11 @@ export function switchLocalePath(pathname: string, target: Locale): string {
   return localizePath(pathname, target);
 }
 
+/** `/`, by any of its names. */
+export function isRoot(pathname: string): boolean {
+  return pathname === '/' || pathname === '' || pathname === '/index.html';
+}
+
 /**
  * If this pathname should not be served as-is, the canonical path to send
  * the visitor to. `preferred` is used for `/` and unprefixed legacy URLs.
@@ -69,22 +82,20 @@ export function localeRedirect(pathname: string, preferred: Locale): string | nu
   const [path] = pathname.split('#');
   const current = path ?? '/';
 
-  if (current === '/' || current === '') {
+  if (isRoot(current)) {
     return `/${preferred}/`;
   }
 
-  const prefix = localeFromPathname(current);
-  if (prefix === null) {
-    const unprefixed = stripLocale(current);
-    if (pageKeyFromSlug(unprefixed) !== null) {
-      return localizePath(unprefixed, preferred);
-    }
-    return null;
-  }
+  const locale = localeFromPathname(current) ?? preferred;
+  const slug = stripLocale(current);
+  const retired = retiredSlugs[slug];
+  if (retired !== undefined) return localizePath(routes[retired], locale);
+  if (slug !== '/' && pageKeyFromSlug(slug) === null) return null;
 
-  const canonical = localizePath(current, prefix);
-  const normalized = current.endsWith('/') || current.includes('.') ? current : `${current}/`;
-  return normalized === canonical ? null : canonical;
+  // Also adds a missing trailing slash, so it is a 301 here rather than the
+  // temporary 307 the static assets would answer with.
+  const canonical = localizePath(slug, locale);
+  return current === canonical ? null : canonical;
 }
 
 /** Prefixed but wrong-language slugs, e.g. `/en/servicios/` → `/en/services/`. */
