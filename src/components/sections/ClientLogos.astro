@@ -1,0 +1,179 @@
+---
+/**
+ * Clients: their real logos, in one tone, passing slowly inside a tinted strip across the whole page.
+ * The files in `assets/images/clients/` are alpha masks made from each
+ * client's own logo; `--clients-tone` colours them. Only the first set is
+ * read aloud. It has a pause control because it does not stop by itself
+ * (WCAG 2.2.2); under reduced motion the logos simply sit in the bar.
+ */
+import { useI18n } from '@/i18n';
+
+const { t } = useI18n(Astro);
+
+const clients = [
+  { id: 'caccios', name: "Caccio's Signature" },
+  { id: 'garza', name: 'Garza Morena' },
+];
+/** The gap grows with the page, so five sets beyond the first fill any screen. */
+const SETS = 6;
+---
+
+<section class="clients" aria-labelledby="clients-title">
+  <div class="container clients__head">
+    <h2 id="clients-title">{t.clients.title}</h2>
+    <label class="clients__pause">
+      <input type="checkbox" class="sr-only" aria-label={t.clients.pause} />
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 6V18M15 6V18" /><path d="M8 5.5L18 12L8 18.5Z" /></svg>
+    </label>
+  </div>
+  <div class="clients__window">
+    <div class="clients__track" style={`--sets:${SETS}`}>
+      {Array.from({ length: SETS }, (_, set) => (
+        <ul role="list" aria-hidden={set > 0 ? 'true' : undefined}>
+          {clients.map(({ id, name }) => <li class={id}>{set === 0 && <span class="sr-only">{name}</span>}</li>)}
+        </ul>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .clients {
+    --clients-tone: #585a55; /* neutral gray: 5:1 on the strip */
+    --clients-scale: 0.84;
+    /* The section below brings its own top space. */
+    padding-top: var(--space-7);
+  }
+
+  .clients__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 2.75rem;
+    margin-bottom: var(--space-2);
+  }
+
+  .clients h2 {
+    font-size: var(--text-lg);
+  }
+
+  .clients__window {
+    overflow: hidden;
+    padding-block: var(--space-5);
+    background: var(--color-wash);
+    border-block: 1px solid var(--color-rule-strong);
+  }
+
+  .clients__track,
+  .clients ul {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-5);
+  }
+
+  .clients ul[aria-hidden] {
+    display: none;
+  }
+
+  /* Heights are set by eye, so the two carry the same weight. Widths are
+     whole pixels, so the loop has no seam. */
+  .clients li::before {
+    content: '';
+    display: block;
+    width: round(var(--h) * var(--clients-scale) * var(--ratio), 1px);
+    height: calc(var(--h) * var(--clients-scale));
+    background: var(--clients-tone);
+    mask: var(--logo) center / contain no-repeat;
+  }
+
+  .caccios {
+    --logo: url('../../assets/images/clients/caccios.webp');
+    --ratio: 492 / 210;
+    --h: 3.5rem;
+  }
+
+  .garza {
+    --logo: url('../../assets/images/clients/garza-morena.webp');
+    --ratio: 343 / 312;
+    --h: 5.5rem;
+  }
+
+  .clients__pause {
+    display: none;
+    flex: none;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    margin-right: -0.8rem; /* the icon, not its target, meets the margin */
+    border-radius: var(--radius-pill);
+    color: var(--clients-tone);
+    cursor: pointer;
+  }
+
+  .clients__pause:hover {
+    background: var(--color-rule);
+  }
+
+  .clients__pause:has(:focus-visible) {
+    outline: 2px solid var(--color-focus);
+  }
+
+  .clients__pause svg {
+    width: 1.15rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.75;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .clients__pause :checked + svg path:first-child,
+  .clients__pause :not(:checked) + svg path:last-child {
+    display: none;
+  }
+
+  @media (min-width: 900px) {
+    .clients {
+      --clients-scale: 1;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .clients li::before {
+      background: CanvasText;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .clients__pause {
+      display: grid;
+    }
+
+    .clients__track {
+      gap: 0;
+      width: max-content;
+      animation: clients-pass 20s linear infinite;
+    }
+
+    /* Each set carries its own trailing gap, so one set is one whole step. */
+    .clients ul,
+    .clients ul[aria-hidden] {
+      --gap: max(4rem, round(8vw, 1px));
+      display: flex;
+      gap: var(--gap);
+      padding-right: var(--gap);
+    }
+
+    .clients__window:hover .clients__track,
+    .clients:has(:checked) .clients__track {
+      animation-play-state: paused;
+    }
+  }
+
+  @keyframes clients-pass {
+    to {
+      transform: translateX(calc(-100% / var(--sets)));
+    }
+  }
+</style>
