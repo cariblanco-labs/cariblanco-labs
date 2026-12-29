@@ -273,6 +273,17 @@ const depths = { far: 3, mid: 2, near: 2 };
     line-height: var(--leading-lead);
   }
 
+  /* Desktop: the title and the windows keep the page's scale and corners. */
+  @media (min-width: 901px) {
+    .home-process__head h2 {
+      font-size: var(--text-3xl);
+    }
+
+    .home-process__mock {
+      border-radius: var(--radius-lg);
+    }
+  }
+
   @media (prefers-reduced-motion: no-preference) {
     /* Where scroll timelines are missing, the forest stands still. */
     @supports (animation-timeline: view()) {
