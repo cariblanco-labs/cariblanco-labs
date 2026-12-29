@@ -2,16 +2,19 @@ import { LOCALE_COOKIE } from '../i18n/locales';
 import { serializeLocaleCookie } from '../i18n/cookie';
 import { applyLocaleNav } from '../i18n/locale-nav';
 
+/** Only production is forced to HTTPS. Run `wrangler dev` with `--host localhost`: it uses this hostname over HTTP by default. */
+const PRODUCTION_HOST = 'cariblancolabs.com';
+
 export interface AssetEnv {
   readonly ASSETS: { fetch: (request: Request) => Promise<Response> };
 }
 
 /**
  * Cookie-aware locale redirects in front of Cloudflare static assets.
- * `/` and unprefixed URLs go to the visitor's language; everything else is
- * passed through untouched, so responses stay cacheable. Pages record the
- * chosen language themselves (see BaseLayout), so the worker does not
- * set cookies on ordinary responses.
+ * `/` and unprefixed URLs go to the visitor's language, and plain HTTP goes
+ * to HTTPS in the same hop; everything else is passed through untouched, so
+ * responses stay cacheable. Pages record the chosen language themselves (see
+ * BaseLayout), so the worker does not set cookies on ordinary responses.
  *
  * `wrangler.jsonc` only runs this worker for page routes; hashed assets
  * under `/_astro/` and the static decor files are served directly.
@@ -22,14 +25,21 @@ export default {
     const url = new URL(request.url);
     const decision = applyLocaleNav(url.pathname, url.search, request.headers.get('cookie'));
 
+    const origin =
+      url.protocol === 'http:' && url.hostname === PRODUCTION_HOST ? `https://${PRODUCTION_HOST}` : '';
+
     if (decision === null) {
-      return env.ASSETS.fetch(request);
+      if (origin === '') return env.ASSETS.fetch(request);
+      return new Response(null, {
+        status: 301,
+        headers: { Location: `${origin}${url.pathname}${url.search}` },
+      });
     }
 
     return new Response(null, {
       status: decision.status,
       headers: {
-        Location: decision.location,
+        Location: `${origin}${decision.location}`,
         'Set-Cookie': serializeLocaleCookie(
           LOCALE_COOKIE,
           decision.locale,

@@ -54,6 +54,33 @@ describe('localeRedirect', () => {
     assert.equal(localeRedirect('/es/about', 'es'), '/es/nosotros/');
   });
 
+  it('adds the trailing slash to known pages only', () => {
+    assert.equal(localeRedirect('/es', 'en'), '/es/');
+    assert.equal(localeRedirect('/en/services', 'es'), '/en/services/');
+    assert.equal(localeRedirect('/es/nope', 'es'), null);
+    assert.equal(localeRedirect('/nope', 'es'), null);
+  });
+
+  it('sends removed pages to the page that covers them now, in one hop', () => {
+    assert.equal(localeRedirect('/es/automatizacion/', 'en'), '/es/servicios/');
+    assert.equal(localeRedirect('/en/automation', 'es'), '/en/services/');
+    assert.equal(localeRedirect('/es/proceso/', 'en'), '/es/');
+    assert.equal(localeRedirect('/en/process/', 'es'), '/en/');
+    assert.equal(localeRedirect('/proceso', 'en'), '/en/');
+  });
+
+  it('never redirects to a URL that redirects again', () => {
+    const slugs = ['', 'servicios', 'services', 'about', 'proceso', 'process', 'automatizacion', 'automation'];
+    for (const prefix of ['', '/es', '/en']) {
+      for (const slug of slugs) {
+        for (const end of ['', '/']) {
+          const target = localeRedirect(`${prefix}/${slug}${end}`, 'en');
+          if (target !== null) assert.equal(localeRedirect(target, 'es'), null, target);
+        }
+      }
+    }
+  });
+
   it('leaves canonical localized paths alone', () => {
     assert.equal(localeRedirect('/en/services/', 'es'), null);
     assert.equal(localeRedirect('/es/contacto/', 'en'), null);
@@ -67,10 +94,9 @@ describe('pageKeyFromSlug', () => {
     assert.equal(pageKeyFromSlug('/unknown/'), null);
   });
 
-  it('has no page or redirect for the removed automation and process pages', () => {
+  it('has no page for the removed automation and process pages', () => {
     for (const slug of ['/automatizacion/', '/automation/', '/proceso/', '/process/']) {
       assert.equal(pageKeyFromSlug(slug), null);
-      assert.equal(localeRedirect(slug, 'es'), null);
     }
   });
 });
