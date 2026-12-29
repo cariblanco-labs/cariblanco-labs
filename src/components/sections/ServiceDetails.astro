@@ -90,7 +90,7 @@ const contact = path(routes.contacto);
     left: calc(50% - 48px);
     width: 96px;
     view-timeline: --service-vine block;
-    view-timeline-inset: auto 26%;
+    view-timeline-inset: auto 6%;
   }
 
   .services__grow {
@@ -286,6 +286,8 @@ const contact = path(routes.contacto);
         animation-range: entry-crossing 0% entry-crossing 100%;
       }
 
+      /* Never below 60%, and done just inside the screen: however fast the
+         scroll, there is something to read. */
       .detail__leaf,
       .detail__words,
       .services__flower {
@@ -293,12 +295,12 @@ const contact = path(routes.contacto);
         animation-timing-function: linear;
         animation-fill-mode: both;
         animation-timeline: view();
-        animation-range: cover 26vh cover 50vh;
+        animation-range: cover 0vh cover 26vh;
       }
 
       .detail__words {
         animation-name: service-appear;
-        animation-range: cover 18vh cover 40vh;
+        animation-range: cover 0vh cover 16vh;
       }
     }
   }
@@ -308,11 +310,11 @@ const contact = path(routes.contacto);
   }
 
   @keyframes service-unfold {
-    from { opacity: 0; transform: rotate(var(--fold, 0deg)) scale(0.3); }
+    from { opacity: 0.6; transform: rotate(var(--fold, 0deg)) scale(0.7); }
     40% { opacity: 1; }
   }
 
   @keyframes service-appear {
-    from { opacity: 0; transform: translateY(2.5rem); }
+    from { opacity: 0.6; transform: translateY(1.5rem); }
   }
 </style>
