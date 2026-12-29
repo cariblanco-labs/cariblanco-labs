@@ -1,11 +1,10 @@
 ---
 /**
- * How we work, in four steps, top to bottom, on one thin stem. The site's
- * cariblanco does each one: it looks closely at the business, sketches the
- * proposal, gets out its toolbox, and tends what grows. It moves for a few
- * seconds when a step comes into view, or is pointed at. On wide screens the
- * title stays beside the steps as they pass. The closing band after it has
- * the call to action.
+ * How we work, as four cards to swipe through, one step each. The next card
+ * always shows at the edge, a vine under them grows with the scroll, and
+ * there are two arrows for a mouse or a keyboard. The site's cariblanco does
+ * each step, and moves for a few seconds when its card comes into view, or
+ * is pointed at. The closing band after it has the call to action.
  */
 import Plate from '@/components/ui/Plate.astro';
 import { body, headAt, limb } from '@/components/visuals/cariblanco-parts';
@@ -45,22 +44,34 @@ const looks = ['0.5px 0.5px', '-1px 1.6px', '1.8px -0.6px', '1.8px 0.6px'];
 ---
 
 <section class="section home-process" aria-labelledby="home-process-title">
-  <div class="container home-process__grid">
-    <header class="home-process__head">
+  <div class="container home-process__head">
+    <div>
       <Plate label={t.homeProcess.label} />
       <h2 id="home-process-title">{t.homeProcess.title}</h2>
-      <p>{t.homeProcess.intro}</p>
-    </header>
+    </div>
+    <div class="home-process__arrows" hidden>
+      {([['previous', 'M15 5L8 12L15 19'], ['next', 'M9 5L16 12L9 19']] as const).map(([way, d]) => (
+        <button type="button" data-way={way} aria-label={t.homeProcess[way]}>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d={d} /></svg>
+        </button>
+      ))}
+    </div>
+  </div>
 
+  <div class="home-process__track" role="region" aria-labelledby="home-process-title" tabindex="0">
     <ol class="home-process__steps" role="list">
       {t.homeProcess.steps.map((step, index) => (
-        <li class="home-process__step reveal reveal--still" style={`--look:${looks[index]}`}>
-          <svg class="home-process__shape" viewBox="0 0 96 96" fill="none" aria-hidden="true" focusable="false" set:html={shapes[index]} />
+        <li class="home-process__step" style={`--look:${looks[index]}`}>
           <h3>{step.title}</h3>
           <p>{step.text}</p>
+          <svg class="home-process__shape" viewBox="0 0 96 96" fill="none" aria-hidden="true" focusable="false" set:html={shapes[index]} />
         </li>
       ))}
     </ol>
+  </div>
+
+  <div class="container" aria-hidden="true">
+    <div class="home-process__progress"><span></span></div>
   </div>
 </section>
 
@@ -88,112 +99,177 @@ const looks = ['0.5px 0.5px', '-1px 1.6px', '1.8px -0.6px', '1.8px 0.6px'];
   }
 </script>
 
+<script>
+  /* The arrows go one card at a time, and rest at either end. */
+  const track = document.querySelector<HTMLElement>('.home-process__track');
+  const arrows = document.querySelector<HTMLElement>('.home-process__arrows');
+  const cards = document.querySelectorAll<HTMLElement>('.home-process__step');
+  if (track && arrows && cards[0] && cards[1]) {
+    const [previous, next] = arrows.querySelectorAll('button');
+    const step = () => cards[1]!.offsetLeft - cards[0]!.offsetLeft;
+    previous?.addEventListener('click', () => track.scrollBy({ left: -step() }));
+    next?.addEventListener('click', () => track.scrollBy({ left: step() }));
+    const ends = new IntersectionObserver(
+      (entries) => {
+        for (const { target, intersectionRatio } of entries) {
+          const arrow = target === cards[0] ? previous : next;
+          arrow?.setAttribute('aria-disabled', String(intersectionRatio > 0.95));
+        }
+      },
+      { root: track, threshold: [0, 0.95, 1] },
+    );
+    ends.observe(cards[0]);
+    ends.observe(cards[cards.length - 1]!);
+    arrows.hidden = false;
+  }
+</script>
+
 <style>
   .home-process {
     border-block: 1px solid var(--color-rule);
     background: var(--color-surface);
-  }
-
-  /* Two halves: the title, and the steps going by. */
-  .home-process__grid {
-    display: grid;
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    column-gap: var(--col-gap);
-    align-items: start;
+    timeline-scope: --how-track;
   }
 
   .home-process__head {
-    position: sticky;
-    top: calc(var(--header-height) + var(--space-7));
-    grid-column: 1 / 7;
-    display: grid;
-    gap: var(--space-4);
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: var(--space-5);
+    margin-bottom: var(--space-stack);
   }
 
   .home-process__head :global(.plate) {
-    margin-bottom: var(--space-2);
+    margin-bottom: var(--space-5);
   }
 
   .home-process__head h2 {
-    max-width: 14ch;
-    font-size: clamp(2rem, 4.8vw, 4.5rem);
+    font-size: var(--text-3xl);
     line-height: var(--leading-tight);
   }
 
-  .home-process__head > p:last-child {
-    max-width: 34ch;
+  .home-process__arrows:not([hidden]) {
+    display: flex;
+    gap: var(--space-2);
+  }
+
+  .home-process__arrows button {
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 50%;
+    background: var(--color-primary);
+    color: var(--color-on-primary);
+    transition: opacity var(--duration-fast) ease;
+  }
+
+  .home-process__arrows button[aria-disabled='true'] {
+    opacity: 0.3;
+    cursor: default;
+  }
+
+  .home-process__arrows svg {
+    width: 1.5rem;
+  }
+
+  /* Edge to edge, with the cards starting on the page's own margin. */
+  .home-process__track {
+    --edge: max(var(--gutter), (100% - var(--container-max)) / 2);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--edge);
+    scrollbar-width: none;
+    scroll-timeline: --how-track inline;
+  }
+
+  .home-process__track:focus-visible {
+    outline-offset: -3px;
+  }
+
+  .home-process__steps {
+    display: flex;
+    gap: var(--col-gap);
+    width: max-content;
+    min-width: 100%;
+    padding-inline: var(--edge);
+  }
+
+  .home-process__step {
+    --ground: var(--color-lichen-200);
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    width: min(76vw, 27rem);
+    height: clamp(25rem, 38vw, 32rem);
+    padding: var(--space-inset-lg) var(--space-inset-lg) 0;
+    overflow: hidden;
+    border-radius: var(--radius-lg);
+    background: var(--ground);
+    scroll-snap-align: start;
+  }
+
+  .home-process__step:nth-child(2) { --ground: var(--color-blush-100); }
+  .home-process__step:nth-child(3) { --ground: var(--color-mist-100); }
+  .home-process__step:nth-child(4) { --ground: var(--color-lichen-100); }
+
+  .home-process__step h3 {
+    margin-bottom: var(--space-2);
+    font-size: var(--text-2xl);
+    line-height: var(--leading-snug);
+  }
+
+  .home-process__step p {
     color: var(--color-text-soft);
     font-size: var(--text-md);
     line-height: var(--leading-lead);
   }
 
-  .home-process__steps {
-    grid-column: 7 / -1;
-  }
-
-  .home-process__step {
-    --shape: clamp(6rem, 11vw, 9.5rem);
-    --gap: clamp(3rem, 4.7vw, 4rem);
-    position: relative;
-    display: grid;
-    grid-template: 1fr auto auto 1fr / var(--shape) minmax(0, 1fr);
-    column-gap: var(--space-6);
-  }
-
-  .home-process__step:not(:last-child) {
-    padding-bottom: var(--gap);
-  }
-
-  /* The stem, from one shape to the next. */
-  .home-process__step:not(:last-child)::before {
-    content: '';
-    position: absolute;
-    top: calc(var(--shape) + var(--space-3));
-    bottom: var(--space-3);
-    left: calc(var(--shape) / 2);
-    width: 1px;
-    background: var(--color-fern-400);
-    transform-origin: top;
-  }
-
   .home-process__shape {
-    grid-row: 1 / -1;
-    width: var(--shape);
-    height: var(--shape);
+    width: min(100%, 17rem);
+    margin: auto auto 0;
     overflow: visible;
     clip-path: inset(-20% -20% 0); /* room to move, but on a level base */
     stroke-linecap: round;
     color: var(--color-fur);
     --cb-hood: var(--color-hood);
     --cb-face: var(--color-blush-200);
-    --cb-ring: var(--color-surface);
+    --cb-ring: var(--ground);
     --cb-edge: var(--color-fern-400);
   }
 
-  .home-process__step h3 {
-    grid-row: 2;
-    margin-bottom: var(--space-2);
-    font-size: var(--text-xl);
-    line-height: 1.2;
+  /* How far along the cards are: a stem, and the vine that grows on it. */
+  .home-process__progress {
+    height: 2px;
+    margin-top: var(--space-6);
+    overflow: hidden;
+    background: var(--color-rule-strong);
   }
 
-  .home-process__step > p {
-    grid-row: 3;
-    max-width: 34ch;
-    color: var(--color-text-soft);
-    font-size: var(--text-md);
-    line-height: var(--leading-lead);
-    text-wrap: balance;
+  .home-process__progress span {
+    display: block;
+    height: 100%;
+    background: var(--color-moss-600);
+    transform: scaleX(0.25);
+    transform-origin: left;
+  }
+
+  /* It follows the finger, so it stays with reduced motion too. */
+  @supports (animation-timeline: scroll()) {
+    .home-process__progress span {
+      /* Longhands: the build folds a timeline into the `animation`
+         shorthand, which browsers then drop. */
+      animation-name: how-progress;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: --how-track;
+    }
   }
 
   @media (prefers-reduced-motion: no-preference) {
-    .reveal--wait::before {
-      scale: 1 0;
-    }
-
-    .reveal--wait.is-in::before {
-      scale: 1;
-      transition: scale 1.2s var(--ease-out);
+    .home-process__track {
+      scroll-behavior: smooth;
     }
 
     /* As with every cariblanco, each move starts and ends at rest, within
@@ -238,6 +314,10 @@ const looks = ['0.5px 0.5px', '-1px 1.6px', '1.8px -0.6px', '1.8px 0.6px'];
       transform-origin: 50% 100%;
       animation: how-leaf 2.6s var(--ease-out) calc(0.3s + var(--i) * 0.45s);
     }
+  }
+
+  @keyframes how-progress {
+    to { transform: scaleX(1); }
   }
 
   @keyframes how-look {
@@ -286,42 +366,4 @@ const looks = ['0.5px 0.5px', '-1px 1.6px', '1.8px -0.6px', '1.8px 0.6px'];
     65% { scale: 1.08; }
   }
 
-  /* Tablets: the steps get the wider side, for their text. */
-  @media (max-width: 900px) {
-    .home-process__head {
-      grid-column: 1 / 6;
-    }
-
-    .home-process__steps {
-      grid-column: 6 / -1;
-    }
-
-    .home-process__step {
-      column-gap: var(--space-5);
-    }
-  }
-
-  @media (max-width: 700px) {
-    .home-process__grid {
-      display: block;
-    }
-
-    .home-process__head {
-      position: static;
-    }
-
-    .home-process__head h2 {
-      max-width: 22ch;
-      font-size: var(--text-3xl);
-    }
-
-    .home-process__steps {
-      margin-top: var(--space-7);
-    }
-
-    .home-process__step {
-      --shape: clamp(3.75rem, 20vw, 6rem);
-      column-gap: var(--space-4);
-    }
-  }
 </style>

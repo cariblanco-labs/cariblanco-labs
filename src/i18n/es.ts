@@ -180,24 +180,25 @@ export const es = {
   },
   homeProcess: {
     label: 'Cómo trabajamos',
-    title: 'De entender su negocio a mejorarlo cada mes.',
-    intro: 'Criterio humano, con herramientas de inteligencia artificial.',
+    title: 'Su negocio, paso a paso.',
+    previous: 'Paso anterior',
+    next: 'Paso siguiente',
     steps: [
       {
         title: 'Conocemos su negocio',
-        text: 'Escuchamos cómo trabaja, a quién atiende y qué necesita.',
+        text: 'Cómo trabaja y qué necesita.',
       },
       {
-        title: 'Definimos la propuesta con usted',
-        text: 'A la medida de su negocio, con un alcance claro por escrito.',
+        title: 'Definimos la propuesta',
+        text: 'Con usted, y por escrito.',
       },
       {
         title: 'Diseñamos e implementamos',
-        text: 'Cuidamos cada detalle, hasta dejar todo funcionando.',
+        text: 'Hasta dejar todo funcionando.',
       },
       {
-        title: 'Mantenemos y mejoramos cada mes',
-        text: 'Seguimos de cerca con usted, atentos a lo que su negocio necesita.',
+        title: 'Mantenemos y mejoramos',
+        text: 'Cada mes, cerca de usted.',
       },
     ],
   },
