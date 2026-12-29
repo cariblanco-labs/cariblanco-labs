@@ -1,14 +1,13 @@
 ---
 /**
- * How we work, in four steps, top to bottom, on one thin stem. The site's
- * cariblanco does each one: it looks closely at the business, sketches the
- * proposal, gets out its toolbox, and tends what grows. It moves for a few
- * seconds when a step comes into view, or is pointed at. On wide screens the
- * title stays beside the steps as they pass. The closing band after it has
- * the call to action.
+ * How we work, in four steps along one living vine. It grows down the
+ * middle as the page scrolls, puts out its leaves, and ends at the plant the
+ * cariblanco tends in the last step; each step appears as the vine gets to
+ * it. The cariblanco moves for a few seconds when a step comes into view, or
+ * is pointed at. The closing band after it has the call to action.
  */
 import Plate from '@/components/ui/Plate.astro';
-import { body, headAt, limb } from '@/components/visuals/cariblanco-parts';
+import { body, headAt, LEAF_ID, limb } from '@/components/visuals/cariblanco-parts';
 import { useI18n } from '@/i18n';
 
 const { t } = useI18n(Astro);
@@ -42,25 +41,43 @@ const shapes = [
 ];
 /** Where its eyes go at each step: ahead, to the sheet, to the wrench, to the plant. */
 const looks = ['0.5px 0.5px', '-1px 1.6px', '1.8px -0.6px', '1.8px 0.6px'];
+/** The vine is drawn longer than any screen needs; its box cuts it to length. */
+const bends = 14;
 ---
 
 <section class="section home-process" aria-labelledby="home-process-title">
-  <div class="container home-process__grid">
+  <div class="container">
     <header class="home-process__head">
       <Plate label={t.homeProcess.label} />
       <h2 id="home-process-title">{t.homeProcess.title}</h2>
-      <p>{t.homeProcess.intro}</p>
     </header>
 
-    <ol class="home-process__steps" role="list">
-      {t.homeProcess.steps.map((step, index) => (
-        <li class="home-process__step reveal reveal--still" style={`--look:${looks[index]}`}>
-          <svg class="home-process__shape" viewBox="0 0 96 96" fill="none" aria-hidden="true" focusable="false" set:html={shapes[index]} />
-          <h3>{step.title}</h3>
-          <p>{step.text}</p>
-        </li>
-      ))}
-    </ol>
+    <div class="home-process__path">
+      <div class="home-process__vine" aria-hidden="true">
+        <div class="home-process__grow">
+          <div>
+            <svg width="96" height={bends * 110} fill="none" focusable="false">
+              <path d={`M48 0q22 55 0 110${'t0 110'.repeat(bends - 1)}`} stroke="currentColor" stroke-width="3.5" />
+              {Array.from({ length: bends }, (_, i) => (
+                <use href={`#${LEAF_ID}`} transform={`translate(${i % 2 ? 37 : 59} ${55 + i * 110}) rotate(${i % 2 ? -64 : 64}) scale(${i % 3 ? 2 : 2.6})`} />
+              ))}
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <ol class="home-process__steps" role="list">
+        {t.homeProcess.steps.map((step, index) => (
+          <li class="home-process__step" style={`--look:${looks[index]}`}>
+            <svg class="home-process__shape" viewBox="0 0 96 96" fill="none" aria-hidden="true" focusable="false" set:html={shapes[index]} />
+            <div class="home-process__text">
+              <h3>{step.title}</h3>
+              <p>{step.text}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
   </div>
 </section>
 
@@ -94,70 +111,76 @@ const looks = ['0.5px 0.5px', '-1px 1.6px', '1.8px -0.6px', '1.8px 0.6px'];
     background: var(--color-surface);
   }
 
-  /* Two halves: the title, and the steps going by. */
-  .home-process__grid {
-    display: grid;
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    column-gap: var(--col-gap);
-    align-items: start;
-  }
-
   .home-process__head {
-    position: sticky;
-    top: calc(var(--header-height) + var(--space-7));
-    grid-column: 1 / 7;
     display: grid;
-    gap: var(--space-4);
+    justify-items: center;
+    text-align: center;
   }
 
   .home-process__head :global(.plate) {
-    margin-bottom: var(--space-2);
+    margin-bottom: var(--space-5);
   }
 
   .home-process__head h2 {
-    max-width: 14ch;
-    font-size: clamp(2rem, 4.8vw, 4.5rem);
+    font-size: clamp(2.25rem, 4.8vw, 4.5rem);
     line-height: var(--leading-tight);
   }
 
-  .home-process__head > p:last-child {
-    max-width: 34ch;
-    color: var(--color-text-soft);
-    font-size: var(--text-md);
-    line-height: var(--leading-lead);
+  .home-process__path {
+    --shape: clamp(9rem, 17vw, 14rem);
+    position: relative;
+    margin-top: var(--space-7);
+    padding-top: var(--space-7);
+  }
+
+  /* From the title to the last step. */
+  .home-process__vine {
+    position: absolute;
+    top: 0;
+    bottom: calc(var(--shape) / 2);
+    left: calc(50% - 3rem);
+    width: 6rem;
+    view-timeline: --how-vine block;
+    view-timeline-inset: auto 28%;
+  }
+
+  .home-process__grow {
+    height: 100%;
+    overflow: hidden;
+    mask-image: linear-gradient(#000 calc(100% - 5rem), transparent); /* a tapering tip */
+  }
+
+  .home-process__grow > div {
+    --grow: 100%;
+    height: 100%;
+  }
+
+  .home-process__vine svg {
+    display: block;
+    color: var(--color-moss-600);
+  }
+
+  .home-process__vine use {
+    fill: var(--color-lichen-300);
   }
 
   .home-process__steps {
-    grid-column: 7 / -1;
-  }
-
-  .home-process__step {
-    --shape: clamp(6rem, 11vw, 9.5rem);
-    --gap: clamp(3rem, 4.7vw, 4rem);
     position: relative;
     display: grid;
-    grid-template: 1fr auto auto 1fr / var(--shape) minmax(0, 1fr);
-    column-gap: var(--space-6);
+    gap: clamp(3rem, 6vw, 5rem);
   }
 
-  .home-process__step:not(:last-child) {
-    padding-bottom: var(--gap);
-  }
-
-  /* The stem, from one shape to the next. */
-  .home-process__step:not(:last-child)::before {
-    content: '';
-    position: absolute;
-    top: calc(var(--shape) + var(--space-3));
-    bottom: var(--space-3);
-    left: calc(var(--shape) / 2);
-    width: 1px;
-    background: var(--color-fern-400);
-    transform-origin: top;
+  /* The cariblanco on one side of the vine and the words on the other,
+     then the other way round. */
+  .home-process__step {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: 9rem;
+    align-items: center;
   }
 
   .home-process__shape {
-    grid-row: 1 / -1;
+    justify-self: end;
     width: var(--shape);
     height: var(--shape);
     overflow: visible;
@@ -170,30 +193,79 @@ const looks = ['0.5px 0.5px', '-1px 1.6px', '1.8px -0.6px', '1.8px 0.6px'];
     --cb-edge: var(--color-fern-400);
   }
 
-  .home-process__step h3 {
-    grid-row: 2;
-    margin-bottom: var(--space-2);
-    font-size: var(--text-xl);
-    line-height: 1.2;
+  @media (min-width: 701px) {
+    .home-process__step:nth-child(even) .home-process__shape {
+      order: 1;
+      justify-self: start;
+    }
+
+    .home-process__step:nth-child(even) .home-process__text {
+      justify-self: end;
+      text-align: right;
+    }
   }
 
-  .home-process__step > p {
-    grid-row: 3;
-    max-width: 34ch;
+  .home-process__step h3 {
+    margin-bottom: var(--space-2);
+    font-size: var(--text-2xl);
+    line-height: var(--leading-snug);
+  }
+
+  .home-process__step p {
     color: var(--color-text-soft);
     font-size: var(--text-md);
     line-height: var(--leading-lead);
-    text-wrap: balance;
+  }
+
+  @media (max-width: 700px) {
+    .home-process__head {
+      justify-items: start;
+      text-align: left;
+    }
+
+    .home-process__path {
+      --shape: clamp(7rem, 36vw, 10rem);
+      margin-top: var(--space-5);
+      padding-top: var(--space-6);
+    }
+
+    .home-process__vine {
+      left: -1.5rem;
+    }
+
+    .home-process__step {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-4);
+      padding-left: 5rem;
+    }
+
+    .home-process__shape {
+      justify-self: start;
+    }
   }
 
   @media (prefers-reduced-motion: no-preference) {
-    .reveal--wait::before {
-      scale: 1 0;
-    }
+    /* Where scroll timelines are missing, the vine is already grown. */
+    @supports (animation-timeline: view()) {
+      /* Transforms only: the box slides down while the vine in it stays. */
+      .home-process__grow,
+      .home-process__grow > div {
+        /* Longhands: the build folds a timeline into the `animation` shorthand,
+           which browsers then drop. */
+        animation-name: how-grow;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: --how-vine;
+        animation-range: entry-crossing 0% entry-crossing 100%;
+      }
 
-    .reveal--wait.is-in::before {
-      scale: 1;
-      transition: scale 1.2s var(--ease-out);
+      .home-process__step > * {
+        animation-name: how-appear;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: view();
+        animation-range: entry 45% entry 130%;
+      }
     }
 
     /* As with every cariblanco, each move starts and ends at rest, within
@@ -238,6 +310,14 @@ const looks = ['0.5px 0.5px', '-1px 1.6px', '1.8px -0.6px', '1.8px 0.6px'];
       transform-origin: 50% 100%;
       animation: how-leaf 2.6s var(--ease-out) calc(0.3s + var(--i) * 0.45s);
     }
+  }
+
+  @keyframes how-grow {
+    from { transform: translateY(var(--grow, -100%)); }
+  }
+
+  @keyframes how-appear {
+    from { opacity: 0; transform: translateY(2.5rem); }
   }
 
   @keyframes how-look {
@@ -286,42 +366,4 @@ const looks = ['0.5px 0.5px', '-1px 1.6px', '1.8px -0.6px', '1.8px 0.6px'];
     65% { scale: 1.08; }
   }
 
-  /* Tablets: the steps get the wider side, for their text. */
-  @media (max-width: 900px) {
-    .home-process__head {
-      grid-column: 1 / 6;
-    }
-
-    .home-process__steps {
-      grid-column: 6 / -1;
-    }
-
-    .home-process__step {
-      column-gap: var(--space-5);
-    }
-  }
-
-  @media (max-width: 700px) {
-    .home-process__grid {
-      display: block;
-    }
-
-    .home-process__head {
-      position: static;
-    }
-
-    .home-process__head h2 {
-      max-width: 22ch;
-      font-size: var(--text-3xl);
-    }
-
-    .home-process__steps {
-      margin-top: var(--space-7);
-    }
-
-    .home-process__step {
-      --shape: clamp(3.75rem, 20vw, 6rem);
-      column-gap: var(--space-4);
-    }
-  }
 </style>
