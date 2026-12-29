@@ -195,7 +195,7 @@ export const es = {
         text: 'Su sitio sale en línea, con todo conectado.',
       },
       {
-        title: 'Mejoramos cada mes',
+        title: 'Mantenemos y mejoramos cada mes',
         text: 'Ajustes y contenido al día mientras siga suscrito.',
       },
     ],
