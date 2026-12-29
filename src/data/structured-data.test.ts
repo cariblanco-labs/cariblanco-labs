@@ -1,12 +1,24 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'vitest';
-import { servicesJsonLd } from './structured-data';
+import { businessJsonLd, servicesJsonLd } from './structured-data';
 
 /** The whole offer, in the order the business presents it. */
 const offer = {
   es: ['Páginas web', 'Tarjetas de lealtad', 'Sistema de reservas', 'E-commerce', 'Marketing'],
   en: ['Webpage', 'Loyalty Cards', 'Reservation system', 'E-commerce', 'Marketing'],
 };
+
+describe('businessJsonLd', () => {
+  for (const locale of ['es', 'en'] as const) {
+    it(`offers email as the only way to reach the business (${locale})`, () => {
+      const url = new URL('https://cariblancolabs.com');
+      const business = businessJsonLd(url, url, locale);
+      assert.equal(business['email'], 'cariblancolabs@gmail.com');
+      assert.equal('telephone' in business, false);
+      assert.equal('sameAs' in business, false);
+    });
+  }
+});
 
 describe('servicesJsonLd', () => {
   for (const locale of ['es', 'en'] as const) {

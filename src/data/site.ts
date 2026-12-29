@@ -12,10 +12,10 @@ export interface ContactInfo {
   /**
    * WhatsApp number in international format, digits only (no "+", spaces or
    * dashes), e.g. "50688887777".
-   * TODO(business): confirm the WhatsApp Business number.
+   * `null` for now: visitors reach us by email only.
    */
   readonly whatsappNumber: string | null;
-  /** TODO(business): confirm the public contact email. */
+  /** Public contact email. */
   readonly email: string | null;
   /** Where privacy questions go (the privacy page). The company's shared Google account. */
   readonly privacyEmail: string;
@@ -63,8 +63,8 @@ export const site: SiteConfig = {
     { name: 'Ernesto Pocasangre', alumniOf: 'Tecnológico de Costa Rica' },
   ],
   contact: {
-    whatsappNumber: '50684047487',
-    email: null,
+    whatsappNumber: null,
+    email: 'cariblancolabs@gmail.com',
     privacyEmail: 'cariblancolabs@gmail.com',
     hours: null,
   },
