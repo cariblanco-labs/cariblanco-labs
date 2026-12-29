@@ -1,6 +1,6 @@
 ---
 /**
- * The offer: what it does; the promise and its three reasons, on a dark card
+ * The offer: what it does; the promise and its three reasons, on a paper card
  * with a vine draped along its top and a cariblanco hanging from it, looking
  * out (for customers); then the plan, drawn: the initial phase (the website
  * and its optimization), and the other services that add to it, each one a
@@ -63,7 +63,7 @@ const months = Array.from({ length: 12 }, (_, i) => {
     <div class="offer__promise">
       <div class="offer__canopy" aria-hidden="true">
         <Vine sag={30} leaves={15} leafSize={1.1} class="offer__vine" />
-        <Cariblanco pose="hang" onDark look swing vine={false} class="offer__monkey" />
+        <Cariblanco pose="hang" look swing vine={false} class="offer__monkey" />
       </div>
       <div class="offer__promise-body">
         <h3 class="offer__promise-line">
@@ -155,9 +155,9 @@ const months = Array.from({ length: 12 }, (_, i) => {
     line-height: var(--leading-tight);
   }
 
-  /* ---- The offer: one dark card. A vine along its top edge, a cariblanco
+  /* ---- The offer: one paper card. A vine along its top edge, a cariblanco
      hanging from it at the right, the promise at the left, and its three
-     points in a row under both. ----
+     points in a lime band under both. ----
      The drape's rope (span 1000, sag 30) is about 32 units down at 74%
      across, which is 3.2cqw of the card. The grip is (52, 10) of the 100 x 150
      hang box. */
@@ -166,8 +166,9 @@ const months = Array.from({ length: 12 }, (_, i) => {
     --promise-inset: clamp(1.5rem, 4.5cqw, 4rem);
     position: relative;
     margin-top: var(--space-section-gap);
-    background: var(--color-dark-raised);
-    color: var(--color-dark-text);
+    background: var(--color-surface);
+    outline: 1px solid var(--color-rule-strong);
+    outline-offset: -1px;
     border-radius: var(--radius-lg);
     overflow: hidden;
     container-type: inline-size;
@@ -184,8 +185,8 @@ const months = Array.from({ length: 12 }, (_, i) => {
     top: 0;
     left: 0;
     width: 100%;
-    color: var(--color-fern-400);
-    --vine-leaf: var(--color-moss-600);
+    color: var(--color-moss-600);
+    --vine-leaf: var(--color-lichen-300);
   }
 
   .offer__canopy :global(.offer__monkey) {
@@ -193,6 +194,8 @@ const months = Array.from({ length: 12 }, (_, i) => {
     top: calc(3.2cqw - var(--hang-w) * 0.1);
     left: calc(74% - var(--hang-w) * 0.52);
     width: var(--hang-w);
+    --cb-ring: var(--color-surface);
+    --cb-edge: var(--color-moss-700);
   }
 
   /* At least as tall as the cariblanco, so the points start below its feet. */
@@ -215,12 +218,12 @@ const months = Array.from({ length: 12 }, (_, i) => {
 
   .offer__promise-line em {
     font-style: normal;
-    color: var(--color-dark-accent);
+    color: var(--color-moss-600);
     white-space: nowrap;
   }
 
   .offer__promise-sub {
-    color: var(--color-dark-text-muted);
+    color: var(--color-text-soft);
     font-size: var(--text-md);
     line-height: var(--leading-lead);
   }
@@ -231,9 +234,8 @@ const months = Array.from({ length: 12 }, (_, i) => {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) minmax(0, 0.9fr);
     gap: var(--space-5);
-    margin-inline: var(--promise-inset);
-    padding-block: var(--space-6);
-    border-top: 1px solid var(--color-dark-rule);
+    padding: var(--space-6) var(--promise-inset);
+    background: var(--color-lichen-200);
   }
 
   .offer__points li {
@@ -249,7 +251,7 @@ const months = Array.from({ length: 12 }, (_, i) => {
     flex: none;
     width: 1.5rem;
     height: 1.5rem;
-    stroke: var(--color-dark-accent);
+    stroke: var(--color-moss-700);
     stroke-width: 1.5;
     stroke-linecap: round;
     stroke-linejoin: round;
