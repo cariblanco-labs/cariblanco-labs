@@ -152,7 +152,7 @@ accent on dark, poró for emphasis.
 
 ### Performance notes
 
-- **Contour lines.** `src/lib/contours.ts` computes them at build time. The hero draws them inline (`Contours.astro`) so they can animate. The footer, mobile menu and closing band repeat on every page, so they use `Terrain.astro`, which points at a static `/decor/contours-*.svg` file the browser caches once.
+- **Contour lines.** `src/lib/contours.ts` computes them at build time. The hero draws them inline (`Contours.astro`) so they can animate. The footer and closing band repeat on every page, so they use `Terrain.astro`, which points at a static `/decor/contours-*.svg` file the browser caches once.
 - **Animations** start by themselves, so each one ends within five seconds, its delay included: anything longer needs a pause control (WCAG 2.2.2). They wait while their section is off-screen (`src/scripts/motion.ts`), and none run under reduced motion.
 - **Caching.** `public/_headers` marks `/_astro/*` (hashed file names) as immutable. The worker only runs for page URLs (`run_worker_first` in `wrangler.jsonc`), so assets are served straight from the edge.
 - **Fonts.** Only weights that some page renders are configured. Check before adding a weight: the build downloads and ships every configured file.
