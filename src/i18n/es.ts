@@ -181,6 +181,8 @@ export const es = {
   homeProcess: {
     label: 'Cómo trabajamos',
     title: 'Su negocio, paso a paso.',
+    /** On the drawn screens, one per step. */
+    mocks: ['Notas', 'Propuesta', 'Vista previa', 'Cada mes'],
     steps: [
       {
         title: 'Conocemos su negocio',

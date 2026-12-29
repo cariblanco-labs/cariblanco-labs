@@ -95,7 +95,7 @@ src/
   lib/                      build-time geometry and contour generation
   pages/index.astro         fallback redirect for `/`
   pages/[locale]/           home, plus `[slug].astro` for every inner page
-  pages/decor/              static contour backgrounds (`/decor/contours-*.svg`)
+  pages/decor/              static drawings: contour backgrounds and the home page's step windows (`/decor/*.svg`)
   templates/                page bodies
   components/
     sections/               page sections; the About story is split into `about/`
