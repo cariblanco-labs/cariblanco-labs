@@ -1,17 +1,23 @@
 ---
 /**
- * How we work, in four steps, top to bottom: one tall drawing in four scenes,
- * with a root that runs down through all of them, and each step's words
- * beside its scene (under it on phones, where the root runs on past them).
- * The drawing carries the order, and so does the list. The closing band
- * after it has the call to action.
+ * How we work, in four steps, top to bottom: words and space, and one thin
+ * stem down the side, from the seed, through its leaves, to the flower. The
+ * stem carries the order, and so does the list. The closing band after it
+ * has the call to action.
  */
 import Plate from '@/components/ui/Plate.astro';
-import ProcessScene from '@/components/visuals/ProcessScene.astro';
+import { LEAF_ID } from '@/components/visuals/cariblanco-parts';
 import { useI18n } from '@/i18n';
 
 const { t } = useI18n(Astro);
-const stages = [0, 1, 2, 3] as const;
+/** One mark on the stem for each step, centred on (0, 0). */
+const leaf = (turn: number): string => `<use href="#${LEAF_ID}" transform="rotate(${turn})"/>`;
+const marks = [
+  '<path d="M-10 1C-10-5-5-7 0-6C6-7 11-3 9 3C8 7 4 6 1 4C-2 3-4 6-7 5C-9 4-10 3-10 1Z"/>',
+  leaf(125),
+  leaf(125) + leaf(-125),
+  [-140, 140, 180].map((turn) => `<path transform="rotate(${turn})" d="M0 0C-4-4-4-11 1-15C3-10 4-4 0 0Z"/>`).join(''),
+];
 ---
 
 <section class="section home-process" aria-labelledby="home-process-title">
@@ -25,11 +31,9 @@ const stages = [0, 1, 2, 3] as const;
     <ol class="home-process__steps" role="list">
       {t.homeProcess.steps.map((step, index) => (
         <li class="home-process__step reveal reveal--still">
-          <ProcessScene stage={stages[index] ?? 3} />
-          <div class="home-process__words">
-            <h3>{step.title}</h3>
-            <p>{step.text}</p>
-          </div>
+          <svg class="home-process__mark" viewBox="-16 -16 32 32" aria-hidden="true" focusable="false" set:html={marks[index]} />
+          <h3>{step.title}</h3>
+          <p>{step.text}</p>
         </li>
       ))}
     </ol>
@@ -39,7 +43,7 @@ const stages = [0, 1, 2, 3] as const;
 <style>
   .home-process {
     border-block: 1px solid var(--color-rule);
-    background: var(--color-wash-leaf);
+    background: var(--color-surface);
   }
 
   /* Set like the offer's: the text starts on the closing band's column and
@@ -72,44 +76,74 @@ const stages = [0, 1, 2, 3] as const;
   }
 
   .home-process__steps {
-    margin-top: var(--space-6);
+    margin-top: var(--space-section);
   }
 
-  /* The scenes touch: they are one drawing. The words start on the intro's
-     column. */
+  /* The title sits beside the stem, the text on the intro's column. */
   .home-process__step {
+    --mark: 2.5rem;
+    position: relative;
     display: grid;
     grid-template-columns: repeat(12, minmax(0, 1fr));
     column-gap: var(--col-gap);
-    align-items: center;
+    align-items: baseline;
+    align-content: start;
   }
 
-  .home-process__step > :global(.scene) {
+  /* An even step down, however many lines the text takes. */
+  .home-process__step:not(:last-child) {
+    min-height: clamp(8rem, 11vw, 9.5rem);
+  }
+
+  /* The stem, from the middle of one mark to the middle of the next. */
+  .home-process__step:not(:last-child)::before {
+    content: '';
+    position: absolute;
+    top: calc(var(--mark) / 2);
+    left: calc(var(--mark) / 2);
+    width: 1px;
+    height: 100%;
+    background: var(--color-fern-400);
+    transform-origin: top;
+  }
+
+  .home-process__mark {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: var(--mark);
+    height: var(--mark);
+    fill: var(--color-moss-600);
+  }
+
+  .home-process__step:is(:first-child, :last-child) .home-process__mark {
+    fill: var(--color-clay);
+  }
+
+  .home-process__step h3 {
     grid-column: 1 / 8;
-    width: calc(100% - var(--space-5));
+    padding-left: calc(var(--mark) + var(--space-5));
+    font-size: var(--text-xl);
+    line-height: var(--mark);
   }
 
-  @media (min-width: 701px) {
-    .home-process__step:last-child > :global(.scene) {
-      border-radius: 0 0 var(--radius-lg) var(--radius-lg);
-    }
-  }
-
-  .home-process__words {
+  .home-process__step > p {
     grid-column: 8 / -1;
-  }
-
-  .home-process__words h3 {
-    margin-bottom: var(--space-3);
-    font-size: var(--text-2xl);
-    line-height: var(--leading-snug);
-  }
-
-  .home-process__words p {
     max-width: 34ch;
     color: var(--color-text-soft);
     font-size: var(--text-md);
     line-height: var(--leading-lead);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal--wait::before {
+      scale: 1 0;
+    }
+
+    .reveal--wait.is-in::before {
+      scale: 1;
+      transition: scale 1.2s var(--ease-out);
+    }
   }
 
   @media (max-width: 700px) {
@@ -122,34 +156,19 @@ const stages = [0, 1, 2, 3] as const;
       grid-column: 1;
     }
 
-    /* Edge to edge, with the words under each scene. */
     .home-process__step {
+      --mark: 2rem;
       display: block;
-      margin-inline: calc(var(--gutter) * -1);
+      padding-left: calc(var(--mark) + var(--space-4));
     }
 
-    .home-process__step > :global(.scene) {
-      width: 100%;
+    .home-process__step:not(:last-child) {
+      padding-bottom: var(--space-7);
     }
 
-    .home-process__words {
-      position: relative;
-      padding: var(--space-6) var(--gutter) var(--space-7) calc(10% + var(--space-5));
-    }
-
-    .home-process__step:last-child .home-process__words {
-      padding-bottom: 0;
-    }
-
-    /* The root, from one scene to the next: x = 64 of 640, 4 units wide. */
-    .home-process__step:not(:last-child) .home-process__words::before {
-      content: '';
-      position: absolute;
-      inset-block: 0;
-      left: 10%;
-      width: 0.625%;
-      translate: -50%;
-      background: var(--color-moss-600);
+    .home-process__step h3 {
+      margin-bottom: var(--space-2);
+      padding-left: 0;
     }
   }
 </style>
