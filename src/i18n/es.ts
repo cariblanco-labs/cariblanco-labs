@@ -187,7 +187,7 @@ export const es = {
         text: 'Una llamada corta sobre sus clientes y su oferta.',
       },
       {
-        title: 'Diseñamos con IA',
+        title: 'Creamos su diseño exclusivo',
         text: 'Propuestas de marca y textos en días, no semanas.',
       },
       {
@@ -195,7 +195,7 @@ export const es = {
         text: 'Su sitio sale en línea, con todo conectado.',
       },
       {
-        title: 'Mejoramos cada mes',
+        title: 'Mantenemos y mejoramos cada mes',
         text: 'Ajustes y contenido al día mientras siga suscrito.',
       },
     ],

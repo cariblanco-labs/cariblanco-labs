@@ -185,7 +185,7 @@ export const en = {
         text: 'A short call about your customers and your offer.',
       },
       {
-        title: 'Design with AI',
+        title: 'We craft your signature design',
         text: 'Brand and copy proposals in days, not weeks.',
       },
       {
@@ -193,7 +193,7 @@ export const en = {
         text: 'Your site goes live, with everything connected.',
       },
       {
-        title: 'Improve every month',
+        title: 'We maintain and improve monthly',
         text: 'Changes and current content for as long as you subscribe.',
       },
     ],
