@@ -1,0 +1,324 @@
+---
+/**
+ * The four scenes of how we work. Stacked, they are one tall drawing: a root
+ * leaves the first at the foot and runs down through the others, always
+ * crossing the seams at x = 64 (`HomeProcess` carries it past the words on
+ * phones).
+ *  - 0, know the business: a shop on its ground, and what is under it, roots
+ *    from a poró seed.
+ *  - 1, design with AI: one leaf in two halves, grown above the midrib and
+ *    constructed below it.
+ *  - 2, publish: a poró in flower, out of its browser window, and the map,
+ *    the calendar and the payments wired to it.
+ *  - 3, improve every month: a trunk's growth rings, twelve of them, with a
+ *    leaf for each month and the newest in flower.
+ *
+ * Each draws itself once, when its `.reveal` block is seen; reduced motion
+ * shows it finished. Every path with a `pathLength` draws in, and every `<use>`
+ * opens: with no class or scoped attribute on each, the page stays in budget.
+ * Decorative: the step's title carries the meaning.
+ */
+import { smoothClosedPath, wobblyRing } from '@/lib/geometry';
+import { LEAF_ID } from './cariblanco-parts';
+
+interface Props {
+  stage: 0 | 1 | 2 | 3;
+}
+
+type Point = readonly [number, number];
+
+const { stage } = Astro.props;
+const n = (value: number): string => String(Math.round(value));
+
+/** When a stroke or a shape comes in, in seconds after the scene is seen. */
+const from = (at: number): string => (at === 0 ? '' : ` style="--at:${String(+at.toFixed(2)).replace(/^0/, '')}s"`);
+
+/** A stroke that draws itself in. */
+const draw = (d: string, at = 0, attrs = ''): string =>
+  `<path pathLength="1" d="${d}"${from(at)}${attrs && ` ${attrs}`}/>`;
+/** A shared shape that opens from its own origin, once it is placed. */
+const open = (id: string, x: number, y: number, turn: number, scale: number | string, at: number): string =>
+  `<g transform="translate(${n(x)} ${n(y)}) rotate(${n(turn)}) scale(${scale})"><use href="#${id}"${from(at)}/></g>`;
+/** A petal of the poró: long, and curved like a blade. Defined in scene 2, used again in 3. */
+const PETAL_ID = 'poro-petal';
+const PETAL = `<path id="${PETAL_ID}" d="M0 0C-15-18-17-60 7-92C15-62 13-24 0 0Z"/>`;
+const group = (attrs: string, ...inner: string[]): string => `<g ${attrs}>${inner.join('')}</g>`;
+const shape = (d: string, attrs = ''): string => `<path d="${d}"${attrs && ` ${attrs}`}/>`;
+
+function shop(): string {
+  const ribs = Array.from({ length: 11 }, (_, i) => `M${252 + i * 15.6} 54L${n(238 + i * 18.4)} 84`).join('');
+  const awning = Array.from({ length: 10 }, (_, i) => `M${240 + i * 18} 84h18v19a9 9 0 0 1-18 0z`);
+  return (
+    // Sky: the sun and the volcano behind.
+    '<circle cx="520" cy="62" r="25" fill="var(--color-poro-400)"/>' +
+    shape('M0 142C70 130 120 98 164 72L182 78L200 70C250 104 300 134 380 140S560 112 640 128V180H0Z', 'fill="var(--color-blush-200)"') +
+    // The ground, in layers.
+    shape('M0 170H640V400H0Z', 'fill="var(--color-moss-800)"') +
+    shape('M0 262C110 238 210 290 330 268S540 240 640 270V400H0Z', 'fill="var(--color-moss-900)"') +
+    shape('M0 350C130 326 250 372 380 346S560 340 640 354V400H0Z', 'fill="var(--color-moss-950)"') +
+    shape('M96 236q10-9 20 0q-2 9-12 8q-9 0-8-8M508 206q8-8 18-1q2 8-8 9q-10 0-10-8M566 306q12-8 20 2q-4 9-13 7q-9-2-7-9M262 330q8-7 15 0q0 7-8 7q-8-1-7-7M452 340q12-10 24 0q-2 10-14 9q-11-1-10-9M156 318q6-6 13 0q0 6-7 6q-7 0-6-6', 'fill="var(--color-moss-700)"') +
+    // The shop.
+    group(
+      'stroke="var(--color-ink)" stroke-width="2.2"',
+      shape('M246 84H414V170H246Z', 'fill="var(--color-paper)"'),
+      shape('M262 116H330V148H262Z', 'fill="var(--color-lichen-100)"'),
+      shape('M350 116H392V170H350Z', 'fill="var(--color-moss-700)"'),
+      shape('M256 148H336V156H256Z', 'fill="var(--color-blush-200)"'),
+      shape('M262 132H330M268 170V156M324 170V156', 'stroke-width="1.6"'),
+      shape('M246 52H414L434 84H226Z', 'fill="var(--color-fern-400)"'),
+      shape(ribs, 'stroke-width="1.2"'),
+      shape(awning.filter((_, i) => i % 2 === 1).join(''), 'fill="var(--color-paper)"'),
+      shape(awning.filter((_, i) => i % 2 === 0).join(''), 'fill="var(--color-clay)"'),
+      // Fruit out front, and a plant by the door.
+      shape('M196 152H234L230 170H200Z', 'fill="var(--color-blush-100)"'),
+      shape('M428 154H450L446 170H432Z', 'fill="var(--color-clay)"'),
+      group(
+        'fill="var(--color-lichen-300)" stroke-width="1.6"',
+        shape('M200 152a7 7 0 0 1 12 0a7 7 0 0 1 12 0a6 6 0 0 1 9 0ZM268 132a5 5 0 0 1 10 0a5 5 0 0 1 10 0a5 5 0 0 1 10 0ZM304 148v-9h6v9M314 148v-9h6v9'),
+        open(LEAF_ID, 439, 154, -34, 1.5, 0.4),
+        open(LEAF_ID, 439, 154, 38, 1.6, 0.4),
+        open(LEAF_ID, 439, 154, 0, 1.9, 0.4),
+      ),
+    ) +
+    shape('M0 170H640', 'stroke="var(--color-ink)" stroke-width="2.5"') +
+    // Under it: the roots, thick to fine.
+    group(
+      'stroke="var(--color-lichen-300)"',
+      group(
+        'stroke-width="4"',
+        draw('M330 212V172', 0.1),
+        draw('M318 226C276 256 214 226 160 258C104 292 64 326 64 400', 0.2),
+        draw('M326 230C314 272 340 300 324 372', 0.3, 'stroke-width="3"'),
+        draw('M342 226C392 254 430 240 480 272C522 298 560 292 606 334', 0.3, 'stroke-width="3"'),
+      ),
+      group(
+        'stroke-width="2"',
+        draw('M336 230C366 270 372 312 420 372M322 230C290 270 244 284 222 362', 0.5),
+        draw('M348 218C404 226 462 202 536 230C566 240 590 230 622 244M312 218C258 206 206 220 152 204C122 196 100 210 70 202', 0.5),
+      ),
+      group(
+        'stroke-width="1.2" stroke="var(--color-fern-400)"',
+        draw('M206 240C186 224 172 236 148 226M160 258C140 252 118 262 96 256M108 298C98 292 84 296 70 290M252 302C234 304 222 296 200 304M232 330C216 332 206 346 190 346M327 290C342 306 340 320 354 334M328 330C314 340 312 354 298 362', 0.9),
+        draw('M372 292C392 296 398 310 420 310M392 334C410 336 420 330 438 338M430 246C450 262 446 280 462 300M480 272C498 270 514 280 540 270M540 292C548 308 544 322 560 340M462 214C478 206 490 210 506 198M536 230C550 220 566 224 580 212M214 214C200 226 190 222 178 232', 1),
+      ),
+    ) +
+    '<g transform="translate(330 219)"><path d="M-25 2C-26-9-14-15 0-12C15-14 27-6 23 7C20 16 9 14 2 10C-6 7-10 15-18 13C-23 11-25 8-25 2Z" fill="var(--color-poro-400)"/><path d="M-15-3C-9-8 0-8 8-7" stroke="var(--color-blush-200)" stroke-width="2"/></g>'
+  );
+}
+
+/** The leaf's edge above the midrib (y = 200); below it, the same mirrored. */
+const EDGE: readonly Point[] = [[168, 200], [128, 128], [176, 58], [268, 62], [380, 68], [470, 150], [574, 200]];
+function edgeAt(t: number): Point {
+  const [i, u] = t < 0.4 ? [0, t / 0.4] : [3, (t - 0.4) / 0.6];
+  const v = 1 - u;
+  const mix = (axis: 0 | 1): number =>
+    v ** 3 * EDGE[i]![axis] + 3 * v * v * u * EDGE[i + 1]![axis] + 3 * v * u * u * EDGE[i + 2]![axis] + u ** 3 * EDGE[i + 3]![axis];
+  return [mix(0), mix(1)];
+}
+const mirror = ([x, y]: Point): Point => [x, 400 - y];
+const curve = (points: readonly Point[]): string => {
+  const [start, ...rest] = points.map(([x, y]) => `${n(x)} ${n(y)}`);
+  return `M${start}C${rest.join(' ')}`;
+};
+
+function drafting(): string {
+  /** Where each vein leaves the midrib and where it meets the edge. */
+  const veins = [0.2, 0.34, 0.46, 0.57, 0.67, 0.77, 0.87].map((t, i) => ({ foot: 184 + i * 47, tip: edgeAt(t) }));
+  const grown = veins.map(({ foot, tip: [x, y] }) => `M${foot} 200Q${n(foot + (x - foot) * 0.35)} ${n(200 + (y - 200) * 0.62)} ${n(x)} ${n(y)}`).join('');
+  // Fine veins between each pair, like an engraving's.
+  const fine = veins.slice(1).flatMap(({ foot, tip }, i) => {
+    const before = veins[i]!;
+    return [0.3, 0.48, 0.66, 0.82].map((k) => {
+      const on = (f: number, [x, y]: Point): Point => [f + (x - f) * k * (0.7 + 0.3 * k), 200 + (y - 200) * k * (1.24 - 0.24 * k)];
+      const [ax, ay] = on(before.foot, before.tip);
+      const [bx, by] = on(foot, tip);
+      return `M${n(ax)} ${n(ay)}Q${n((ax + bx) / 2 + 5)} ${n((ay + by) / 2 - 7)} ${n(bx)} ${n(by)}`;
+    });
+  }).join('');
+  // The same veins, reasoned: straight, noded and triangulated.
+  const nodes = veins.map(({ foot, tip }) => {
+    const [x, y] = mirror(tip);
+    return { foot, edge: [x, y] as Point, mid: [foot + (x - foot) * 0.5, 200 + (y - 200) * 0.52] as Point };
+  });
+  const mesh = nodes.map(({ foot, mid, edge }, i) => {
+    const next = nodes[i + 1];
+    const across = next ? `L${n(next.mid[0])} ${n(next.mid[1])}L${n(mid[0])} ${n(mid[1])}L${next.foot} 200` : '';
+    return `M${foot} 200L${n(mid[0])} ${n(mid[1])}L${n(edge[0])} ${n(edge[1])}${across}`;
+  }).join('');
+  const dots = nodes.flatMap(({ foot, mid, edge }) => [[foot, 200] as Point, mid, edge]).map(([x, y]) => `M${n(x)} ${n(y)}h0`).join('');
+  const low = EDGE.map(mirror);
+  const square = ([x, y]: Point): string => `M${x - 5} ${y - 5}h10v10h-10z`;
+  return (
+    shape('M0 0H640V400H0Z', 'fill="var(--color-paper)"') +
+    '<defs><pattern id="draft-grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0V40H0" stroke="var(--color-mist-100)" stroke-width="2"/></pattern></defs>' +
+    shape('M0 0H640V400H0Z', 'fill="url(#draft-grid)"') +
+    // Construction: the circles the lobe comes from, the axis, the width.
+    group(
+      'stroke="var(--color-fern-400)" stroke-width="1.2"',
+      '<circle cx="236" cy="258" r="81"/><circle cx="236" cy="258" r="3"/><circle cx="380" cy="136" r="196" stroke-dasharray="3 6"/>',
+      shape('M168 372H574M168 364V380M574 364V380M236 160V356M140 258H332'),
+    ) +
+    group(
+      'stroke="var(--color-moss-800)"',
+      draw(curve(EDGE), 0.2, 'stroke-width="3" fill="var(--color-lichen-300)"'),
+      draw(curve(low), 0.6, 'stroke-width="2" fill="var(--color-paper)" fill-opacity=".72"'),
+      draw(fine, 0.9, 'stroke-width=".9"'),
+      draw(grown, 0.5, 'stroke-width="2"'),
+      draw(mesh, 1, 'stroke-width="1.1"'),
+      shape(dots, 'stroke-width="7"'),
+      // The root, and the leaf's stalk off it.
+      group('stroke="var(--color-moss-600)" stroke-width="4"', draw('M64 0V400'), draw('M64 128C66 176 104 200 168 200H574', 0.2, 'stroke-width="3"')),
+    ) +
+    // The curve's handles, and the pen that sets them.
+    group(
+      'stroke="var(--color-clay)" stroke-width="1.6" fill="var(--color-paper)"',
+      shape(`M${low[2]}L${low[3]}L${low[4]}M${low[5]}L${low[6]}`),
+      shape([low[0]!, low[3]!, low[6]!].map(square).join('')),
+      [low[2]!, low[4]!, low[5]!].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="4.5" fill="var(--color-clay)"/>`).join(''),
+    ) +
+    '<g transform="translate(470 250) rotate(-42)" stroke="var(--color-ink)" stroke-width="2"><path d="M0 0C-4 18-15 30-14 46L-9 58H9L14 46C15 30 4 18 0 0Z" fill="var(--color-blush-200)"/><path d="M-10 58H10V84H-10Z" fill="var(--color-moss-800)"/><path d="M0 2V32"/><circle cy="36" r="3.5" fill="var(--color-paper)"/></g>' +
+    // The brand it leads to: its letters and its colours.
+    '<text x="500" y="92" font-family="var(--font-display)" font-size="76" fill="var(--color-ink)">Aa</text>' +
+    ['moss-800', 'lichen-300', 'poro-600', 'blush-200'].map((color, i) => `<circle cx="${512 + i * 25}" cy="118" r="9" fill="var(--color-${color})"/>`).join('')
+  );
+}
+
+function flowering(): string {
+  /** The poró's flower, a flame of petals from one point: the far ones, then the near. */
+  const petals = (turns: readonly number[], tone: 400 | 600, size: number, grow: number, at: number): string =>
+    group(
+      `fill="var(--color-poro-${tone})"`,
+      ...turns.map((turn, i) => {
+        const long = (size + i * grow).toFixed(2);
+        return open(PETAL_ID, 400, 192, turn, `${turn < 0 ? '' : '-'}${long} ${long}`, at + i * 0.07);
+      }),
+    );
+  const token = (y: number, art: string): string => group(`transform="translate(580 ${y})"`, '<circle r="33" fill="var(--color-paper)"/>', art);
+  return (
+    shape('M0 0H640V400H0Z', 'fill="var(--color-lichen-300)"') +
+    '<ellipse cx="330" cy="356" rx="196" ry="13" fill="var(--color-moss-800)" opacity=".16"/>' +
+    group(
+      'stroke="var(--color-moss-800)" stroke-width="2.4"',
+      // The root, and what it feeds.
+      group('stroke-width="4"', draw('M64 0V400'), draw('M64 210C66 280 98 300 144 300', 0.3, 'stroke-width="3"')),
+      draw('M508 130C530 130 524 84 547 84M508 200H547M508 270C530 270 524 316 547 316', 1.2, 'stroke-width="3"'),
+      // The site.
+      shape('M156 66H496A12 12 0 0 1 508 78V332A12 12 0 0 1 496 344H156A12 12 0 0 1 144 332V78A12 12 0 0 1 156 66Z', 'fill="var(--color-paper)"'),
+      shape('M144 100H508M222 77H380A6 6 0 0 1 380 90H222A6 6 0 0 1 222 77Z'),
+      shape('M164 83h0M180 83h0M196 83h0', 'stroke-width="7"'),
+      shape('M312 118H488V326H312Z', 'fill="var(--color-blush-100)"'),
+      shape('M312 290C350 262 372 284 408 270S462 264 488 276V326H312Z', 'fill="var(--color-moss-700)"'),
+      shape('M168 138H280M168 160H252', 'stroke-width="8"'),
+      shape('M168 190H288M168 206H276M168 222H284', 'stroke-width="2"'),
+      shape('M176 246H238A8 8 0 0 1 246 254V266A8 8 0 0 1 238 274H176A8 8 0 0 1 168 266V254A8 8 0 0 1 176 246Z', 'fill="var(--color-lichen-300)"'),
+      shape('M168 304H204M218 304H254M268 304H290', 'stroke-width="2"'),
+      // What is connected: the map, the calendar, the payment.
+      token(84, shape('M0 18C-9 6-13 1-13-6A13 13 0 0 1 13-6C13 1 9 6 0 18Z', 'fill="var(--color-poro-400)"') + '<circle cy="-6" r="4" fill="var(--color-paper)"/>'),
+      token(200, shape('M-15-11H15V15H-15ZM-15-3H15M-8-16V-8M8-16V-8', 'fill="var(--color-lichen-100)"') + shape('M-3 9L1 12L8 3', 'stroke="var(--color-clay)"')),
+      token(316, shape('M-18-12H18V12H-18Z', 'fill="var(--color-blush-200)"') + shape('M-18-4H18', 'stroke-width="5"') + shape('M-11 5H-2')),
+      // The plant.
+      draw('M396 326C410 290 392 240 400 192', 0.4, 'stroke-width="5"'),
+      group('fill="var(--color-lichen-300)" stroke-width="1"', open(LEAF_ID, 402, 292, 74, 3.2, 0.7), open(LEAF_ID, 399, 270, -70, 3, 0.8)),
+    ) +
+    group('stroke="var(--color-blush-100)" stroke-width="1.4"', `<defs>${PETAL}</defs>`, petals([-104, 104, -72, 72, -42, 42, -14, 14], 600, 1.05, 0.07, 0.8), petals([-88, 88, -56, 56, -27, 27, 0], 400, 0.72, 0.05, 1.3))
+  );
+}
+
+function rings(): string {
+  /** One ring, 100 across the half; every other is this one, sized and turned. */
+  const RING_ID = 'year-ring';
+  const wobble = (a: number): number => 1 + 0.035 * Math.sin(2 * a + 0.8) + 0.025 * Math.sin(3 * a + 2.1);
+  const shapeOf = smoothClosedPath(wobblyRing({ cx: 0, cy: 0, radius: 100, sx: 1.3, sy: 0.98, samples: 10, wobble }));
+  const on = (radius: number, a: number): Point => [Math.cos(a) * radius * wobble(a) * 1.3, Math.sin(a) * radius * wobble(a) * 0.98];
+  /** Some months are wider than others, as in a real trunk. */
+  const radii = [12, 24, 40, 51, 67, 79, 97, 109, 122, 140, 153, 171];
+  const bark = 186;
+  const checks = [0.5, 1.7, 2.5, 3.9, 5.6].map((a, i) => {
+    const [ax, ay] = on(30 + i * 9, a);
+    const [bx, by] = on(168, a + 0.05);
+    return `M${n(ax)} ${n(ay)}L${n(bx)} ${n(by)}`;
+  }).join('');
+  /** Painted from the bark in, so each lies on the one round it; opened from the heart out. */
+  const wood = (tone: number, first: number, last: number): string =>
+    group(
+      `fill="var(--color-moss-${tone})"`,
+      ...radii.slice(first, last).map((radius, i) =>
+        open(RING_ID, 0, 0, ((first + i) % 3) * 3 - 3, radius / 100, 0.2 + (first + i) * 0.13).replace('<g ', `<g stroke-width="${(160 / radius).toFixed(1)}" `),
+      ).reverse(),
+    );
+  /** One leaf a month, a twelfth of a turn further round and a ring further out. */
+  const months = radii.slice(0, -1).map((radius, i) => {
+    const a = -Math.PI / 2 + ((i + 1) * Math.PI) / 6;
+    const [x, y] = on(radius, a);
+    return open(LEAF_ID, x, y, (a * 180) / Math.PI + 122, +(1 + i * 0.13).toFixed(2), 0.3 + i * 0.13);
+  }).join('');
+  const [fx, fy] = on(171, -Math.PI / 2);
+  const bloom = [-72, 72, -38, 38, 0].map((turn, i) => open(PETAL_ID, fx, fy + 14, turn, turn < 0 ? 0.5 : '-.5 .5', 1.9 + i * 0.08)).join('');
+  const [jx, jy] = on(bark, Math.PI);
+  return (
+    `<defs><path id="${RING_ID}" d="${shapeOf}"/></defs>` +
+    shape('M0 0H640V400H0Z', 'fill="var(--color-moss-900)"') +
+    group(
+      'transform="translate(366 202)"',
+      group(
+        'stroke="var(--color-lichen-300)"',
+        // The root becomes the bark: the ring still growing.
+        `<use href="#${RING_ID}" transform="scale(${bark / 100})" fill="var(--color-moss-950)" stroke-width="2.15"/>`,
+        draw(`M-302-202C-302-112 ${n(jx)}-96 ${n(jx)} ${n(jy)}`, 0, 'stroke-width="4"'),
+        wood(800, 7, 12),
+        wood(700, 3, 7),
+        wood(600, 0, 3),
+      ),
+      shape(checks, 'stroke="var(--color-moss-900)" stroke-width="2"'),
+      group('fill="var(--color-lichen-300)" stroke="var(--color-moss-950)"', months),
+      group('fill="var(--color-poro-400)" stroke="var(--color-moss-900)" stroke-width="2.4"', bloom),
+    )
+  );
+}
+
+const scene = [shop, drafting, flowering, rings][stage]!();
+---
+
+<svg class="scene" viewBox="0 0 640 400" fill="none" aria-hidden="true" focusable="false" set:html={scene} />
+
+<style>
+  .scene {
+    display: block;
+    width: 100%;
+    height: auto;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.reveal--wait) .scene :global([pathLength]) {
+      /* The gap overshoots the line, or its round cap shows as a dot. */
+      stroke-dasharray: 1 1.1;
+      stroke-dashoffset: 1.05;
+    }
+
+    :global(.reveal--wait) .scene :global(use) {
+      scale: 0;
+    }
+
+    :global(.reveal--wait.is-in) .scene :global([pathLength]) {
+      animation: scene-draw 1.4s var(--ease-out) var(--at, 0s) forwards;
+    }
+
+    :global(.reveal--wait.is-in) .scene :global(use) {
+      animation: scene-open 0.7s var(--ease-out) var(--at, 0s) forwards;
+    }
+  }
+
+  @keyframes scene-draw {
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  @keyframes scene-open {
+    to {
+      scale: 1;
+    }
+  }
+</style>

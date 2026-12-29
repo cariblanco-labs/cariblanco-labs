@@ -1,11 +1,13 @@
 ---
 /**
- * How we work, in four steps: one plant at four moments, side by side on
- * the same ground (two and two on phones). The drawing carries the order,
- * and so does the list. The closing band after it has the call to action.
+ * How we work, in four steps, top to bottom: one tall drawing in four scenes,
+ * with a root that runs down through all of them, and each step's words
+ * beside its scene (under it on phones, where the root runs on past them).
+ * The drawing carries the order, and so does the list. The closing band
+ * after it has the call to action.
  */
 import Plate from '@/components/ui/Plate.astro';
-import GrowthStage from '@/components/visuals/GrowthStage.astro';
+import ProcessScene from '@/components/visuals/ProcessScene.astro';
 import { useI18n } from '@/i18n';
 
 const { t } = useI18n(Astro);
@@ -22,10 +24,12 @@ const stages = [0, 1, 2, 3] as const;
 
     <ol class="home-process__steps" role="list">
       {t.homeProcess.steps.map((step, index) => (
-        <li class="home-process__step reveal reveal--still" style={`--i:${index}`}>
-          <div class="home-process__plant"><GrowthStage stage={stages[index] ?? 3} /></div>
-          <h3>{step.title}</h3>
-          <p>{step.text}</p>
+        <li class="home-process__step reveal reveal--still">
+          <ProcessScene stage={stages[index] ?? 3} />
+          <div class="home-process__words">
+            <h3>{step.title}</h3>
+            <p>{step.text}</p>
+          </div>
         </li>
       ))}
     </ol>
@@ -68,55 +72,44 @@ const stages = [0, 1, 2, 3] as const;
   }
 
   .home-process__steps {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
     margin-top: var(--space-6);
   }
 
+  /* The scenes touch: they are one drawing. The words start on the intro's
+     column. */
   .home-process__step {
-    padding-right: var(--space-5);
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--col-gap);
+    align-items: center;
   }
 
-  /* The ground runs under all four: each step draws its stretch of it. */
-  .home-process__plant {
-    height: 10rem;
-    margin-right: calc(var(--space-5) * -1);
-    margin-bottom: var(--space-5);
-    border-bottom: 1.5px solid var(--color-moss-800);
+  .home-process__step > :global(.scene) {
+    grid-column: 1 / 8;
+    width: calc(100% - var(--space-5));
   }
 
-  .home-process__step h3 {
+  @media (min-width: 701px) {
+    .home-process__step:last-child > :global(.scene) {
+      border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+    }
+  }
+
+  .home-process__words {
+    grid-column: 8 / -1;
+  }
+
+  .home-process__words h3 {
     margin-bottom: var(--space-3);
-    font-size: var(--text-lg);
-    line-height: 1.2;
+    font-size: var(--text-2xl);
+    line-height: var(--leading-snug);
   }
 
-  .home-process__step > p {
-    max-width: 30ch;
+  .home-process__words p {
+    max-width: 34ch;
     color: var(--color-text-soft);
-  }
-
-  @media (max-width: 900px) {
-    .home-process__steps {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      row-gap: var(--space-6);
-      margin-top: var(--space-5);
-    }
-
-    /* The first two are still small: no empty sky over them. */
-    .home-process__plant {
-      display: flex;
-      align-items: flex-end;
-    }
-
-    .home-process__plant :global(.growth) {
-      flex: none;
-      height: 10rem;
-    }
-
-    .home-process__step:nth-child(-n + 2) .home-process__plant {
-      height: 5rem;
-    }
+    font-size: var(--text-md);
+    line-height: var(--leading-lead);
   }
 
   @media (max-width: 700px) {
@@ -127,6 +120,36 @@ const stages = [0, 1, 2, 3] as const;
     .home-process__head h2,
     .home-process__head > p {
       grid-column: 1;
+    }
+
+    /* Edge to edge, with the words under each scene. */
+    .home-process__step {
+      display: block;
+      margin-inline: calc(var(--gutter) * -1);
+    }
+
+    .home-process__step > :global(.scene) {
+      width: 100%;
+    }
+
+    .home-process__words {
+      position: relative;
+      padding: var(--space-6) var(--gutter) var(--space-7) calc(10% + var(--space-5));
+    }
+
+    .home-process__step:last-child .home-process__words {
+      padding-bottom: 0;
+    }
+
+    /* The root, from one scene to the next: x = 64 of 640, 4 units wide. */
+    .home-process__step:not(:last-child) .home-process__words::before {
+      content: '';
+      position: absolute;
+      inset-block: 0;
+      left: 10%;
+      width: 0.625%;
+      translate: -50%;
+      background: var(--color-moss-600);
     }
   }
 </style>
