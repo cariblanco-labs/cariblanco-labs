@@ -18,8 +18,8 @@ const { t } = useI18n(Astro);
     </header>
 
     <div class="faq__list">
-      {t.services.faq.map((item, index) => (
-        <details class="faq__item" open={index === 0 ? true : undefined}>
+      {t.services.faq.map((item) => (
+        <details class="faq__item">
           <summary>
             <span>{item.q}</span>
             <svg class="faq__mark" viewBox="0 0 16 16" aria-hidden="true" focusable="false">

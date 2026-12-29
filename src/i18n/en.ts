@@ -67,7 +67,7 @@ export const en = {
         'Webpages with a Google profile, loyalty cards in Apple or Google Wallet, a reservation system with reminders, e-commerce that takes card and SINPE Móvil, and marketing with short videos and reviews. For companies and organizations in Costa Rica.',
       eyebrow: 'Services',
       heading: 'What we build, connect, and look after.',
-      lede: 'Services that stand on their own or work together. For companies, businesses, and organizations; every job starts with a conversation and a written scope.',
+      lede: 'On their own or together. Every job starts with a conversation and a written scope.',
     },
     nosotros: {
       title: 'About Cariblanco Labs',
@@ -75,7 +75,7 @@ export const en = {
         'Cariblanco Labs is a boutique, AI-native consultancy based in Costa Rica. A premium service for businesses and organizations.',
       eyebrow: 'About',
       heading: "We look after your business's website.",
-      lede: 'A boutique, AI-native consultancy based in Costa Rica. A premium service for businesses and organizations.',
+      lede: 'A boutique, AI-native consultancy based in Costa Rica.',
       closeTitle: "Let's talk about your business.",
     },
     contacto: {
@@ -101,7 +101,7 @@ export const en = {
     /** One sentence in two parts: `titleEm` is the accent, on its own line. */
     title: 'We transform your business for a new era of',
     titleEm: 'artificial intelligence',
-    lede: 'We are an AI-native consultancy based in Costa Rica. We provide a premium, hands-on service to help your business grow.',
+    lede: 'An AI-native consultancy in Costa Rica. A premium, hands-on service to help your business grow.',
     rootGeo: 'AI SEO',
     startConversation: "Let's talk",
     writeWhatsApp: "Let's talk",
@@ -109,25 +109,26 @@ export const en = {
   grandSlam: {
     eyebrow: 'Business on autopilot',
     title: 'Get found, booked and chosen again.',
-    text: 'One team for your website, reviews, bookings and regulars.',
-    promiseLabel: 'The offer',
+    text: 'One team for all of it.',
     /** One sentence: `promiseEm` ends it, in the accent colour. */
-    promise: 'We make sure your business thrives in the age of artificial intelligence, with end-to-end solutions that bring you',
+    promise: 'End-to-end solutions, with artificial intelligence, that bring you',
     promiseEm: 'more customers.',
-    packageLabel: 'How your plan is built',
-    packageTitle: 'One base plan. Modules for what your business needs.',
-    coreLabel: 'Base plan',
-    core: ['Website', 'Review NFC tag'],
-    modulesLabel: 'Modules you can add',
-    modules: [
-      { name: 'Loyalty card', text: 'Stamps or points in Apple or Google Wallet. For cafés, gyms and shops.' },
-      { name: 'Bookings and appointments', text: 'Online booking and an automatic reminder the day before. For clinics, hotels and restaurants.' },
-      { name: 'Online store and payments', text: 'A catalog, with card and SINPE Móvil payments. For shops and stores.' },
-      { name: 'Marketing videos', text: 'Short videos every month for your social media. For restaurants, hotels and gyms.' },
-    ],
+    packageTitle: 'One initial phase. Add\u00a0what\u00a0you\u00a0need.',
+    /** The initial phase: the website, and the optimization that comes with it. */
+    coreLabel: 'Initial phase',
+    core: 'A premium, high-\u2060quality website',
+    coreOptimizationLabel: 'Optimization included',
+    coreOptimization: ['Google Business Profile', 'SEO', 'GEO (generative engine optimization)'],
+    /** One short line each: their names come from `services.items`, their drawings from `ServiceSketch`. */
+    modules: {
+      lealtad: 'Stamps or points in Apple or Google Wallet.',
+      reservas: 'Online booking and a reminder the day before.',
+      tienda: 'A catalog, with card and SINPE Móvil payments.',
+      marketing: 'Short videos every month for your social media.',
+    },
     setupLabel: 'Launch',
-    setupTitle: 'Initial setup, then monthly care.',
-    setupText: 'One clear structure: an initial setup, then a monthly plan that covers hosting and maintenance.',
+    setupTitle: 'Initial phase, then monthly care.',
+    setupText: 'The monthly plan covers hosting and maintenance.',
   },
   positioning: {
     eyebrow: 'Where we start',
@@ -177,27 +178,25 @@ export const en = {
   homeProcess: {
     label: 'How we work',
     title: 'From understanding your business to improving it each month.',
-    intro: 'We combine human judgment with AI tools to work quickly and closely with you.',
+    intro: 'Human judgment, with AI tools.',
     steps: [
       {
         title: 'Get to know your business',
-        text: 'A short call to understand your customers, your offer, and your competition.',
+        text: 'A short call about your customers and your offer.',
       },
       {
         title: 'Design with AI',
-        text: 'We prepare brand and copy proposals in days, not weeks, then refine them with you.',
+        text: 'Brand and copy proposals in days, not weeks.',
       },
       {
         title: 'Publish',
-        text: 'Your site goes live with a domain, form, and WhatsApp connected.',
+        text: 'Your site goes live, with everything connected.',
       },
       {
         title: 'Improve every month',
-        text: 'We make changes, add sections, and update content for as long as you subscribe.',
+        text: 'Changes and current content for as long as you subscribe.',
       },
     ],
-    closing: 'Tell us what you need; we will prepare the way forward.',
-    cta: 'Tell us about your business',
   },
   cta: {
     eyebrow: "Let's begin",
@@ -207,7 +206,7 @@ export const en = {
     writeWhatsApp: 'Write to us on WhatsApp',
   },
   services: {
-    talk: 'Let’s talk about this service',
+    talk: 'Let’s talk',
     includesLabel: 'Includes',
     separateLabel: 'Paid separately, in your name',
     faqLabel: 'Frequently asked questions',
@@ -215,7 +214,7 @@ export const en = {
     faq: [
       {
         q: 'What are SEO and GEO?',
-        a: 'SEO is what makes your business show up when someone searches for it on Google. GEO (Generative Engine Optimization) is the same for artificial intelligence: when someone asks ChatGPT, Gemini, or an AI agent for a business like yours, the AI knows about you and has what it needs to recommend you. Both come with your website: clear copy, structured data, an up-to-date Google profile, and real reviews.',
+        a: 'SEO makes your business show up on Google. GEO (Generative Engine Optimization) does the same with artificial intelligence: ChatGPT or Gemini know about you and have what they need to recommend you. Both come with your website.',
       },
       {
         q: 'How much does it cost?',
@@ -241,74 +240,69 @@ export const en = {
     items: {
       sitio: {
         name: 'Webpage',
-        summary: 'A clear site on mobile and your business on Google Maps, with hours and contact kept current.',
+        summary: 'A clear site on mobile and your business kept current on Google Maps.',
         purpose: 'So people find you and write to you.',
-        support:
-          'For companies, businesses, and organizations whose services and hours live in messages or on a loose profile. People who look you up on Google or the map do not reach a current page.',
+        support: 'For companies, businesses, and organizations.',
         includes: [
-          'Design and build for mobile and desktop',
-          'A verified Google Business Profile: hours, photos, services, and location',
-          'A button and form that reach your WhatsApp or email',
-          'SEO and GEO: your business shows up on Google, and AI assistants like ChatGPT or Gemini understand it and can recommend it',
+          'Design for mobile and desktop',
+          'A verified Google Business Profile',
+          'A button and form to your WhatsApp or email',
+          'SEO and GEO: visible on Google and to AI',
         ],
-        separate: ['The .cr or .com domain, registered in your name'],
+        separate: ['The .cr or .com domain'],
       },
       lealtad: {
         name: 'Loyalty Cards',
-        summary: 'A digital card with your brand, in Apple Wallet or Google Wallet, that your customer carries on their phone.',
+        summary: 'A digital card with your brand, on your customer’s phone.',
         purpose: 'So your customers come back.',
-        support:
-          'For cafés, restaurants, gyms, and shops that stamp a paper card today, or have no way to reward the people who return.',
+        support: 'For cafés, restaurants, gyms, and shops.',
         includes: [
           'The card, designed with your brand',
           'Ready for Apple Wallet and Google Wallet',
-          'A code or a link to save it on the phone',
-          'The rules you set: stamps, visits, or points',
+          'A code or link to save it',
+          'Your rules: stamps, visits, or points',
         ],
         separate: [],
       },
       reservas: {
         name: 'Reservation system',
-        summary: 'Your customer books online, the appointment lands in your calendar, and the reminder goes out on its own the day before.',
+        summary: 'Your customer books online and it lands in your calendar.',
         purpose: 'So people book without waiting for a reply.',
-        support:
-          'For clinics, restaurants, hotels, and service businesses that take bookings by message or phone today, and write them down by hand.',
+        support: 'For clinics, restaurants, hotels, and services.',
         includes: [
           'Online booking with your hours and services',
-          'A link to book from your site, WhatsApp, or social media',
-          'Every booking in your calendar, such as Google Calendar',
+          'A link for your site, WhatsApp, and social media',
+          'Connected to your calendar, such as Google Calendar',
           'An automatic reminder the day before',
         ],
-        separate: ['Per-message WhatsApp charges, if reminders go out that way'],
+        separate: ['WhatsApp’s per-message charges, if you use it'],
       },
       tienda: {
         name: 'E-commerce',
         summary: 'To sell online and get paid by card or SINPE Móvil.',
         purpose: 'So people can pay you without going through the chat.',
-        support:
-          'For businesses that take SINPE Móvil today and confirm it with a screenshot, or that handle orders or stock by hand.',
+        support: 'For shops that take payments or orders by hand.',
         includes: [
           'An online store or catalog',
-          'Card and SINPE Móvil payments, in colones or dollars',
-          'Orders that reach you organized',
-          'Technical SEO: speed and structured data',
+          'Payments in colones or dollars',
+          'Organized orders',
+          'Technical SEO and speed',
         ],
         separate: [
-          'The payment gateway’s commission on each sale',
-          'The platform plan, if the store runs on Shopify',
-          'New photos or video, if you have no material',
+          'The gateway’s commission on each sale',
+          'The Shopify plan, if the store runs there',
+          'New photos or video, if needed',
         ],
       },
       marketing: {
         name: 'Marketing',
         summary: 'Short videos every month and an easy way to ask for Google reviews.',
         purpose: 'So people see you and recommend you.',
-        support:
-          'For businesses that are short on social content, or that lose reviews because nobody follows up.',
+        support: 'For businesses with no time for social media or reviews.',
         includes: [
-          'Short marketing videos every month',
-          'An NFC tag that opens the Google review form',
-          'Google profile kept current: hours, photos, and services',
+          'Short videos for your social media',
+          'An NFC tag to ask for reviews',
+          'A Google profile kept current',
         ],
         separate: [],
       },
@@ -320,23 +314,23 @@ export const en = {
     and: 'and',
     statement: 'We talk, we put the scope in writing, and you see real progress.',
     statementMore:
-      'We prefer a few tools, well connected, made to last and for the people who use them every day.',
+      'A few tools, well connected and made to last.',
     cariblanco: {
       label: 'The name',
       title: 'Why a cariblanco?',
-      text: "The cariblanco (white-faced capuchin) is from here: it moves branch to branch through Costa Rica's forests. Three things about it are how we work.",
+      text: "The cariblanco, a white-faced capuchin, is from Costa Rica's forests. We work the way it does.",
       traits: [
         {
           title: 'Curious',
-          text: 'We ask until we understand how your business works today, before proposing anything.',
+          text: 'We ask until we understand your business.',
         },
         {
           title: 'Uses tools',
-          text: 'We pick the right tool for each job.',
+          text: 'The right one for each job.',
         },
         {
           title: 'Moves in a troop',
-          text: 'We work closely with you and your team, not as a job done from a distance.',
+          text: 'We work closely with you and your team.',
         },
       ],
     },
@@ -349,11 +343,11 @@ export const en = {
       },
       {
         title: 'Monthly care',
-        text: 'Your plan covers hosting and maintenance for the site, month after month.',
+        text: 'Hosting and maintenance included, month after month.',
       },
       {
         title: 'Focused marketing',
-        text: 'Short videos every month and an easy way to ask for Google reviews. We do not work with influencers.',
+        text: 'Short videos and Google reviews. No influencers.',
       },
     ],
   },

@@ -16,8 +16,9 @@
  *
  * Line work is drawn twice: a soft offset "emboss", then the ink, which
  * draws itself in three beats (first, later, last) when the sketch scrolls
- * into view. Colours come from custom properties so the same drawing sits
- * on mist or on moss. Reduced motion shows it finished. Decorative.
+ * into view. Each service has its own ground, the same wherever it is drawn,
+ * so its colour names it before its words do. Reduced motion shows it
+ * finished. Decorative.
  */
 import type { ServiceId } from '@/data/services';
 import Cariblanco from './Cariblanco.astro';
@@ -57,8 +58,11 @@ const pill = (x: number, y: number, w: number, h: number): string => sheet(x, y,
 /** The loyalty card's ten places: seven stamped, the last one the reward. */
 const places = Array.from({ length: 10 }, (_, i) => ({ x: 118 + (i % 5) * 34, y: i < 5 ? 130 : 163 }));
 
-const drawings: Record<ServiceId, { ground: [number, number, number, number]; lines: Line[] }> = {
+/** `view` is the drawing's viewBox, cropped close (4:3): it has to read on a
+    phone, half a column wide. */
+const drawings: Record<ServiceId, { view: string; ground: [number, number, number, number]; lines: Line[] }> = {
   sitio: {
+    view: '36 26 264 198',
     ground: [160, 212, 128, 12],
     lines: [
       // Browser window, toolbar and address bar.
@@ -82,6 +86,7 @@ const drawings: Record<ServiceId, { ground: [number, number, number, number]; li
     ],
   },
   lealtad: {
+    view: '32 18 268 201',
     ground: [164, 216, 126, 11],
     lines: [
       // The phone, with the wallet's other cards at the top.
@@ -96,6 +101,7 @@ const drawings: Record<ServiceId, { ground: [number, number, number, number]; li
     ],
   },
   reservas: {
+    view: '32 8 280 210',
     ground: [160, 214, 126, 11],
     lines: [
       // The vine it all hangs from.
@@ -114,6 +120,7 @@ const drawings: Record<ServiceId, { ground: [number, number, number, number]; li
     ],
   },
   tienda: {
+    view: '22 20 276 207',
     ground: [160, 200, 130, 12],
     lines: [
       // A parcel, ready to go: the box, its edges and the tape.
@@ -133,6 +140,7 @@ const drawings: Record<ServiceId, { ground: [number, number, number, number]; li
     ],
   },
   marketing: {
+    view: '22 12 292 219',
     ground: [160, 222, 130, 10],
     lines: [
       // The phone filming, on its tripod: frame marks, time and shutter.
@@ -157,8 +165,8 @@ const art = drawings[stage];
 const [gx, gy, grx, gry] = art.ground;
 ---
 
-<div class="sketch reveal">
-  <svg class="plan__draw" viewBox="0 0 320 240" fill="none" aria-hidden="true" focusable="false">
+<div class:list={['sketch', `sketch--${stage}`, 'reveal', 'reveal--still']}>
+  <svg class="plan__draw" viewBox={art.view} fill="none" aria-hidden="true" focusable="false">
     <ellipse class="plan__ground" cx={gx} cy={gy} rx={grx} ry={gry} />
 
     <g class="plan__emboss" stroke-linecap="round" stroke-linejoin="round">
@@ -267,24 +275,53 @@ const [gx, gy, grx, gry] = art.ground;
 
 <style>
   .sketch {
+    --sketch-bg: var(--color-lichen-200);
     --sketch-ink: var(--color-moss-800);
-    --sketch-emboss: var(--color-line-soft);
-    --sketch-leaf: var(--color-wash-leaf);
-    --sketch-ground: var(--color-wash);
+    --sketch-emboss: rgb(37 44 24 / 0.22);
+    --sketch-leaf: var(--color-lichen-300);
+    --sketch-ground: rgb(37 44 24 / 0.1);
     --sketch-bud: var(--color-clay);
-    /* Opaque fill for shapes that sit in front of others; the ground the
-       drawing is on. Also the outline where a monkey's arm crosses it. */
+    /* Opaque fill for shapes that sit in front of others. */
     --sketch-paper: var(--color-surface);
     --sketch-mark: var(--color-paper);
     /* Outline round the cariblanco: the paper on light, a line on dark. */
     --sketch-ring: var(--sketch-paper);
+    overflow: hidden;
+    padding: 6%;
+    background: var(--sketch-bg);
+  }
+
+  .sketch--lealtad {
+    --sketch-bg: var(--color-blush-200);
+  }
+
+  /* The night before the appointment: the reminder goes out. */
+  .sketch--reservas {
+    --sketch-bg: var(--color-moss-800);
+    --sketch-ink: var(--color-lichen-200);
+    --sketch-emboss: transparent;
+    --sketch-leaf: var(--color-moss-700);
+    --sketch-ground: rgb(12 14 9 / 0.35);
+    --sketch-bud: var(--color-poro-400);
+    --sketch-paper: var(--color-moss-900);
+    --sketch-ring: var(--color-fern-400);
+  }
+
+  .sketch--tienda {
+    --sketch-bg: var(--color-lichen-300);
+    --sketch-leaf: var(--color-lichen-100);
+  }
+
+  .sketch--marketing {
+    --sketch-bg: var(--color-blush-100);
   }
 
   .sketch :global(.plan__draw) {
     display: block;
     width: 100%;
     height: auto;
-    overflow: hidden;
+    /* Vines and shadows run on into the padding. */
+    overflow: visible;
     color: var(--sketch-ink);
   }
 
@@ -296,17 +333,16 @@ const [gx, gy, grx, gry] = art.ground;
   .sketch :global(.plan__ink) {
     fill: none;
     stroke: currentColor;
-    stroke-width: 1.25;
+    stroke-width: 1.5;
   }
 
   .sketch :global(.plan__emboss) {
     color: var(--sketch-emboss);
-    opacity: 0.9;
     transform: translate(1.6px, 2px);
   }
 
   .sketch :global(.plan__ink) {
-    stroke-width: 1.3;
+    stroke-width: 1.6;
   }
 
   .sketch :global(.plan__leaf) {
@@ -333,7 +369,7 @@ const [gx, gy, grx, gry] = art.ground;
   .sketch :global(.plan__booked) {
     fill: none;
     stroke: var(--sketch-bud);
-    stroke-width: 1.3;
+    stroke-width: 1.6;
   }
 
   .sketch :global(.plan__monkey) {
