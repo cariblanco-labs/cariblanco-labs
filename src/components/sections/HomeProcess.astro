@@ -347,6 +347,9 @@ const depths = { far: 3, mid: 3, near: 3 };
   }
 
   @media (max-width: 900px) {
+    /* The words reach further right here, so the dark frond stands further out. */
+    .home-process__depth--near svg:nth-child(3) { --x: 101%; --w: 9rem; }
+
     .home-process__steps {
       grid-column: 6 / -1;
     }
@@ -372,7 +375,7 @@ const depths = { far: 3, mid: 3, near: 3 };
     .home-process__depth--mid svg:nth-child(3) { --x: 88%; --y: 74%; --w: 11rem; --turn: -34deg; }
     .home-process__depth--near svg:nth-child(1) { --x: 95%; --y: 30%; --w: 9rem; --turn: -24deg; }
     .home-process__depth--near svg:nth-child(2) { display: none; }
-    .home-process__depth--near svg:nth-child(3) { --x: 94%; --y: 62%; --w: 9rem; --turn: -30deg; }
+    .home-process__depth--near svg:nth-child(3) { --x: 98%; --y: 62%; --w: 9rem; --turn: -30deg; }
 
     .home-process__grid {
       display: block;
