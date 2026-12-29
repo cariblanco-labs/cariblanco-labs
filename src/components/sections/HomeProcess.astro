@@ -1,31 +1,47 @@
 ---
 /**
- * How we work, in four steps, top to bottom, on one thin stem. Each step has
- * an animal of the Costa Rican forest: a cariblanco, curious; a toucan, with
- * colours like no other; a butterfly, out in the open; and a leafcutter ant,
- * which never stops. On wide screens the title stays beside them as they
- * pass. The closing band after it has the call to action.
+ * How we work, in four steps, top to bottom, on one thin stem. The site's
+ * cariblanco does each one: it looks closely at the business, sketches the
+ * proposal, gets out its toolbox, and tends what grows. It moves for a few
+ * seconds when a step comes into view, or is pointed at. On wide screens the
+ * title stays beside the steps as they pass. The closing band after it has
+ * the call to action.
  */
 import Plate from '@/components/ui/Plate.astro';
-import { body, headAt } from '@/components/visuals/cariblanco-parts';
+import { body, headAt, limb } from '@/components/visuals/cariblanco-parts';
 import { useI18n } from '@/i18n';
 
 const { t } = useI18n(Astro);
-/** The site's cariblanco, in its own colours on this light ground. */
-const monkey = (art: string) =>
-  `<g stroke-linecap="round" style="color:var(--color-fur);--cb-hood:var(--color-hood);--cb-face:var(--color-blush-200);--cb-ring:var(--color-surface);--cb-edge:var(--color-fern-400)">${art}</g>`;
+/** Head and shoulders, centred on x. */
+const shoulders = (x: number) => body(`<path d="M${x - 36} 96C${x - 36} 74 ${x - 22} 60 ${x} 60C${x + 22} 60 ${x + 36} 74 ${x + 36} 96Z"/>`);
+const face = (x: number) => headAt(x, 35, 1.3);
 const fill = (color: string, d: string) => `<path d="${d}" fill="var(--color-${color})"/>`;
-/** One animal for each step, on a 96 x 96 square. */
+const line = (color: string, width: number, d: string, attrs = '') => `<path d="${d}" stroke="var(--color-${color})" stroke-width="${width}" ${attrs}/>`;
+const leaf = (x: number, y: number, turn: number, i: number) =>
+  `<g transform="translate(${x} ${y}) rotate(${turn})"><path class="how-leaf" style="--i:${i}" d="M0 0C-9-4-10-14 0-21C10-14 9-4 0 0Z" fill="var(--color-lichen-300)"/></g>`;
+/** The gaps between the fingers of a hand closed on something that runs at `turn` degrees. */
+const fingers = (x: number, y: number, turn: number) =>
+  `<path transform="translate(${x} ${y}) rotate(${turn})" d="M-2-5.4V.6M2-5.4V.6" stroke="var(--cb-edge)" stroke-width="1.3"/>`;
+/** A hand whose arm is out of sight. */
+const hand = (x: number, y: number, turn: number) => limb(`M${x} ${y}h0`, 11) + fingers(x, y, turn);
+/** The cariblanco at each step, on a 96 x 96 square. */
 const shapes = [
-  monkey(body('<path d="M12 96C12 78 26 70 48 70C70 70 84 78 84 96Z"/>') + headAt(48, 44, 1.65)),
-  fill('fur', 'M4 96C8 80 12 68 12 48C12 26 20 13 36 13C52 12 60 24 58 40C57 60 66 76 72 96Z') + fill('lichen-200', 'M26 44C26 30 40 24 54 30C60 44 56 66 42 70C30 68 26 58 26 44Z') +
-    fill('lichen-300', 'M44 22C64 12 88 20 93 48C93 52 90 52 88 49C78 42 62 44 46 42Z') + fill('poro-400', 'M46 34C60 30 74 33 84 42C70 41 58 43 46 42Z') + fill('clay', 'M82 24C89 30 93 38 93 48C93 52 90 52 88 49C87 40 86 32 82 24Z') +
-    '<circle cx="37" cy="29" r="6.5" fill="var(--color-lichen-300)"/><circle cx="37" cy="29" r="3" fill="var(--color-fur)"/>',
-  '<g id="how-wing">' + fill('fur', 'M48 50C44 22 24 6 4 10C2 30 16 48 46 54C26 52 14 64 18 82C32 92 46 76 48 56Z') + fill('lichen-300', 'M40 40C34 26 24 17 12 16C13 28 24 38 40 44ZM41 58C32 58 24 64 25 77C34 80 42 70 43 60Z') + '</g><use href="#how-wing" transform="matrix(-1 0 0 1 96 0)"/><path d="M48 32V74" stroke="var(--color-fur)" stroke-width="5" stroke-linecap="round"/><path d="M48 32C46 22 42 16 36 14M48 32C50 22 54 16 60 14" stroke="var(--color-fur)" stroke-width="1.8" stroke-linecap="round"/>',
-  '<path d="M14 66C20 58 28 50 40 44" stroke="var(--color-moss-600)" stroke-width="3" stroke-linecap="round"/>' + fill('lichen-300', 'M30 50C24 26 42 6 88 4C94 34 76 56 30 50Z') + '<path d="M32 49C48 40 62 28 74 16" stroke="var(--color-moss-600)" stroke-width="2.4" stroke-linecap="round"/>' +
-    '<g stroke="var(--color-clay)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M38 74L30 80L26 92M44 75L46 82L42 92M50 74L60 80L62 92M20 66L8 58L4 64"/></g>' +
-    '<g fill="var(--color-clay)"><ellipse cx="22" cy="71" rx="10" ry="8.5"/><ellipse cx="43" cy="72" rx="11" ry="5.5"/><circle cx="57" cy="72" r="3.5"/><ellipse cx="75" cy="70" rx="17" ry="11" transform="rotate(-8 75 70)"/></g><circle cx="18" cy="69" r="2" fill="var(--color-fur)"/>',
+  // A magnifying glass, and the eye behind it.
+  shoulders(48) + '<g class="how-peer">' + face(48) + line('clay', 5, 'M65 40L78 62') +
+    '<circle cx="59.5" cy="31.5" r="9.5" fill="var(--color-lichen-200)" stroke="var(--color-clay)" stroke-width="4"/>' +
+    '<g class="cb__eyes"><circle cx="59.5" cy="31.5" r="5" fill="var(--color-fur)"/><circle cx="61.5" cy="29.5" r="1.6" fill="#fff"/></g>' + limb('M76 104C90 88 88 68 75 57', 8, [74, 56, 6]) + fingers(74, 56, 60) + '</g>',
+  // A sheet, and the line its pencil draws.
+  shoulders(48) + face(48) + fill('lichen-300', 'M8 69L60 64L63 92L11 97Z') + line('moss-800', 3.5, 'M18 86C22 72 30 70 31 78C32 88 42 86 49 74', 'class="how-line" pathLength="1"') +
+    '<g class="how-pencil">' + line('clay', 6, 'M56 66L69 51') + fill('blush-200', 'M49 74L51.4 65L57.4 70.4Z') + fill('fur', 'M49 74L50.1 69.9L52.8 72.4Z') + limb('M76 104C90 88 82 68 65 61', 8, [63, 59, 6]) + fingers(63, 59, -49) + '</g>' + hand(8, 85, 84),
+  // A wrench out of the toolbox.
+  shoulders(42) + face(42) + '<g class="how-wrench">' + line('moss-600', 6, 'M83 56V34') + fill('moss-600', 'M79 14.8V22L83 25L87 22V14.8A10 10 0 1 1 79 14.8Z') + '</g>' + limb('M68 90C92 90 93 72 84 57', 8, [83, 54, 6]) + fingers(83, 54, 90) +
+    line('blush-200', 4, 'M26 72V64H50V72', 'stroke-linejoin="round"') + fill('clay', 'M8 71H66A3 3 0 0 1 69 74V96H5V74A3 3 0 0 1 8 71Z') + line('blush-200', 2.5, 'M5 81H69', 'stroke-linecap="butt"') + fill('lichen-300', 'M32 77H42V86H32Z') + hand(15, 71, 0),
+  // A plant that puts out a leaf at a time, month after month.
+  shoulders(36) + face(36) + '<g class="how-plant">' + line('moss-600', 3.5, 'M74 72C73 56 80 44 77 24') + leaf(74, 64, -58, 0) + leaf(75, 56, 62, 1) + leaf(78, 40, -40, 2) + leaf(78, 35, 54, 3) +
+    '<circle cx="77" cy="20" r="6" fill="var(--color-poro-400)"/></g>' + fill('clay', 'M54 70H94V78H91L88 96H60L57 78H54Z') + limb('M8 104C22 94 42 94 58 86', 8, [60, 85, 6]) + fingers(60, 85, 78) + hand(91, 84, -80),
 ];
+/** Where its eyes go at each step: ahead, to the sheet, to the wrench, to the plant. */
+const looks = ['0.5px 0.5px', '-1px 1.6px', '1.8px -0.6px', '1.8px 0.6px'];
 ---
 
 <section class="section home-process" aria-labelledby="home-process-title">
@@ -38,7 +54,7 @@ const shapes = [
 
     <ol class="home-process__steps" role="list">
       {t.homeProcess.steps.map((step, index) => (
-        <li class="home-process__step reveal reveal--still">
+        <li class="home-process__step reveal reveal--still" style={`--look:${looks[index]}`}>
           <svg class="home-process__shape" viewBox="0 0 96 96" fill="none" aria-hidden="true" focusable="false" set:html={shapes[index]} />
           <h3>{step.title}</h3>
           <p>{step.text}</p>
@@ -47,6 +63,30 @@ const shapes = [
     </ol>
   </div>
 </section>
+
+<script>
+  /* The cariblanco moves once each time a step comes into view or is pointed at. */
+  const steps = document.querySelectorAll('.home-process__step');
+  const seen = new IntersectionObserver(
+    (entries) => {
+      for (const { target, isIntersecting, intersectionRatio } of entries) {
+        if (!isIntersecting) target.classList.remove('is-live');
+        else if (intersectionRatio >= 0.6) target.classList.add('is-live');
+      }
+    },
+    { threshold: [0, 0.6] },
+  );
+  for (const step of steps) {
+    seen.observe(step);
+    step.addEventListener('pointerenter', () => {
+      const shape = step.querySelector('svg');
+      if (!shape || shape.getAnimations({ subtree: true }).length > 0) return;
+      step.classList.remove('is-live');
+      shape.getBoundingClientRect(); // a style flush, so the animations start again
+      step.classList.add('is-live');
+    });
+  }
+</script>
 
 <style>
   .home-process {
@@ -93,11 +133,11 @@ const shapes = [
 
   .home-process__step {
     --shape: clamp(6rem, 11vw, 9.5rem);
-    --gap: 3.5rem;
+    --gap: clamp(3rem, 4.7vw, 4rem);
     position: relative;
     display: grid;
-    grid-template-columns: var(--shape) minmax(0, 1fr);
-    gap: var(--space-2) var(--space-6);
+    grid-template: 1fr auto auto 1fr / var(--shape) minmax(0, 1fr);
+    column-gap: var(--space-6);
   }
 
   .home-process__step:not(:last-child) {
@@ -117,22 +157,33 @@ const shapes = [
   }
 
   .home-process__shape {
-    grid-row: 1 / 3;
+    grid-row: 1 / -1;
     width: var(--shape);
     height: var(--shape);
+    overflow: visible;
+    clip-path: inset(-20% -20% 0); /* room to move, but on a level base */
+    stroke-linecap: round;
+    color: var(--color-fur);
+    --cb-hood: var(--color-hood);
+    --cb-face: var(--color-blush-200);
+    --cb-ring: var(--color-surface);
+    --cb-edge: var(--color-fern-400);
   }
 
   .home-process__step h3 {
-    align-self: end;
+    grid-row: 2;
+    margin-bottom: var(--space-2);
     font-size: var(--text-xl);
     line-height: 1.2;
   }
 
   .home-process__step > p {
+    grid-row: 3;
     max-width: 34ch;
     color: var(--color-text-soft);
     font-size: var(--text-md);
     line-height: var(--leading-lead);
+    text-wrap: balance;
   }
 
   @media (prefers-reduced-motion: no-preference) {
@@ -143,6 +194,110 @@ const shapes = [
     .reveal--wait.is-in::before {
       scale: 1;
       transition: scale 1.2s var(--ease-out);
+    }
+
+    /* As with every cariblanco, each move starts and ends at rest, within
+       5 seconds (WCAG 2.2.2). Origins are points of the 96 x 96 square. */
+    .is-live :global([class^='how-']) {
+      transform-box: view-box;
+    }
+
+    /* A look at the work (or at you), and two blinks. */
+    .is-live :global(.cb__eyes) {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: how-look 4.2s ease-in-out 0.3s;
+    }
+
+    .is-live :global(.how-peer) {
+      transform-origin: 48px 66px;
+      animation: how-peer 4.2s ease-in-out 0.3s;
+    }
+
+    .is-live :global(.how-line) {
+      stroke-dasharray: 1;
+      animation: how-line 4.2s linear 0.3s;
+    }
+
+    .is-live :global(.how-pencil) {
+      animation: how-pencil 4.2s linear 0.3s;
+    }
+
+    .is-live :global(.how-wrench) {
+      transform-origin: 83px 55px;
+      animation: how-wrench 4.2s ease-in-out 0.3s;
+    }
+
+    .is-live :global(.how-plant) {
+      transform-origin: 74px 72px;
+      animation: how-plant 4.2s ease-in-out 0.3s;
+    }
+
+    .is-live :global(.how-leaf) {
+      transform-box: border-box;
+      transform-origin: 50% 100%;
+      animation: how-leaf 2.6s var(--ease-out) calc(0.3s + var(--i) * 0.45s);
+    }
+  }
+
+  @keyframes how-look {
+    0%, 6%, 14%, 84%, 100% { translate: 0 0; scale: 1 1; }
+    10% { translate: 0 0; scale: 1 0.1; }
+    24%, 56%, 64%, 74% { translate: var(--look); scale: 1 1; }
+    60% { translate: var(--look); scale: 1 0.1; }
+  }
+
+  @keyframes how-peer {
+    0%, 100% { rotate: 0deg; }
+    26%, 44% { rotate: 6deg; }
+    66%, 78% { rotate: -5deg; }
+  }
+
+  /* The line goes, and the pencil draws it again. */
+  @keyframes how-line {
+    0%, 6%, 80%, 100% { stroke-dashoffset: 0; opacity: 1; }
+    14% { stroke-dashoffset: 0; opacity: 0; }
+    15%, 22% { stroke-dashoffset: 1; opacity: 0; }
+    23% { stroke-dashoffset: 1; opacity: 1; }
+  }
+
+  @keyframes how-pencil {
+    0%, 6%, 80%, 100% { translate: 0 0; }
+    22% { translate: -31px 12px; }
+    42% { translate: -21px -2px; }
+    58% { translate: -13px 10px; }
+  }
+
+  @keyframes how-wrench {
+    0%, 100% { rotate: 0deg; }
+    16%, 40%, 64% { rotate: 16deg; }
+    28%, 52%, 78% { rotate: -10deg; }
+  }
+
+  @keyframes how-plant {
+    0%, 100% { rotate: 0deg; }
+    30% { rotate: 3deg; }
+    68% { rotate: -2.5deg; }
+  }
+
+  @keyframes how-leaf {
+    0%, 100% { scale: 1; }
+    25% { scale: 0.25; }
+    65% { scale: 1.08; }
+  }
+
+  /* Tablets: the steps get the wider side, for their text. */
+  @media (max-width: 900px) {
+    .home-process__head {
+      grid-column: 1 / 6;
+    }
+
+    .home-process__steps {
+      grid-column: 6 / -1;
+    }
+
+    .home-process__step {
+      column-gap: var(--space-5);
     }
   }
 
@@ -161,13 +316,11 @@ const shapes = [
     }
 
     .home-process__steps {
-      margin-top: var(--space-section);
+      margin-top: var(--space-7);
     }
 
     .home-process__step {
       --shape: clamp(3.75rem, 20vw, 6rem);
-      --gap: var(--space-7);
-      grid-template-rows: auto 1fr;
       column-gap: var(--space-4);
     }
   }

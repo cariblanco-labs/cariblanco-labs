@@ -184,19 +184,19 @@ export const es = {
     steps: [
       {
         title: 'Conocemos su negocio',
-        text: 'Una llamada corta sobre sus clientes y su oferta.',
+        text: 'Escuchamos cómo trabaja, a quién atiende y qué necesita.',
       },
       {
-        title: 'Creamos su diseño exclusivo',
-        text: 'Propuestas de marca y textos en días, no semanas.',
+        title: 'Definimos la propuesta con usted',
+        text: 'A la medida de su negocio, con un alcance claro por escrito.',
       },
       {
-        title: 'Publicamos',
-        text: 'Su sitio sale en línea, con todo conectado.',
+        title: 'Diseñamos e implementamos',
+        text: 'Cuidamos cada detalle, hasta dejar todo funcionando.',
       },
       {
         title: 'Mantenemos y mejoramos cada mes',
-        text: 'Ajustes y contenido al día mientras siga suscrito.',
+        text: 'Seguimos de cerca con usted, atentos a lo que su negocio necesita.',
       },
     ],
   },
