@@ -185,7 +185,7 @@ export const en = {
         text: 'A short call about your customers and your offer.',
       },
       {
-        title: 'Design with AI',
+        title: 'Designed for you',
         text: 'Brand and copy proposals in days, not weeks.',
       },
       {

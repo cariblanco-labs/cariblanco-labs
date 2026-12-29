@@ -187,7 +187,7 @@ export const es = {
         text: 'Una llamada corta sobre sus clientes y su oferta.',
       },
       {
-        title: 'Diseñamos con IA',
+        title: 'Diseñamos a su medida',
         text: 'Propuestas de marca y textos en días, no semanas.',
       },
       {
