@@ -79,9 +79,14 @@ const pathname = Astro.url.pathname;
       box-shadow var(--duration-fast) var(--ease-out);
   }
 
-  a.lang-switch__opt:hover,
   a.lang-switch__opt:focus-visible {
     color: var(--color-text);
+  }
+
+  @media (hover: hover) {
+    a.lang-switch__opt:hover {
+      color: var(--color-text);
+    }
   }
 
   a.lang-switch__opt:focus-visible {

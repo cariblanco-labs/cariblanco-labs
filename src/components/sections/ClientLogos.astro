@@ -111,8 +111,10 @@ const SETS = 6;
     cursor: pointer;
   }
 
-  .clients__pause:hover {
-    background: var(--color-rule);
+  @media (hover: hover) {
+    .clients__pause:hover {
+      background: var(--color-rule);
+    }
   }
 
   .clients__pause:has(:focus-visible) {

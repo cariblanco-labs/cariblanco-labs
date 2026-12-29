@@ -406,9 +406,14 @@ const months = Array.from({ length: 12 }, (_, i) => {
     transition: translate var(--duration-base) var(--ease-out);
   }
 
-  .module a:hover .module__arrow,
   .module a:focus-visible .module__arrow {
     translate: 4px 0;
+  }
+
+  @media (hover: hover) {
+    .module a:hover .module__arrow {
+      translate: 4px 0;
+    }
   }
 
   .offer__launch {

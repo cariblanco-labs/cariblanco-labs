@@ -86,8 +86,10 @@ const { t } = useI18n(Astro);
     display: none;
   }
 
-  .faq__item summary:hover {
-    color: var(--color-moss-700);
+  @media (hover: hover) {
+    .faq__item summary:hover {
+      color: var(--color-moss-700);
+    }
   }
 
   .faq__mark {
