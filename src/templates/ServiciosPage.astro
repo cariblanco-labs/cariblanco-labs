@@ -75,8 +75,10 @@ const services = getServices(locale);
     transition: color var(--duration-fast) var(--ease-out);
   }
 
-  .index__link:hover {
-    color: var(--color-moss-600);
+  @media (hover: hover) {
+    .index__link:hover {
+      color: var(--color-moss-600);
+    }
   }
 
   .index__arrow {
@@ -91,8 +93,13 @@ const services = getServices(locale);
     transition: translate var(--duration-base) var(--ease-out);
   }
 
-  .index__link:hover .index__arrow,
   .index__link:focus-visible .index__arrow {
     translate: 0 3px;
+  }
+
+  @media (hover: hover) {
+    .index__link:hover .index__arrow {
+      translate: 0 3px;
+    }
   }
 </style>

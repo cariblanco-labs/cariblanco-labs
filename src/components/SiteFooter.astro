@@ -146,9 +146,14 @@ const nav = primaryNav(locale);
     color: var(--color-dark-text-muted);
   }
 
-  .site-footer__legal :global(a.lang-switch__opt:hover),
   .site-footer__legal :global(a.lang-switch__opt:focus-visible) {
     color: var(--color-dark-text);
+  }
+
+  @media (hover: hover) {
+    .site-footer__legal :global(a.lang-switch__opt:hover) {
+      color: var(--color-dark-text);
+    }
   }
 
   .site-footer__legal :global(.lang-switch__opt[aria-current='true']) {
@@ -199,10 +204,15 @@ const nav = primaryNav(locale);
     transition: color var(--duration-fast) var(--ease-out);
   }
 
-  .site-footer a:hover,
   .site-footer a:focus-visible,
   .site-footer a:active {
     color: var(--color-dark-text);
+  }
+
+  @media (hover: hover) {
+    .site-footer a:hover {
+      color: var(--color-dark-text);
+    }
   }
 
   @media (max-width: 700px) {

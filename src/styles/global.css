@@ -14,6 +14,9 @@
 
 html {
   -webkit-text-size-adjust: 100%;
+  /* No grey flash on tap. Hover styles sit behind `(hover: hover)` for the
+     same reason: touch browsers keep them on after a tap. */
+  -webkit-tap-highlight-color: transparent;
   scroll-behavior: smooth;
   scroll-padding-top: calc(var(--header-height) + var(--space-4));
   background-color: var(--color-bg);
@@ -239,9 +242,14 @@ main > .section--page:first-of-type {
     color var(--duration-fast) ease;
 }
 
-.link-underline:hover,
 .link-underline:focus-visible {
   background-size: 100% 1px;
+}
+
+@media (hover: hover) {
+  .link-underline:hover {
+    background-size: 100% 1px;
+  }
 }
 
 /* ---------- Accessibility helpers ---------- */
@@ -296,8 +304,10 @@ main > .section--page:first-of-type {
   transition: background-color var(--duration-fast) var(--ease-out);
 }
 
-.fold > summary:hover {
-  background: rgb(37 44 24 / 0.06);
+@media (hover: hover) {
+  .fold > summary:hover {
+    background: rgb(37 44 24 / 0.06);
+  }
 }
 
 .fold > summary::-webkit-details-marker,

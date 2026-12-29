@@ -49,8 +49,10 @@ const { t, path } = useI18n(Astro, localeProp);
   }
 
   /* A tilt of the head when you point at the name. */
-  .wordmark:hover :global(.wordmark__mark) {
-    rotate: -12deg;
+  @media (hover: hover) {
+    .wordmark:hover :global(.wordmark__mark) {
+      rotate: -12deg;
+    }
   }
 
   .wordmark--on-dark {
