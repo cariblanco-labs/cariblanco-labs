@@ -1,12 +1,13 @@
 ---
 /**
- * The services in full, one plate each: its name, what it is for, its
- * drawing on a mounted sheet with a line on what it is, who it is for, what
- * it includes and what the client pays third parties directly. On phones the
- * drawing opens each service, edge to edge, like the plate of a chapter.
+ * The services in full along one living vine. It grows down the page as the
+ * visitor scrolls, and at each service puts out a leaf that unfolds with the
+ * drawing on it, then the words. It ends in a poró flower, above the
+ * questions. On phones the vine runs down the left side.
  */
 import Button from '@/components/ui/Button.astro';
 import ServiceSketch from '@/components/visuals/ServiceSketch.astro';
+import { LEAF_ID } from '@/components/visuals/cariblanco-parts';
 import { getServices } from '@/data/services';
 import { routes, useI18n } from '@/i18n';
 
@@ -14,65 +15,122 @@ const { locale, t, path } = useI18n(Astro);
 const contact = path(routes.contacto);
 ---
 
-{getServices(locale).map((service, index) => (
-  <section
-    class:list={['section', 'section--page', 'detail', { 'detail--flip': index % 2 === 1 }]}
-    id={service.id}
-    aria-labelledby={`${service.id}-title`}
-  >
-    <div class="container detail__layout">
-      <div class="detail__head">
-        <h2 class="detail__name" id={`${service.id}-title`}>{service.name}</h2>
-        <p class="detail__purpose">{service.purpose}</p>
-      </div>
-
-      <figure class="detail__mount">
-        <ServiceSketch stage={service.id} />
-        <figcaption>{service.summary}</figcaption>
-      </figure>
-
-      <div class="detail__body">
-        <p class="detail__support">{service.support}</p>
-        <div class="detail__list">
-          <h3 class="detail__label">{t.services.includesLabel}</h3>
-          <ul class="detail__includes">
-            {service.includes.map((item) => <li>{item}</li>)}
-          </ul>
-        </div>
-        {service.separate.length > 0 && (
-          <div class="detail__list">
-            <h3 class="detail__label">{t.services.separateLabel}</h3>
-            <ul class="detail__separate">
-              {service.separate.map((item) => <li>{item}</li>)}
-            </ul>
+<section class="services" aria-label={t.pages.servicios.eyebrow}>
+  <div class="container">
+    <div class="services__path">
+      <div class="services__vine" aria-hidden="true">
+        <div class="services__grow">
+          <div>
+            {/* One bend of the vine, repeated for as long as the page needs. */}
+            <svg width="96" height="100%" fill="none" focusable="false">
+              <pattern id="service-vine" width="96" height="280" patternUnits="userSpaceOnUse">
+                <path d="M48 0q22 70 0 140t0 140" stroke="currentColor" stroke-width="3.5" />
+                <use href={`#${LEAF_ID}`} transform="translate(59 70) rotate(64) scale(2.2)" />
+                <use href={`#${LEAF_ID}`} transform="translate(37 210) rotate(-64) scale(1.8)" />
+              </pattern>
+              <rect width="96" height="100%" fill="url(#service-vine)" />
+            </svg>
           </div>
-        )}
-        <Button href={contact} variant="outline" class="btn--wrap detail__cta">
-          {t.services.talk}<span class="sr-only">: {service.name}</span>
-        </Button>
+        </div>
+        <svg class="services__flower" viewBox="-24 -6 48 48" focusable="false">
+          {[-52, -26, 0, 26, 52].map((turn) => <path d="M0 0C-7 10-6 26 0 36C6 26 7 10 0 0Z" transform={`rotate(${turn})`} />)}
+        </svg>
       </div>
+
+      {getServices(locale).map((service) => (
+        <article class="detail" id={service.id} aria-labelledby={`${service.id}-title`}>
+          <div class="detail__leaf" aria-hidden="true">
+            <svg class="detail__stem" viewBox="0 0 80 48" fill="none" focusable="false"><path d="M-10 46C30 46 58 30 80 1" /></svg>
+            <ServiceSketch stage={service.id} />
+          </div>
+          <div class="detail__words">
+            <h2 class="detail__name" id={`${service.id}-title`}>{service.name}</h2>
+            <p class="detail__purpose">{service.purpose}</p>
+            <p class="detail__what">{`${service.summary} ${service.support}`}</p>
+            <h3 class="detail__label">{t.services.includesLabel}</h3>
+            <ul class="detail__includes" role="list">
+              {service.includes.map((item) => <li>{item}</li>)}
+            </ul>
+            {service.separate.length > 0 && (
+              <>
+                <h3 class="detail__label">{t.services.separateLabel}</h3>
+                <ul class="detail__separate" role="list">
+                  {service.separate.map((item) => <li>{item}</li>)}
+                </ul>
+              </>
+            )}
+            <Button href={contact} variant="outline" class="btn--wrap detail__cta">
+              {t.services.talk}<span class="sr-only">: {service.name}</span>
+            </Button>
+          </div>
+        </article>
+      ))}
     </div>
-  </section>
-))}
+  </div>
+</section>
 
 <style>
-  .detail {
-    padding-block: var(--space-section-gap);
+  .services {
+    overflow: clip;
     border-bottom: 1px solid var(--color-rule-strong);
-    /* Reached from the index and the menus: starts right under the sticky
-       header, without the page's extra scroll-padding. */
-    scroll-margin-top: calc(var(--space-4) * -1);
   }
 
-  /* One column, in reading order: name, drawing, the rest. */
-  .detail__layout {
+  .services__path {
+    --reach: clamp(4rem, 7vw, 6rem); /* from the vine to a leaf */
+    position: relative;
     display: grid;
-    gap: var(--space-5);
+    gap: clamp(5rem, 9vw, 8rem);
+    padding-block: clamp(5rem, 9vw, 8rem) 11rem;
   }
 
-  .detail__head {
+  .services__vine {
+    position: absolute;
+    top: 0;
+    bottom: 6rem;
+    left: calc(50% - 48px);
+    width: 96px;
+    view-timeline: --service-vine block;
+    view-timeline-inset: auto 6%;
+  }
+
+  .services__grow {
+    height: 100%;
+    overflow: hidden;
+  }
+
+  .services__grow > div {
+    --grow: 100%;
+    height: 100%;
+  }
+
+  .services__grow svg {
+    display: block;
+    color: var(--color-moss-600);
+  }
+
+  .services__grow use {
+    fill: var(--color-lichen-300);
+  }
+
+  .services__flower {
+    position: absolute;
+    top: calc(100% - 0.35rem);
+    left: calc(50% - 1.75rem);
+    width: 3.5rem;
+    overflow: visible;
+    fill: var(--color-poro-400);
+    stroke: var(--color-poro-600);
+    stroke-width: 1;
+    transform-origin: 50% 12%;
+  }
+
+  .detail {
+    position: relative;
     display: grid;
-    gap: var(--space-3);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: calc(var(--reach) * 2);
+    align-items: center;
+    scroll-margin-top: var(--space-5);
   }
 
   .detail__name {
@@ -82,6 +140,7 @@ const contact = path(routes.contacto);
 
   .detail__purpose {
     max-width: 26ch;
+    margin-top: var(--space-3);
     font-family: var(--font-display);
     font-size: var(--text-xl);
     font-style: italic;
@@ -90,24 +149,16 @@ const contact = path(routes.contacto);
     color: var(--color-moss-600);
   }
 
-  .detail__body {
-    display: grid;
-    align-content: start;
-    justify-items: start;
-    gap: var(--space-5);
-  }
-
-  .detail__support {
-    max-width: 50ch;
+  .detail__what {
+    max-width: 44ch;
+    margin-top: var(--space-4);
     font-size: var(--text-md);
+    line-height: var(--leading-lead);
     color: var(--color-text-soft);
   }
 
-  .detail__list {
-    width: min(100%, 34rem);
-  }
-
   .detail__label {
+    margin-top: var(--space-5);
     margin-bottom: var(--space-2);
     font-family: inherit;
     font-size: var(--text-sm);
@@ -117,10 +168,11 @@ const contact = path(routes.contacto);
     color: var(--color-text-muted);
   }
 
-  .detail__includes li {
+  .detail__includes li,
+  .detail__separate li {
     display: grid;
     grid-template-columns: 1.25rem minmax(0, 1fr);
-    padding-block: 0.4rem;
+    padding-block: 0.3rem;
   }
 
   .detail__includes li::before {
@@ -138,126 +190,131 @@ const contact = path(routes.contacto);
     color: var(--color-text-soft);
   }
 
-  .detail__separate li {
-    display: grid;
-    grid-template-columns: 1.25rem minmax(0, 1fr);
-    padding-block: 0.25rem;
-  }
-
   .detail__separate li::before {
     content: '+';
     font-weight: var(--weight-semibold);
-    line-height: inherit;
-    color: var(--color-moss-600);
+    color: var(--color-moss-700);
   }
 
-  .detail__body :global(.detail__cta) {
-    margin-top: var(--space-2);
+  .detail__words :global(.detail__cta) {
+    margin-top: var(--space-5);
   }
 
-  /* The drawing sits on a mounted sheet, like a plate in a field guide. */
-  .detail__mount {
-    background: var(--color-surface);
-    border: 1px solid var(--color-rule-strong);
+  /* The drawing's ground is a leaf: held at its tip by a stem,
+     which unfolds from the vine. */
+  .detail__leaf {
+    --fold: -14deg;
+    position: relative;
+    transform-origin: calc(var(--reach) * -1) calc(var(--reach) * 0.57);
   }
 
-  .detail__mount figcaption {
-    padding: var(--space-4) var(--space-5);
-    font-size: var(--text-sm);
-    line-height: 1.5;
-    color: var(--color-text-soft);
+  .detail__leaf :global(.sketch) {
+    padding: 11% 13%;
+    border-radius: 0 42% 0 42%;
   }
 
-  /* Phones: the drawing opens the chapter, edge to edge, and its colour
-     parts one service from the next. The figure steps aside so its line can
-     follow the name. */
-  @media (max-width: 700px) {
-    .detail {
-      border-bottom: 0;
-      scroll-margin-top: calc(var(--space-4) * -1 - 1px);
-    }
-
-    /* Flush under the page's header, over the first section's own gap. */
-    .detail.detail {
-      padding-block: 0 4.5rem;
-    }
-
-    .detail__layout {
-      gap: var(--space-5);
-    }
-
-    .detail__mount {
-      display: contents;
-    }
-
-    .detail__mount :global(.sketch) {
-      order: -1;
-      margin-inline: calc(var(--gutter) * -1);
-      margin-bottom: var(--space-4);
-      padding: 2.5rem 14%;
-    }
-
-    /* Wide phones: the band stays a band. */
-    .detail__mount :global(.plan__draw) {
-      max-height: 14rem;
-    }
-
-    .detail__mount figcaption {
-      padding: 0;
-      font-size: var(--text-md);
-    }
-
-    .detail__support {
-      font-size: var(--text-base);
-      color: var(--color-text-muted);
-    }
-
-    .detail__list {
-      margin-top: var(--space-2);
-    }
-
-    .detail__label {
-      margin-bottom: var(--space-3);
-    }
-
-    .detail__includes li {
-      padding-block: 0.55rem;
-    }
-
-    .detail__separate li {
-      padding-block: 0.4rem;
-    }
-
-    .detail__body :global(.detail__cta) {
-      margin-top: var(--space-4);
-    }
+  .detail__stem {
+    position: absolute;
+    top: 0;
+    right: calc(100% - 1px);
+    width: var(--reach);
+    overflow: visible;
+    stroke: var(--color-moss-600);
+    stroke-width: 3.5;
+    stroke-linecap: round;
   }
 
-  /* Tablet and up: the words on one side and the plate on the other, in turn. */
   @media (min-width: 701px) {
-    .detail__layout {
-      grid-template: 'head plate' auto 'body plate' 1fr / minmax(0, 1.15fr) minmax(0, 0.85fr);
-      column-gap: clamp(3rem, 7vw, 7rem);
+    .detail:nth-of-type(odd) .detail__leaf {
+      order: 1;
     }
 
-    .detail--flip .detail__layout {
-      grid-template: 'plate head' auto 'plate body' 1fr / minmax(0, 0.85fr) minmax(0, 1.15fr);
+    .detail:nth-of-type(even) .detail__leaf {
+      --fold: 14deg;
+      transform-origin: calc(100% + var(--reach)) calc(var(--reach) * 0.57);
     }
 
-    .detail__head {
-      grid-area: head;
+    .detail:nth-of-type(even) .detail__leaf :global(.sketch) {
+      border-radius: 42% 0 42% 0;
     }
 
-    .detail__body {
-      grid-area: body;
+    .detail:nth-of-type(even) .detail__stem {
+      right: auto;
+      left: calc(100% - 1px);
+      scale: -1 1;
+    }
+  }
+
+  @media (max-width: 700px) {
+    .services__path {
+      --reach: 3rem;
+      gap: 5rem;
     }
 
-    /* The margin holds the outer frame line inside the column. */
-    .detail__mount {
-      grid-area: plate;
-      align-self: center;
-      margin: calc(0.5rem + 1px);
-      box-shadow: 0 0 0 0.5rem var(--color-bg), 0 0 0 calc(0.5rem + 1px) var(--color-rule);
+    .services__vine {
+      left: -52px;
     }
+
+    .detail {
+      grid-template-columns: minmax(0, 1fr);
+      row-gap: var(--space-5);
+      padding-left: var(--reach);
+    }
+
+    .detail__stem {
+      width: calc(var(--reach) + 0.5rem); /* to the vine, on either bend */
+    }
+
+    .services__flower {
+      left: calc(50% - 1.25rem);
+      width: 2.5rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    /* Where scroll timelines are missing, the vine is already grown. */
+    @supports (animation-timeline: view()) {
+      /* Transforms only: the box slides down while the vine in it stays. */
+      .services__grow,
+      .services__grow > div {
+        /* Longhands: the build folds a timeline into the `animation` shorthand,
+           which browsers then drop. */
+        animation-name: service-grow;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: --service-vine;
+        animation-range: entry-crossing 0% entry-crossing 100%;
+      }
+
+      /* Never below 60%, and done just inside the screen: however fast the
+         scroll, there is something to read. */
+      .detail__leaf,
+      .detail__words,
+      .services__flower {
+        animation-name: service-unfold;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: view();
+        animation-range: cover 0vh cover 26vh;
+      }
+
+      .detail__words {
+        animation-name: service-appear;
+        animation-range: cover 0vh cover 16vh;
+      }
+    }
+  }
+
+  @keyframes service-grow {
+    from { transform: translateY(var(--grow, -100%)); }
+  }
+
+  @keyframes service-unfold {
+    from { opacity: 0.6; transform: rotate(var(--fold, 0deg)) scale(0.7); }
+    40% { opacity: 1; }
+  }
+
+  @keyframes service-appear {
+    from { opacity: 0.6; transform: translateY(1.5rem); }
   }
 </style>
