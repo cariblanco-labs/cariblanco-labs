@@ -3,7 +3,6 @@ import Button from '@/components/ui/Button.astro';
 import LanguageSwitcher from '@/components/LanguageSwitcher.astro';
 import Wordmark from '@/components/Wordmark.astro';
 import Cariblanco from '@/components/visuals/Cariblanco.astro';
-import Terrain from '@/components/visuals/Terrain.astro';
 import { isCurrentPage, primaryNav } from '@/data/navigation';
 import { routes, useI18n } from '@/i18n';
 
@@ -45,14 +44,13 @@ const pages = primaryNav(locale).filter((item) => item.href !== contact);
 
       {/*
         The mobile menu uses the HTML popover API: no JavaScript is needed to
-        open, close (Escape / light dismiss) or manage focus.
+        open it, close it (Escape / light dismiss) or return focus here.
       */}
       <button
         class="menu-toggle"
         type="button"
         popovertarget="site-menu"
         aria-controls="site-menu"
-        aria-haspopup="dialog"
         aria-expanded="false"
       >
         <span class="menu-toggle__icon" aria-hidden="true">
@@ -62,14 +60,13 @@ const pages = primaryNav(locale).filter((item) => item.href !== contact);
         </span>
         <span class="menu-toggle__labels sr-only">
           <span class="menu-toggle__open">{t.nav.menuOpen}</span>
-          <span class="menu-toggle__close" aria-hidden="true">{t.nav.menuClose}</span>
+          <span class="menu-toggle__close">{t.nav.menuClose}</span>
         </span>
       </button>
     </div>
   </div>
 
   <div id="site-menu" class="site-menu" popover>
-    <Terrain preset="footer" class="site-menu__terrain" />
     <nav class="site-menu__nav" aria-label={t.nav.menuLabel}>
       <ul class="site-menu__list">
         {pages.map((item, index) => (
@@ -79,11 +76,8 @@ const pages = primaryNav(locale).filter((item) => item.href !== contact);
               href={item.href}
               aria-current={isCurrentPage(item.href, currentPath) ? 'page' : undefined}
             >
-              <span class="site-menu__text">
-                <span class="site-menu__label">{item.label}</span>
-                {item.summary && <span class="site-menu__summary">{item.summary}</span>}
-              </span>
-              <span class="site-menu__arrow" aria-hidden="true">→</span>
+              <span class="site-menu__label">{item.label}</span>
+              {item.summary && <span class="site-menu__summary">{item.summary}</span>}
             </a>
             {item.sections && (
               <ul class="site-menu__sections">
@@ -111,17 +105,22 @@ const pages = primaryNav(locale).filter((item) => item.href !== contact);
       var toggle = document.querySelector('.menu-toggle');
       if (!menu || !toggle || menu.dataset.fwMenuBound) return;
       menu.dataset.fwMenuBound = 'true';
-      var openLabel = toggle.querySelector('.menu-toggle__open');
-      var closeLabel = toggle.querySelector('.menu-toggle__close');
-      function sync() {
-        var open = menu.matches(':popover-open');
-        toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-        if (openLabel) openLabel.setAttribute('aria-hidden', open ? 'true' : 'false');
-        if (closeLabel) closeLabel.setAttribute('aria-hidden', open ? 'false' : 'true');
-      }
-      menu.addEventListener('toggle', sync);
-      toggle.addEventListener('click', function () {
-        requestAnimationFrame(sync);
+      // Before it shows or hides, however that came about: the page it covers
+      // is out of reach of Tab and screen readers while it is open.
+      menu.addEventListener('beforetoggle', function (event) {
+        var open = event.newState === 'open';
+        toggle.setAttribute('aria-expanded', String(open));
+        document.querySelectorAll('.skip-link, body > main, body > footer').forEach(function (part) {
+          part.inert = open;
+        });
+      });
+      // Wide enough for the links in the header: there is no button to close it.
+      matchMedia('(min-width: 1000px)').addEventListener('change', function (event) {
+        if (event.matches) menu.hidePopover();
+      });
+      // Back to a page kept in memory finds the menu closed.
+      window.addEventListener('pageshow', function (event) {
+        if (event.persisted) menu.hidePopover();
       });
       // A link to a section of this same page loads nothing: uncover the page.
       menu.addEventListener('click', function (event) {
@@ -142,6 +141,17 @@ const pages = primaryNav(locale).filter((item) => item.href !== contact);
     backdrop-filter: var(--glass-blur-strong);
     border-bottom: 1px solid var(--color-rule-strong);
     view-transition-name: site-header;
+  }
+
+  /* Menu open: the header and the panel are one moss sheet. The tokens
+     recolour the wordmark and language switch inside it. */
+  .site-header:has(.site-menu:popover-open) {
+    --color-text: var(--color-dark-text);
+    --color-text-muted: var(--color-dark-text-muted);
+    --color-rule-strong: var(--color-dark-rule);
+    --color-focus: var(--color-dark-accent);
+    background: var(--color-dark-bg);
+    color: var(--color-text);
   }
 
   .site-header__inner {
@@ -237,9 +247,11 @@ const pages = primaryNav(locale).filter((item) => item.href !== contact);
     transition: background-color var(--duration-fast) var(--ease-out);
   }
 
-  .menu-toggle:hover,
-  .menu-toggle:focus-visible {
-    background: rgb(23 27 18 / 0.06);
+  /* Not on touch, where a tap would leave it behind. */
+  @media (hover: hover) {
+    .menu-toggle:hover {
+      background: rgb(23 27 18 / 0.06);
+    }
   }
 
   .menu-toggle__icon {
@@ -327,21 +339,17 @@ const pages = primaryNav(locale).filter((item) => item.href !== contact);
     scroll-behavior: auto;
   }
 
-  /* ---- Menu panel: a moss sheet that opens out from the toggle ---- */
+  /* ---- Menu panel: a moss sheet that continues the header ---- */
   .site-menu {
     position: fixed;
     inset: var(--header-height) 0 0 0;
-    isolation: isolate;
     width: 100%;
     height: auto;
     max-height: none;
     margin: 0;
     padding: 0;
     border: 0;
-    /* Frosted moss: the page stays faintly visible behind the menu. */
-    background: var(--glass-deep);
-    -webkit-backdrop-filter: var(--glass-blur-strong);
-    backdrop-filter: var(--glass-blur-strong);
+    background: var(--color-dark-bg);
     color: var(--color-dark-text);
     --color-focus: var(--color-dark-accent);
     display: none;
@@ -352,12 +360,6 @@ const pages = primaryNav(locale).filter((item) => item.href !== contact);
 
   .site-menu:popover-open {
     display: flex;
-  }
-
-  .site-menu :global(.site-menu__terrain) {
-    inset: auto 0 0 0;
-    height: 70%;
-    opacity: 0.19;
   }
 
   /* The open menu fits the screen without scrolling: the list at the top,
@@ -374,28 +376,17 @@ const pages = primaryNav(locale).filter((item) => item.href !== contact);
     padding: clamp(var(--space-3), 3dvh, var(--space-6)) var(--gutter) 0;
   }
 
-  .site-menu__list > li {
+  .site-menu__list > li + li {
     border-top: 1px solid var(--color-dark-rule);
   }
 
-  .site-menu__list > li:last-child {
-    border-bottom: 1px solid var(--color-dark-rule);
-  }
-
   .site-menu__link {
-    position: relative;
-    display: flex;
-    align-items: center;
-    gap: var(--space-4);
-    min-height: 2.75rem;
-    padding: clamp(0.4rem, 1.7dvh, var(--space-4)) 0;
-  }
-
-  .site-menu__text {
-    flex: 1;
     display: flex;
     flex-direction: column;
+    justify-content: center;
     gap: 0.25rem;
+    min-height: 2.75rem;
+    padding: clamp(0.4rem, 1.7dvh, var(--space-4)) 0;
   }
 
   .site-menu__label {
@@ -412,31 +403,20 @@ const pages = primaryNav(locale).filter((item) => item.href !== contact);
     color: var(--color-dark-text-muted);
   }
 
-  .site-menu__arrow {
-    flex: none;
-    color: var(--color-dark-accent);
-    opacity: 0.5;
-  }
-
-  .site-menu__link:hover .site-menu__arrow,
-  .site-menu__link:focus-visible .site-menu__arrow {
-    opacity: 1;
-  }
-
-  /* The current page: in lichen, with a dot where the others have an arrow. */
+  /* The current page: in lichen, with a dot after its name. */
   .site-menu__link[aria-current='page'] .site-menu__label {
     color: var(--color-dark-accent);
   }
 
-  .site-menu__link[aria-current='page'] .site-menu__arrow {
-    width: 0.5rem;
-    height: 0.5rem;
-    margin-right: 0.25rem;
-    overflow: hidden;
-    text-indent: 1rem;
+  .site-menu__link[aria-current='page'] .site-menu__label::after {
+    content: '';
+    display: inline-block;
+    width: 0.4rem;
+    height: 0.4rem;
+    margin-left: 0.6rem;
+    vertical-align: middle;
     border-radius: 50%;
     background: currentColor;
-    opacity: 1;
   }
 
   /* The services, under their page. */
@@ -556,33 +536,34 @@ const pages = primaryNav(locale).filter((item) => item.href !== contact);
   }
 
   @media (prefers-reduced-motion: no-preference) {
-    /* Fades in and settles down from the header; leaves faster than it
-       came. Only opacity and translate move, so the frosted panel is not
-       repainted frame by frame. */
+    /* The header and the panel darken together; the panel leaves faster than
+       it came. */
+    .site-header,
+    .site-header :global(.wordmark) {
+      transition:
+        color var(--duration-fast) var(--ease-out),
+        background-color var(--duration-fast) var(--ease-out);
+    }
+
     .site-menu {
       opacity: 0;
-      translate: 0 -0.75rem;
       transition:
-        opacity 0.18s cubic-bezier(0.55, 0, 1, 0.45),
-        translate 0.18s cubic-bezier(0.55, 0, 1, 0.45),
+        opacity 0.18s var(--ease-out),
         overlay 0.18s allow-discrete,
         display 0.18s allow-discrete;
     }
 
     .site-menu:popover-open {
       opacity: 1;
-      translate: 0 0;
       transition:
         opacity 0.28s var(--ease-out),
-        translate 0.38s var(--ease-out),
-        overlay 0.38s allow-discrete,
-        display 0.38s allow-discrete;
+        overlay 0.28s allow-discrete,
+        display 0.28s allow-discrete;
     }
 
     @starting-style {
       .site-menu:popover-open {
         opacity: 0;
-        translate: 0 -0.75rem;
       }
     }
 
@@ -590,47 +571,20 @@ const pages = primaryNav(locale).filter((item) => item.href !== contact);
       animation: menu-peek 0.5s var(--ease-out) 0.3s both;
     }
 
-    /* Links rise in one after another, each under a rule that draws across. */
+    /* Links rise in one after another. */
     .site-menu:popover-open .site-menu__list > li,
     .site-menu:popover-open .site-menu__foot {
       animation: menu-rise 0.45s var(--ease-out) both;
       animation-delay: calc(0.06s + var(--i, 0) * 0.045s);
     }
 
-    .site-menu__list > li {
-      position: relative;
-      border-top-color: transparent;
-    }
-
-    .site-menu__list > li::before {
-      content: '';
-      position: absolute;
-      inset: -1px 0 auto 0;
-      height: 1px;
-      background: var(--color-dark-rule);
-      transform-origin: left center;
-    }
-
-    .site-menu:popover-open .site-menu__list > li::before {
-      animation: menu-rule 0.5s var(--ease-out) both;
-      animation-delay: calc(0.04s + var(--i, 0) * 0.045s);
-    }
-
-    .site-menu__label,
-    .site-menu__arrow {
-      transition:
-        translate 0.25s var(--ease-out),
-        opacity 0.25s var(--ease-out);
+    .site-menu__label {
+      transition: translate 0.25s var(--ease-out);
     }
 
     .site-menu__link:hover .site-menu__label,
     .site-menu__link:focus-visible .site-menu__label {
       translate: 0.35rem 0;
-    }
-
-    .site-menu__link:hover .site-menu__arrow,
-    .site-menu__link:focus-visible .site-menu__arrow {
-      translate: 0.25rem 0;
     }
   }
 
@@ -665,15 +619,6 @@ const pages = primaryNav(locale).filter((item) => item.href !== contact);
     }
   }
 
-  @keyframes menu-rule {
-    from {
-      scale: 0 1;
-    }
-    to {
-      scale: 1 1;
-    }
-  }
-
   /* Below 1000px, the menu button instead of the links. Today's two links
      fit from about 700px; the rest is room for longer labels and more pages. */
   @media (max-width: 999px) {
@@ -687,10 +632,16 @@ const pages = primaryNav(locale).filter((item) => item.href !== contact);
       justify-content: center;
       min-width: 2.75rem;
       min-height: 2.75rem;
+      /* The bars, not the padding round them, end on the page margin. */
+      margin-right: -0.75rem;
     }
 
     .site-header__actions {
       gap: var(--space-3);
+    }
+
+    .site-header__actions :global(.btn) {
+      min-height: 2.75rem;
     }
   }
 

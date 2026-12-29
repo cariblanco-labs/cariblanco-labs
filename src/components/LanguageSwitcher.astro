@@ -94,7 +94,8 @@ const pathname = Astro.url.pathname;
     background: var(--color-primary);
   }
 
-  @media (max-width: 900px) {
+  /* The widths with the menu button: sized for a finger. */
+  @media (max-width: 999px) {
     .lang-switch {
       min-height: 2.75rem;
     }
@@ -104,6 +105,17 @@ const pathname = Astro.url.pathname;
       align-items: center;
       justify-content: center;
       min-height: 2.5rem;
+    }
+
+    /* The tap area reaches 44px without widening the switch. */
+    a.lang-switch__opt {
+      position: relative;
+    }
+
+    a.lang-switch__opt::before {
+      content: '';
+      position: absolute;
+      inset: -0.2rem -0.3rem;
     }
   }
 </style>
