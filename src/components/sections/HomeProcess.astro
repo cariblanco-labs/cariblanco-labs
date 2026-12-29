@@ -169,7 +169,7 @@ const depths = { far: 3, mid: 2, near: 2 };
   .home-process__depth--far svg:nth-child(2) { --x: -8%; --y: 34%; --w: 40rem; --turn: 38deg; }
   .home-process__depth--far svg:nth-child(3) { --x: 66%; --y: 62%; --w: 38rem; --turn: -30deg; }
   .home-process__depth--mid svg:nth-child(1) { --x: 91%; --y: 5%; --w: 17rem; --turn: -62deg; }
-  .home-process__depth--mid svg:nth-child(2) { --x: -9%; --y: 62%; --w: 22rem; --turn: 40deg; }
+  .home-process__depth--mid svg:nth-child(2) { --x: -9%; --y: 62%; --w: min(22rem, 28vw); --turn: 40deg; }
   .home-process__depth--near svg:nth-child(1) { --x: -6%; --y: 23%; --w: 13rem; --turn: 30deg; }
   .home-process__depth--near svg:nth-child(2) { --x: 100%; --y: 80%; --w: 14rem; --turn: -40deg; }
 
@@ -198,21 +198,23 @@ const depths = { far: 3, mid: 2, near: 2 };
   .home-process__steps {
     grid-column: 1 / -1;
     display: grid;
-    gap: var(--space-6);
+    margin-top: var(--space-6);
   }
 
   /* The path crosses from side to side: the window and the cariblanco on it,
-     then the words. */
+     then the words, against one edge and then the other. */
   .home-process__step {
     --shape: clamp(8rem, 12vw, 10rem);
     display: grid;
-    grid-template: 'shape words' auto 'mock words' auto / minmax(0, 6fr) minmax(0, 5fr);
+    grid-template: 'shape words' auto 'mock words' auto / minmax(0, 10fr) minmax(0, 11fr);
     align-items: center;
-    column-gap: clamp(2rem, 6vw, 5.5rem);
+    column-gap: clamp(2rem, 5vw, 4.5rem);
+    width: 80%;
   }
 
   .home-process__step:nth-child(even) {
-    grid-template: 'words shape' auto 'words mock' auto / minmax(0, 5fr) minmax(0, 6fr);
+    grid-template: 'words shape' auto 'words mock' auto / minmax(0, 11fr) minmax(0, 10fr);
+    justify-self: end;
   }
 
   .home-process__step > div {
@@ -399,15 +401,24 @@ const depths = { far: 3, mid: 2, near: 2 };
     }
 
     .home-process__steps {
-      margin-top: var(--space-7);
-      gap: var(--space-8);
+      gap: var(--space-7);
     }
 
-    /* The words move up beside the cariblanco, and the window takes the row. */
+    /* The words move up beside the cariblanco, and the window goes under both, on
+       the cariblanco's side. */
     .home-process__step {
       --shape: clamp(6.5rem, 34vw, 9rem);
       grid-template: 'shape words' auto 'mock mock' auto / var(--shape) minmax(0, 1fr);
       column-gap: var(--space-4);
+      width: auto;
+    }
+
+    .home-process__mock {
+      width: 72%;
+    }
+
+    .home-process__step:nth-child(even) .home-process__mock {
+      justify-self: end;
     }
 
     .home-process__step:nth-child(even) {

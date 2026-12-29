@@ -56,7 +56,7 @@ export const processMocksDocument =
 const titles = [
   `x="112" y="62" font-size="26" fill="${ink('ink')}"`,
   `x="86" y="62" font-size="25" fill="${ink('ink')}"`,
-  `x="160" y="17.8" font-size="10.5" text-anchor="middle" class="how-ui" fill="${ink('muted-500')}"`,
+  `x="160" y="18.4" font-size="12.5" text-anchor="middle" class="how-ui" fill="${ink('muted-500')}"`,
   `x="22" y="48" font-size="25" fill="${ink('ink')}"`,
 ];
 
