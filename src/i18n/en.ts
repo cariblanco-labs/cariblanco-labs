@@ -181,20 +181,20 @@ export const en = {
     intro: 'Human judgment, with AI tools.',
     steps: [
       {
-        title: 'Get to know your business',
-        text: 'A short call about your customers and your offer.',
+        title: 'We get to know your business',
+        text: 'We listen to how you work, who you serve and what you need.',
       },
       {
-        title: 'We craft your signature design',
-        text: 'Brand and copy proposals in days, not weeks.',
+        title: 'We shape the proposal with you',
+        text: 'Tailored to your business, with a clear scope in writing.',
       },
       {
-        title: 'Publish',
-        text: 'Your site goes live, with everything connected.',
+        title: 'We design and implement',
+        text: 'We care for every detail, until everything is up and running.',
       },
       {
         title: 'We maintain and improve monthly',
-        text: 'Changes and current content for as long as you subscribe.',
+        text: 'We stay close to you, attentive to what your business needs.',
       },
     ],
   },
