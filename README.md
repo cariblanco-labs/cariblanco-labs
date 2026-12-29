@@ -156,7 +156,6 @@ accent on dark, poró for emphasis.
 Anything the business has not confirmed is `null` in `src/data/site.ts` (or the matching i18n field) and marked `TODO(business)` or `TODO(assets)`. While a field is `null`, the matching UI is omitted rather than filled with a placeholder:
 
 - **WhatsApp** (`contact.whatsappNumber`): WhatsApp buttons and the contact form.
-- **Email** (`contact.email`).
 - **Hours** (`contact.hoursValue` in both i18n dictionaries).
 - **Social** (`social.linkedin`, `social.instagram`, `social.facebook`).
 - **Official logo**: text wordmark (`Wordmark.astro`) and `public/favicon.svg`.

@@ -15,7 +15,7 @@ export interface ContactInfo {
    * TODO(business): confirm the WhatsApp Business number.
    */
   readonly whatsappNumber: string | null;
-  /** TODO(business): confirm the public contact email. */
+  /** Public contact email. */
   readonly email: string | null;
   /** Where privacy questions go (the privacy page). The company's shared Google account. */
   readonly privacyEmail: string;
@@ -64,7 +64,7 @@ export const site: SiteConfig = {
   ],
   contact: {
     whatsappNumber: '50684047487',
-    email: null,
+    email: 'cariblancolabs@gmail.com',
     privacyEmail: 'cariblancolabs@gmail.com',
     hours: null,
   },
