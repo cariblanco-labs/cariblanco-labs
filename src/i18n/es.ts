@@ -110,10 +110,11 @@ export const es = {
   grandSlam: {
     eyebrow: 'Negocio en piloto automático',
     title: 'Que lo encuentren, le reserven y lo vuelvan a elegir.',
-    text: 'Un solo equipo para todo eso.',
     /** One sentence: `promiseEm` ends it, in the accent colour. */
-    promise: 'Soluciones integrales en un solo lugar, sin contratar varios proveedores. Trabajamos de cerca con usted para que su inversión se traduzca en',
+    promise: 'Haga que su inversión cuente y se convierta en',
     promiseEm: 'nuevos clientes.',
+    promiseSub: 'Sabemos lo que cuesta tener un negocio.',
+    points: ['Soluciones integrales a su medida', 'Todo en un solo lugar, sin varios proveedores', 'Un equipo cerca de usted'],
     packageTitle: 'Una fase inicial. Sume\u00a0lo\u00a0que\u00a0necesite.',
     /** The initial phase: the website, and the optimization that comes with it. */
     coreLabel: 'Fase inicial',

@@ -1,12 +1,12 @@
 ---
 /**
- * The offer: what it does; the promise, on a card with a vine draped along
- * its top and a cariblanco hanging from it, looking out (for customers);
- * then the plan, drawn: the initial phase (the website and its optimization),
- * and the other services that add to it, each one a link to its details. On
- * phones a liana grows down from the initial phase, with a service on one
- * side and then the other, to the launch: a seed, then a leaf for every month
- * of care.
+ * The offer: what it does; the promise and its three reasons, on a paper card
+ * with a vine draped along its top and a cariblanco hanging from it, looking
+ * out (for customers); then the plan, drawn: the initial phase (the website
+ * and its optimization), and the other services that add to it, each one a
+ * link to its details. On phones a liana grows down from the initial phase,
+ * with a service on one side and then the other, to the launch: a seed, then
+ * a leaf for every month of care.
  */
 import Plate from '@/components/ui/Plate.astro';
 import Button from '@/components/ui/Button.astro';
@@ -26,6 +26,14 @@ const modules = getServices(locale).flatMap(({ id, name, href }) => {
   const last = name.lastIndexOf(' ') + 1;
   return [{ id, href, start: name.slice(0, last), end: name.slice(last), text: offer.modules[id] }];
 });
+
+/** One small line drawing per point, in order: a ruler, strands that join
+    into one, two people side by side. 24 x 24. */
+const POINT_ICONS = [
+  'M15.5 2.5L21.5 8.5L8.5 21.5L2.5 15.5ZM12.5 5.5L14.5 7.5M9.5 8.5L12.5 11.5M6.5 11.5L8.5 13.5',
+  'M3 5C9 5 9 12 14 12M3 12H21M3 19C9 19 9 12 14 12M17.5 8.5L21 12L17.5 15.5',
+  'M9 11A3.5 3.5 0 1 0 9 4A3.5 3.5 0 0 0 9 11ZM2.5 20C2.5 16.5 5.5 14.5 9 14.5S15.5 16.5 15.5 20M15.5 4.3A3.5 3.5 0 0 1 15.5 10.7M18 15C20.2 15.8 21.5 17.6 21.5 20',
+];
 
 /**
  * The liana: a rope turned to run downwards, one unit to the pixel. It is
@@ -50,7 +58,6 @@ const months = Array.from({ length: 12 }, (_, i) => {
     <header class="offer__head">
       <Plate label={offer.eyebrow} />
       <h2 class="offer__title" id="offer-title">{offer.title}</h2>
-      <p class="offer__text">{offer.text}</p>
     </header>
 
     <div class="offer__promise">
@@ -59,10 +66,19 @@ const months = Array.from({ length: 12 }, (_, i) => {
         <Cariblanco pose="hang" look swing vine={false} class="offer__monkey" />
       </div>
       <div class="offer__promise-body">
-        <p class="offer__promise-line">
+        <h3 class="offer__promise-line">
           {offer.promise} <em>{offer.promiseEm}</em>
-        </p>
+        </h3>
+        <p class="offer__promise-sub">{offer.promiseSub}</p>
       </div>
+      <ul class="offer__points">
+        {offer.points.map((point, i) => (
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d={POINT_ICONS[i]} /></svg>
+            {point}
+          </li>
+        ))}
+      </ul>
     </div>
 
     <div class="offer__package">
@@ -129,49 +145,30 @@ const months = Array.from({ length: 12 }, (_, i) => {
     --panel-inset: clamp(1.5rem, 3.5vw, 3rem);
   }
 
-  /* The text starts on the closing band's column and ends on the title's
-     last line. */
-  .offer__head {
-    display: grid;
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    gap: var(--space-4) var(--col-gap);
-    align-items: last baseline;
-  }
-
   .offer__head :global(.plate) {
-    grid-column: 1 / -1;
-    margin-bottom: var(--space-2);
+    margin-bottom: var(--space-5);
   }
 
   .offer__title {
-    grid-column: 1 / 8;
     max-width: 22ch;
     font-size: var(--text-3xl);
     line-height: var(--leading-tight);
   }
 
-  .offer__text {
-    grid-column: 8 / -1;
-    max-width: 38ch;
-    color: var(--color-text-soft);
-    font-size: var(--text-md);
-    line-height: var(--leading-lead);
-  }
-
-  /* ---- The offer: one card. A vine along its top edge, a cariblanco
-     hanging from it at the right, the promise at the left. ----
+  /* ---- The offer: one paper card. A vine along its top edge, a cariblanco
+     hanging from it at the right, the promise at the left, and its three
+     points in a lime band under both. ----
      The drape's rope (span 1000, sag 30) is about 32 units down at 74%
      across, which is 3.2cqw of the card. The grip is (52, 10) of the 100 x 150
      hang box. */
   .offer__promise {
-    --hang-w: clamp(6.5rem, 12.5cqw, 11.5rem);
+    --hang-w: clamp(6.5rem, 15cqw, 12.5rem);
+    --promise-inset: clamp(1.5rem, 4.5cqw, 4rem);
     position: relative;
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 0.5fr);
-    min-height: calc(3.2cqw + var(--hang-w) * 1.5);
     margin-top: var(--space-section-gap);
     background: var(--color-surface);
-    border: 1px solid var(--color-rule-strong);
+    outline: 1px solid var(--color-rule-strong);
+    outline-offset: -1px;
     border-radius: var(--radius-lg);
     overflow: hidden;
     container-type: inline-size;
@@ -185,11 +182,11 @@ const months = Array.from({ length: 12 }, (_, i) => {
 
   .offer__canopy :global(.offer__vine) {
     position: absolute;
-    top: -1px;
+    top: 0;
     left: 0;
     width: 100%;
     color: var(--color-moss-600);
-    --vine-leaf: var(--color-lichen-100);
+    --vine-leaf: var(--color-lichen-300);
   }
 
   .offer__canopy :global(.offer__monkey) {
@@ -197,27 +194,67 @@ const months = Array.from({ length: 12 }, (_, i) => {
     top: calc(3.2cqw - var(--hang-w) * 0.1);
     left: calc(74% - var(--hang-w) * 0.52);
     width: var(--hang-w);
+    --cb-ring: var(--color-surface);
+    --cb-edge: var(--color-moss-700);
   }
 
+  /* At least as tall as the cariblanco, so the points start below its feet. */
   .offer__promise-body {
     position: relative;
-    align-self: center;
-    padding: calc(var(--space-inset-lg) + 4cqw) var(--space-inset-lg) var(--space-inset-lg);
+    display: grid;
+    align-content: center;
+    gap: var(--space-5);
+    width: 66%;
+    min-height: calc(3.2cqw + var(--hang-w) * 1.5);
+    padding: calc(3.2cqw + var(--space-7)) 0 var(--space-7) var(--promise-inset);
   }
 
   .offer__promise-line {
-    max-width: 34ch;
-    font-family: var(--font-display);
-    font-size: var(--text-2xl);
-    line-height: 1.2;
-    letter-spacing: var(--tracking-display);
-    text-wrap: pretty;
+    max-width: 20ch;
+    font-size: var(--text-3xl);
+    line-height: var(--leading-tight);
+    text-wrap: balance;
   }
 
   .offer__promise-line em {
     font-style: normal;
     color: var(--color-moss-600);
     white-space: nowrap;
+  }
+
+  .offer__promise-sub {
+    color: var(--color-text-soft);
+    font-size: var(--text-md);
+    line-height: var(--leading-lead);
+  }
+
+  /* The second point is the longest: its column is wider. */
+  .offer__points {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) minmax(0, 0.9fr);
+    gap: var(--space-5);
+    padding: var(--space-6) var(--promise-inset);
+    background: var(--color-lichen-200);
+  }
+
+  .offer__points li {
+    display: flex;
+    gap: var(--space-3);
+    max-width: 20rem; /* the longest breaks at its comma, clear of the next */
+    font-size: var(--text-md);
+    line-height: 1.5rem;
+    text-wrap: balance;
+  }
+
+  .offer__points svg {
+    flex: none;
+    width: 1.5rem;
+    height: 1.5rem;
+    stroke: var(--color-moss-700);
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
   }
 
   .offer__package {
@@ -440,6 +477,12 @@ const months = Array.from({ length: 12 }, (_, i) => {
   /* Tablet: the initial phase lies across the top, its drawing beside its
      words, and the services take two wide columns under it. */
   @media (max-width: 900px) {
+    /* Each icon goes over its words, which then get the whole column. */
+    .offer__points li {
+      flex-direction: column;
+      font-size: var(--text-base);
+    }
+
     .offer__package-grid {
       grid-template-columns: minmax(0, 1fr);
     }
@@ -473,20 +516,10 @@ const months = Array.from({ length: 12 }, (_, i) => {
   }
 
   @media (max-width: 700px) {
-    .offer__head {
-      grid-template-columns: minmax(0, 1fr);
-      gap: var(--space-4);
-    }
-
-    .offer__title,
-    .offer__text {
-      grid-column: 1;
-    }
-
-    /* The words on the left, the cariblanco on the right. */
+    /* The words on the left, the cariblanco on the right, the points under
+       both. */
     .offer__promise {
-      --hang-w: clamp(5.5rem, 30vw, 7.25rem);
-      grid-template-columns: minmax(0, 1fr) var(--hang-w);
+      --hang-w: clamp(5.5rem, 30vw, 8.5rem);
       margin-top: var(--space-7);
     }
 
@@ -496,11 +529,28 @@ const months = Array.from({ length: 12 }, (_, i) => {
     }
 
     .offer__promise-body {
-      padding: calc(3.2cqw + var(--space-6)) 0 var(--space-6) var(--space-5);
+      gap: var(--space-4);
+      width: calc(100% - var(--hang-w) - var(--space-4));
+      padding-block: calc(3.2cqw + var(--space-6)) var(--space-6);
     }
 
     .offer__promise-line {
-      font-size: clamp(1.35rem, 7vw, 1.75rem);
+      font-size: clamp(1.35rem, 7vw, 2.25rem);
+      line-height: 1.12;
+    }
+
+    .offer__promise-sub {
+      font-size: var(--text-base);
+    }
+
+    .offer__points {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-4);
+      padding-block: var(--space-5) var(--space-6);
+    }
+
+    .offer__points li {
+      flex-direction: row;
     }
 
     .offer__launch {
