@@ -142,7 +142,7 @@ const copy = t.about.cariblanco;
   }
 
   .trait__stage :global(.trait__monkey--hang) {
-    --hang-w: 3.9rem;
+    --hang-w: min(3.9rem, 20.5cqw);
     position: absolute;
     width: var(--hang-w);
   }
@@ -153,7 +153,7 @@ const copy = t.about.cariblanco;
   }
 
   .trait__stage :global(.trait__monkey--b) {
-    --hang-w: 2.8rem;
+    --hang-w: min(2.8rem, 14.7cqw);
     top: calc(8.5cqw - var(--hang-w) * 0.1);
     left: calc(50% - var(--hang-w) * 0.52);
   }
@@ -196,7 +196,9 @@ const copy = t.about.cariblanco;
     .story-cariblanco__head {
       margin-bottom: var(--space-7);
     }
+  }
 
+  @media (max-width: 700px) {
     /* One scene: two seated on the same ground, the troop on its vine under
        them. */
     .story-cariblanco__traits {
@@ -219,8 +221,9 @@ const copy = t.about.cariblanco;
       border-bottom: 0;
     }
 
+    /* No wider: the leaves grow with the vine and would hide the troop. */
     .trait__troop {
-      width: 100%;
+      width: min(100%, 24rem);
     }
 
     .trait__text {

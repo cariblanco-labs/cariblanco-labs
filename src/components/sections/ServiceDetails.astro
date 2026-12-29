@@ -171,7 +171,7 @@ const contact = path(routes.contacto);
   /* Phones: the drawing opens the chapter, edge to edge, and its colour
      parts one service from the next. The figure steps aside so its line can
      follow the name. */
-  @media (max-width: 699px) {
+  @media (max-width: 700px) {
     .detail {
       border-bottom: 0;
       scroll-margin-top: calc(var(--space-4) * -1 - 1px);
@@ -179,11 +179,11 @@ const contact = path(routes.contacto);
 
     /* Flush under the page's header, over the first section's own gap. */
     .detail.detail {
-      padding-top: 0;
+      padding-block: 0 4.5rem;
     }
 
     .detail__layout {
-      gap: var(--space-4);
+      gap: var(--space-5);
     }
 
     .detail__mount {
@@ -193,8 +193,13 @@ const contact = path(routes.contacto);
     .detail__mount :global(.sketch) {
       order: -1;
       margin-inline: calc(var(--gutter) * -1);
-      margin-bottom: var(--space-3);
-      padding: var(--space-5) 14%;
+      margin-bottom: var(--space-4);
+      padding: 2.5rem 14%;
+    }
+
+    /* Wide phones: the band stays a band. */
+    .detail__mount :global(.plan__draw) {
+      max-height: 14rem;
     }
 
     .detail__mount figcaption {
@@ -207,17 +212,29 @@ const contact = path(routes.contacto);
       color: var(--color-text-muted);
     }
 
-    .detail__body {
-      gap: var(--space-4);
-    }
-
     .detail__list {
       margin-top: var(--space-2);
+    }
+
+    .detail__label {
+      margin-bottom: var(--space-3);
+    }
+
+    .detail__includes li {
+      padding-block: 0.55rem;
+    }
+
+    .detail__separate li {
+      padding-block: 0.4rem;
+    }
+
+    .detail__body :global(.detail__cta) {
+      margin-top: var(--space-4);
     }
   }
 
   /* Tablet and up: the words on one side and the plate on the other, in turn. */
-  @media (min-width: 700px) {
+  @media (min-width: 701px) {
     .detail__layout {
       grid-template: 'head plate' auto 'body plate' 1fr / minmax(0, 1.15fr) minmax(0, 0.85fr);
       column-gap: clamp(3rem, 7vw, 7rem);

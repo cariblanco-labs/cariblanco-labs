@@ -113,9 +113,12 @@ export const en = {
     /** One sentence: `promiseEm` ends it, in the accent colour. */
     promise: 'End-to-end solutions, with artificial intelligence, that bring you',
     promiseEm: 'more customers.',
-    packageTitle: 'One base plan. Add\u00a0what\u00a0you\u00a0need.',
-    coreLabel: 'Base plan',
-    core: ['Website', 'Review NFC tag'],
+    packageTitle: 'One initial phase. Add\u00a0what\u00a0you\u00a0need.',
+    /** The initial phase: the website, and the optimization that comes with it. */
+    coreLabel: 'Initial phase',
+    core: 'A premium, high-\u2060quality website',
+    coreOptimizationLabel: 'Optimization included',
+    coreOptimization: ['Google Business Profile', 'SEO', 'GEO (generative engine optimization)'],
     /** One short line each: their names come from `services.items`, their drawings from `ServiceSketch`. */
     modules: {
       lealtad: 'Stamps or points in Apple or Google Wallet.',
@@ -124,7 +127,7 @@ export const en = {
       marketing: 'Short videos every month for your social media.',
     },
     setupLabel: 'Launch',
-    setupTitle: 'Initial setup, then monthly care.',
+    setupTitle: 'Initial phase, then monthly care.',
     setupText: 'The monthly plan covers hosting and maintenance.',
   },
   positioning: {

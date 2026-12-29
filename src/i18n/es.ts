@@ -114,9 +114,12 @@ export const es = {
     /** One sentence: `promiseEm` ends it, in the accent colour. */
     promise: 'Soluciones integrales, con inteligencia artificial, que le atraen',
     promiseEm: 'más clientes.',
-    packageTitle: 'Un plan base. Sume\u00a0lo\u00a0que\u00a0necesite.',
-    coreLabel: 'Plan base',
-    core: ['Sitio web', 'Etiqueta NFC de reseñas'],
+    packageTitle: 'Una fase inicial. Sume\u00a0lo\u00a0que\u00a0necesite.',
+    /** The initial phase: the website, and the optimization that comes with it. */
+    coreLabel: 'Fase inicial',
+    core: 'Sitio web premium, de alta calidad',
+    coreOptimizationLabel: 'Con optimización incluida',
+    coreOptimization: ['Perfil de Google Business', 'SEO', 'GEO (optimización para motores generativos)'],
     /** One short line each: their names come from `services.items`, their drawings from `ServiceSketch`. */
     modules: {
       lealtad: 'Sellos o puntos en Apple o Google Wallet.',
@@ -125,7 +128,7 @@ export const es = {
       marketing: 'Videos cortos cada mes para sus redes.',
     },
     setupLabel: 'Puesta en marcha',
-    setupTitle: 'Configuración inicial y cuidado mensual.',
+    setupTitle: 'Fase inicial, luego cuidado mensual.',
     setupText: 'El plan mensual incluye el alojamiento y el mantenimiento.',
   },
   positioning: {

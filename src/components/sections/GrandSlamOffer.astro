@@ -2,10 +2,11 @@
 /**
  * The offer: what it does; the promise, on a card with a vine draped along
  * its top and a cariblanco hanging from it, looking out (for customers);
- * then the plan, drawn: the website as the base, and the other services that
- * add to it, each one a link to its details. On phones a liana grows down
- * from the base, with a service on one side and then the other, to the
- * launch: a seed, then a leaf for every month of care.
+ * then the plan, drawn: the initial phase (the website and its optimization),
+ * and the other services that add to it, each one a link to its details. On
+ * phones a liana grows down from the initial phase, with a service on one
+ * side and then the other, to the launch: a seed, then a leaf for every month
+ * of care.
  */
 import Plate from '@/components/ui/Plate.astro';
 import Button from '@/components/ui/Button.astro';
@@ -19,9 +20,12 @@ import { ropePath, ropeY, type RopeShape } from '@/lib/vine';
 
 const { locale, t, path } = useI18n(Astro);
 const offer = t.grandSlam;
-const modules = getServices(locale).flatMap(({ id, name, href }) =>
-  id === 'sitio' ? [] : [{ id, name, href, text: offer.modules[id] }],
-);
+/** The last word of each name is kept apart: the arrow stays with it. */
+const modules = getServices(locale).flatMap(({ id, name, href }) => {
+  if (id === 'sitio') return [];
+  const last = name.lastIndexOf(' ') + 1;
+  return [{ id, href, start: name.slice(0, last), end: name.slice(last), text: offer.modules[id] }];
+});
 
 /**
  * The liana: a rope turned to run downwards, one unit to the pixel. It is
@@ -33,7 +37,7 @@ const lianaLeaves = Array.from({ length: 26 }, (_, i) => {
   return `translate(${x} ${ropeY(x / LIANA.span, LIANA).toFixed(1)}) rotate(${i % 2 === 0 ? 35 : 145}) scale(.9)`;
 });
 
-/** The first year: the setup is the seed, and each month of care a leaf. */
+/** The first year: the initial phase is the seed, and each month of care a leaf. */
 const YEAR: RopeShape = { span: 300, top: 20, sag: 0, wave: 3, waves: 2, phase: 0 };
 const months = Array.from({ length: 12 }, (_, i) => {
   const x = 46 + i * 22;
@@ -69,8 +73,10 @@ const months = Array.from({ length: 12 }, (_, i) => {
           <ServiceSketch stage="sitio" />
           <div class="offer__core-body">
             <p class="label">{offer.coreLabel}</p>
+            <p class="offer__core-site">{offer.core}</p>
+            <p class="label offer__core-more">{offer.coreOptimizationLabel}</p>
             <ul>
-              {offer.core.map((item) => <li>{item}</li>)}
+              {offer.coreOptimization.map((item) => <li>{item}</li>)}
             </ul>
           </div>
         </div>
@@ -89,7 +95,7 @@ const months = Array.from({ length: 12 }, (_, i) => {
                 <ServiceSketch stage={module.id} />
                 <div class="module__words">
                   <h4>
-                    <a href={module.href}>{module.name}&nbsp;<span aria-hidden="true">→</span></a>
+                    <a href={module.href}>{module.start}<span class="module__end">{module.end}&nbsp;<span class="module__arrow" aria-hidden="true">→</span></span></a>
                   </h4>
                   <p>{module.text}</p>
                 </div>
@@ -250,7 +256,7 @@ const months = Array.from({ length: 12 }, (_, i) => {
   }
 
   .offer__core-body {
-    padding: var(--space-5) var(--panel-inset);
+    padding: var(--space-6) var(--panel-inset);
     background: var(--color-dark-bg);
     color: var(--color-dark-text);
   }
@@ -259,12 +265,34 @@ const months = Array.from({ length: 12 }, (_, i) => {
     color: var(--color-dark-accent);
   }
 
-  .offer__core li {
+  .offer__core-site {
     margin-top: var(--space-3);
     font-family: var(--font-display);
     font-size: var(--text-xl);
     line-height: 1.2;
     letter-spacing: var(--tracking-display);
+    text-wrap: balance;
+  }
+
+  .offer__core .offer__core-more {
+    margin-top: var(--space-5);
+    color: var(--color-dark-text-muted);
+  }
+
+  .offer__core li {
+    display: grid;
+    grid-template-columns: 1.25rem minmax(0, 1fr);
+    margin-top: var(--space-2);
+    line-height: 1.5;
+  }
+
+  .offer__core li::before {
+    content: '';
+    width: 0.4rem;
+    height: 0.4rem;
+    margin-top: 0.55em;
+    border-radius: 50%;
+    background: var(--color-dark-accent);
   }
 
   .offer__modules {
@@ -331,20 +359,24 @@ const months = Array.from({ length: 12 }, (_, i) => {
     outline-offset: 5px;
   }
 
-  .module a span {
+  .module__end {
+    white-space: nowrap;
+  }
+
+  .module__arrow {
     display: inline-block;
     color: var(--color-moss-600);
     transition: translate var(--duration-base) var(--ease-out);
   }
 
-  .module a:hover span,
-  .module a:focus-visible span {
+  .module a:hover .module__arrow,
+  .module a:focus-visible .module__arrow {
     translate: 4px 0;
   }
 
   .offer__launch {
     align-items: center;
-    margin-top: var(--col-gap);
+    margin-top: var(--space-6);
     background: var(--color-moss-800);
     color: var(--color-dark-text);
     --color-focus: var(--color-dark-accent);
@@ -405,6 +437,41 @@ const months = Array.from({ length: 12 }, (_, i) => {
     }
   }
 
+  /* Tablet: the initial phase lies across the top, its drawing beside its
+     words, and the services take two wide columns under it. */
+  @media (max-width: 900px) {
+    .offer__package-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .offer__core {
+      flex-direction: row;
+    }
+
+    .offer__core > :global(.sketch),
+    .offer__core-body {
+      flex: 1 1 0;
+    }
+
+    .offer__core-body {
+      align-self: stretch;
+      align-content: center;
+    }
+
+    .offer__modules {
+      padding: var(--space-7) 0 var(--space-5);
+    }
+
+    .offer__modules ul {
+      gap: var(--space-7) var(--space-5);
+    }
+
+    /* The ground fills the column; the drawing stops growing. */
+    .module :global(.plan__draw) {
+      max-height: 12rem;
+    }
+  }
+
   @media (max-width: 700px) {
     .offer__head {
       grid-template-columns: minmax(0, 1fr);
@@ -429,45 +496,67 @@ const months = Array.from({ length: 12 }, (_, i) => {
     }
 
     .offer__promise-body {
-      padding: calc(3.2cqw + var(--space-6)) 0 var(--space-5) var(--space-5);
+      padding: calc(3.2cqw + var(--space-6)) 0 var(--space-6) var(--space-5);
     }
 
     .offer__promise-line {
       font-size: clamp(1.35rem, 7vw, 1.75rem);
     }
 
-    .offer__package-grid,
     .offer__launch {
       grid-template-columns: minmax(0, 1fr);
     }
 
+    .offer__launch-head {
+      padding-block: var(--space-6) 0;
+    }
+
+    .offer__launch-body {
+      padding-block: var(--space-5) var(--space-6);
+    }
+  }
+
+  /* Phones: the initial phase stacks, and the liana leaves it and runs down
+     the middle, to the launch. */
+  @media (max-width: 600px) {
+    .offer__package {
+      margin-top: var(--space-8);
+    }
+
+    .offer__core {
+      flex-direction: column;
+    }
+
     .offer__core > :global(.sketch) {
-      padding: var(--space-5) 14%;
+      padding: var(--space-6) 12%;
     }
 
-    .offer__core li {
-      margin-top: var(--space-2);
-      font-size: var(--text-lg);
+    .offer__core :global(.plan__draw) {
+      max-height: 14rem;
     }
 
-    /* The liana leaves the base and runs down the middle, to the launch. */
+    .offer__core > :global(.sketch),
+    .offer__core-body {
+      flex: none;
+    }
+
     .offer__modules {
-      --liana: 2.5rem;
-      padding: var(--space-5) 0 var(--space-6);
+      --liana: clamp(2rem, 11vw, 3.25rem);
+      padding: var(--space-8) 0;
     }
 
     .offer__liana {
       display: block;
       position: absolute;
       top: 0;
-      left: calc(50% - var(--liana) / 2);
-      width: var(--liana);
+      left: calc(50% - 1.25rem);
+      width: 2.5rem;
       height: 100%;
     }
 
     .offer__modules ul {
       grid-template-columns: minmax(0, 1fr);
-      gap: var(--space-6);
+      gap: var(--space-8);
     }
 
     .module {
@@ -476,20 +565,21 @@ const months = Array.from({ length: 12 }, (_, i) => {
       align-items: center;
     }
 
+    .module > :global(.sketch) {
+      padding: 14% 7%;
+    }
+
     .module:nth-child(even) > :global(.sketch) {
       order: 1;
     }
 
+    .module__words h4 {
+      margin-bottom: var(--space-2);
+      font-size: clamp(1rem, 5.2vw, 1.375rem);
+    }
+
     .offer__launch {
       margin-top: 0;
-    }
-
-    .offer__launch-head {
-      padding-bottom: 0;
-    }
-
-    .offer__launch-body {
-      padding-top: var(--space-3);
     }
   }
 
