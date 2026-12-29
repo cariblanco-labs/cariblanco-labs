@@ -461,6 +461,13 @@ const months = Array.from({ length: 12 }, (_, i) => {
     color: var(--color-dark-text-muted);
   }
 
+  /* Desktop: the promise's words share the panels' left edge. */
+  @media (min-width: 901px) {
+    .offer__promise {
+      --promise-inset: var(--panel-inset);
+    }
+  }
+
   /* The button goes under its text. */
   @media (max-width: 1100px) {
     .offer__launch {

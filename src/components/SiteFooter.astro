@@ -174,7 +174,7 @@ const nav = primaryNav(locale);
 
   .site-footer :global(.site-footer__cariblanco) {
     position: absolute;
-    right: max(var(--gutter), calc(50% - 41rem));
+    right: max(var(--gutter), calc(50% - var(--container-max) / 2));
     bottom: -1px;
     width: clamp(4.75rem, 12vw, 11rem);
   }
