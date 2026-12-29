@@ -101,7 +101,7 @@ export const en = {
     /** One sentence in two parts: `titleEm` is the accent, on its own line. */
     title: 'We transform your business for a new era of',
     titleEm: 'artificial intelligence',
-    lede: 'An AI-native consultancy in Costa Rica. A premium, hands-on service to help your business grow.',
+    lede: 'An AI-powered digital agency with personal, hands-on service.',
     rootGeo: 'AI SEO',
     startConversation: "Let's talk",
     writeWhatsApp: "Let's talk",
@@ -111,8 +111,8 @@ export const en = {
     title: 'Get found, booked and chosen again.',
     text: 'One team for all of it.',
     /** One sentence: `promiseEm` ends it, in the accent colour. */
-    promise: 'End-to-end solutions, with artificial intelligence, that bring you',
-    promiseEm: 'more customers.',
+    promise: 'Complete solutions in one place, without hiring several providers. We work closely with you so your investment turns into',
+    promiseEm: 'new customers.',
     packageTitle: 'One initial phase. Add\u00a0what\u00a0you\u00a0need.',
     /** The initial phase: the website, and the optimization that comes with it. */
     coreLabel: 'Initial phase',

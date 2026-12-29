@@ -101,7 +101,7 @@ export const es = {
     /** One sentence in two parts: `titleEm` is the accent, on its own line. */
     title: 'Transformamos su negocio para una nueva era de',
     titleEm: 'inteligencia artificial',
-    lede: 'Consultora nativa en IA, en Costa Rica. Un servicio premium y cercano para que su negocio crezca.',
+    lede: 'Agencia digital impulsada por IA, con un servicio personalizado y cercano.',
     /** The extra root in the hero diagram: SEO and GEO, part of every website. Short: it shares the diagram with the service names. */
     rootGeo: 'SEO para IA',
     startConversation: 'Conversemos',
@@ -112,8 +112,8 @@ export const es = {
     title: 'Que lo encuentren, le reserven y lo vuelvan a elegir.',
     text: 'Un solo equipo para todo eso.',
     /** One sentence: `promiseEm` ends it, in the accent colour. */
-    promise: 'Soluciones integrales, con inteligencia artificial, que le atraen',
-    promiseEm: 'más clientes.',
+    promise: 'Soluciones integrales en un solo lugar, sin contratar varios proveedores. Trabajamos de cerca con usted para que su inversión se traduzca en',
+    promiseEm: 'nuevos clientes.',
     packageTitle: 'Una fase inicial. Sume\u00a0lo\u00a0que\u00a0necesite.',
     /** The initial phase: the website, and the optimization that comes with it. */
     coreLabel: 'Fase inicial',
