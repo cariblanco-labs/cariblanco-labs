@@ -71,10 +71,10 @@ export const es = {
     nosotros: {
       title: 'Sobre Cariblanco Labs',
       description:
-        'Cariblanco Labs es una consultora boutique nativa en IA, con sede en Costa Rica, fundada por Erick Alpízar Prendas y Ernesto Pocasangre.',
+        'Cariblanco Labs es un estudio digital nativo en IA, con sede en Costa Rica, fundado por Erick Alpízar Prendas y Ernesto Pocasangre.',
       eyebrow: 'Nosotros',
       heading: 'Cuidamos el sitio de su negocio.',
-      lede: 'Una consultora boutique nativa en IA, con sede en Costa Rica.',
+      lede: 'Un estudio digital nativo en IA, con sede en Costa Rica.',
       closeTitle: 'Conversemos sobre su negocio.',
     },
     contacto: {
@@ -100,7 +100,7 @@ export const es = {
     /** One sentence in two parts: `titleEm` is the accent, on its own line. */
     title: 'Transformamos su negocio para una nueva era de',
     titleEm: 'inteligencia artificial',
-    lede: 'Agencia digital impulsada por IA, con un servicio personalizado y cercano.',
+    lede: 'Estudio digital impulsado por IA, con un servicio personalizado y cercano.',
     /** The extra root in the hero diagram: SEO and GEO, part of every website. Short: it shares the diagram with the service names. */
     rootGeo: 'SEO para IA',
     startConversation: 'Conversemos',
@@ -236,7 +236,7 @@ export const es = {
       },
       {
         q: '¿Y si un día quiero irme?',
-        a: 'Todo queda a su nombre desde el primer día: dominio, cuentas, código y accesos. Se lleva todo, sin pedirle permiso a nadie.',
+        a: 'Todo queda a su nombre desde el primer día: dominio, cuentas, código y accesos. Se lleva todo, incluso a otro estudio o agencia, sin pedirle permiso a nadie.',
       },
     ],
     items: {

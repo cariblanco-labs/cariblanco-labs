@@ -71,10 +71,10 @@ export const en = {
     nosotros: {
       title: 'About Cariblanco Labs',
       description:
-        'Cariblanco Labs is a boutique, AI-native consultancy based in Costa Rica, founded by Erick Alpízar Prendas and Ernesto Pocasangre.',
+        'Cariblanco Labs is an AI-native digital studio based in Costa Rica, founded by Erick Alpízar Prendas and Ernesto Pocasangre.',
       eyebrow: 'About',
       heading: "We look after your business's website.",
-      lede: 'A boutique, AI-native consultancy based in Costa Rica.',
+      lede: 'An AI-native digital studio based in Costa Rica.',
       closeTitle: "Let's talk about your business.",
     },
     contacto: {
@@ -100,7 +100,7 @@ export const en = {
     /** One sentence in two parts: `titleEm` is the accent, on its own line. */
     title: 'We transform your business for a new era of',
     titleEm: 'artificial intelligence',
-    lede: 'An AI-powered digital agency with personal, hands-on service.',
+    lede: 'An AI-powered digital studio with personal, hands-on service.',
     rootGeo: 'AI SEO',
     startConversation: "Let's talk",
     writeWhatsApp: "Let's talk",
@@ -234,7 +234,7 @@ export const en = {
       },
       {
         q: 'What if I want to leave one day?',
-        a: 'Everything is in your name from day one: domain, accounts, code, and access. You take it all with you, without asking anyone.',
+        a: 'Everything is in your name from day one: domain, accounts, code, and access. You take it all with you, even to another studio or agency, without asking anyone.',
       },
     ],
     items: {
