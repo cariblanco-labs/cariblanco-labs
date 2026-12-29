@@ -178,24 +178,25 @@ export const en = {
   },
   homeProcess: {
     label: 'How we work',
-    title: 'From understanding your business to improving it each month.',
-    intro: 'Human judgment, with AI tools.',
+    title: 'Your business, step by step.',
+    previous: 'Previous step',
+    next: 'Next step',
     steps: [
       {
         title: 'We get to know your business',
-        text: 'We listen to how you work, who you serve and what you need.',
+        text: 'How you work and what you need.',
       },
       {
-        title: 'We shape the proposal with you',
-        text: 'Tailored to your business, with a clear scope in writing.',
+        title: 'We shape the proposal',
+        text: 'With you, and in writing.',
       },
       {
         title: 'We design and implement',
-        text: 'We care for every detail, until everything is up and running.',
+        text: 'Until everything is up and running.',
       },
       {
-        title: 'We maintain and improve monthly',
-        text: 'We stay close to you, attentive to what your business needs.',
+        title: 'We maintain and improve',
+        text: 'Every month, close to you.',
       },
     ],
   },
