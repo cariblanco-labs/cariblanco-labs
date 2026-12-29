@@ -461,10 +461,16 @@ const months = Array.from({ length: 12 }, (_, i) => {
     color: var(--color-dark-text-muted);
   }
 
-  /* Desktop: the promise's words share the panels' left edge. */
+  /* Desktop: the promise's words share the panels' left edge, and its points
+     take three even columns, as far apart as the services below. */
   @media (min-width: 901px) {
     .offer__promise {
       --promise-inset: var(--panel-inset);
+    }
+
+    .offer__points {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      column-gap: var(--col-gap);
     }
   }
 
