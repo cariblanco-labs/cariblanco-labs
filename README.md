@@ -155,7 +155,7 @@ accent on dark, poró for emphasis.
 
 Anything the business has not confirmed is `null` in `src/data/site.ts` (or the matching i18n field) and marked `TODO(business)` or `TODO(assets)`. While a field is `null`, the matching UI is omitted rather than filled with a placeholder:
 
-- **WhatsApp** (`contact.whatsappNumber`): WhatsApp buttons and the contact form. Off on purpose for now: the site offers email only.
+- **WhatsApp** (`contact.whatsappNumber`): WhatsApp buttons and the contact form.
 - **Hours** (`contact.hoursValue` in both i18n dictionaries).
 - **Social** (`social.linkedin`, `social.instagram`, `social.facebook`).
 - **Official logo**: text wordmark (`Wordmark.astro`) and `public/favicon.svg`.
@@ -169,7 +169,7 @@ The services are listed once, in order, in `src/data/services.ts` (`serviceIds`)
 
 ## Contact form
 
-There is no form backend. When a WhatsApp number is configured, the form is a `GET` to `https://wa.me/<number>`: the message travels in the `text` query parameter and WhatsApp opens with it ready. Nothing is stored here. The form is not rendered until a number exists, so it is off for now. Before setting a number again, describe the form in `privacy.site` in both i18n dictionaries.
+There is no form backend. When a WhatsApp number is configured, the form is a `GET` to `https://wa.me/<number>`: the message travels in the `text` query parameter and WhatsApp opens with it ready. Nothing is stored here. The form is not rendered until a number exists.
 
 ## Deploy on Cloudflare Workers
 

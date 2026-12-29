@@ -401,7 +401,7 @@ export const es = {
     who: 'Cariblanco Labs es un estudio de Costa Rica que construye y cuida sitios web para negocios y organizaciones. Lo dirigen sus dos fundadores.',
     legalNameLabel: 'Razón social',
     siteTitle: 'Este sitio',
-    site: 'Este sitio no tiene cuentas ni formularios. El navegador solo guarda el idioma que eligió, para mostrarle el mismo la próxima vez.',
+    site: 'Este sitio no tiene cuentas ni guarda los datos del formulario de contacto. Si lo envía, sus respuestas se convierten en un mensaje y se abren en WhatsApp; el sitio no las recibe ni las guarda. El navegador solo guarda el idioma que eligió, para mostrarle el mismo la próxima vez.',
     monkeyTitle: 'Monkey, nuestro asistente interno',
     monkey: [
       'Monkey es un asistente que usamos solo los fundadores. No atiende a clientes ni al público.',

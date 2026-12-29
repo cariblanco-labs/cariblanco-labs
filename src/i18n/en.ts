@@ -399,7 +399,7 @@ export const en = {
     who: 'Cariblanco Labs is a Costa Rica studio that builds and looks after websites for businesses and organizations. It is run by its two founders.',
     legalNameLabel: 'Legal name',
     siteTitle: 'This website',
-    site: 'This website has no accounts or forms. Your browser only keeps the language you chose so it can show you the same one next time.',
+    site: 'This website has no accounts and does not store contact-form data. When you submit the form, your answers are put into a message and opened in WhatsApp; this site does not receive or keep them. Your browser only keeps the language you chose so it can show you the same one next time.',
     monkeyTitle: 'Monkey, our internal assistant',
     monkey: [
       'Monkey is an assistant used only by the founders. It does not serve clients or the public.',
