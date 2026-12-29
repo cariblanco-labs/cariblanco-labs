@@ -109,10 +109,11 @@ export const en = {
   grandSlam: {
     eyebrow: 'Business on autopilot',
     title: 'Get found, booked and chosen again.',
-    text: 'One team for all of it.',
     /** One sentence: `promiseEm` ends it, in the accent colour. */
-    promise: 'Complete solutions in one place, without hiring several providers. We work closely with you so your investment turns into',
+    promise: 'Make your investment count and turn it into',
     promiseEm: 'new customers.',
+    promiseSub: 'We know what it takes to run a business.',
+    points: ['Complete solutions tailored to you', 'Everything in one place, no juggling providers', 'A team close to you'],
     packageTitle: 'One initial phase. Add\u00a0what\u00a0you\u00a0need.',
     /** The initial phase: the website, and the optimization that comes with it. */
     coreLabel: 'Initial phase',
