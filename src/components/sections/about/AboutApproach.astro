@@ -1,8 +1,10 @@
 ---
 /**
  * About page, part 1: the founders and where they come from, on the page
- * header's dark ground, then in the light why they started the studio, with a cariblanco thinking it
- * over on the section's edge.
+ * header's dark ground. On wide screens the story is a column of its own,
+ * left of the portraits and level with their tops. Then in the light why
+ * they started the studio, with a cariblanco thinking it over on the
+ * section's edge.
  */
 import Cariblanco from '@/components/visuals/Cariblanco.astro';
 import FounderPortraits from '@/components/visuals/FounderPortraits.astro';
@@ -13,8 +15,10 @@ const about = t.about;
 ---
 
 <div class="founders">
-  <div class="container">
-    <FounderPortraits />
+  <div class="container founders__grid">
+    <div class="founders__people">
+      <FounderPortraits />
+    </div>
     <p class="founders__story">{about.founders}</p>
   </div>
 </div>
@@ -31,19 +35,42 @@ const about = t.about;
 
 <style>
   .founders {
-    padding-bottom: var(--space-page);
+    padding-block: var(--space-section-gap) var(--space-page);
     background: var(--color-dark-bg);
     color: var(--color-dark-text);
   }
 
   .founders__story {
-    max-width: 52ch;
-    margin: var(--space-7) auto 0;
-    font-size: var(--text-lg);
-    line-height: var(--leading-lead);
-    color: var(--color-dark-text-muted);
-    text-align: center;
+    max-width: 42ch;
+    margin-top: var(--space-7);
+    font-size: var(--text-md);
+    line-height: var(--leading-body);
+    color: var(--color-dark-text);
     text-wrap: pretty;
+  }
+
+  /* Story first on the line of sight, the people beside it. The DOM keeps the
+     people first, which is the order on phones. */
+  @media (min-width: 1100px) {
+    .founders__grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: var(--col-gap);
+      align-items: start;
+    }
+
+    .founders__people {
+      grid-row: 1;
+      grid-column: 6 / 13;
+    }
+
+    .founders__story {
+      grid-row: 1;
+      grid-column: 1 / 5;
+      margin-top: 0;
+      padding-top: var(--space-5);
+      border-top: 1px solid var(--color-dark-rule);
+    }
   }
 
   .purpose {
@@ -90,7 +117,7 @@ const about = t.about;
   @media (max-width: 699px) {
     .founders__story {
       margin-top: var(--space-6);
-      text-align: start;
+      line-height: var(--leading-lead);
     }
 
     .purpose__copy {
