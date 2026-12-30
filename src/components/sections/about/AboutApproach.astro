@@ -1,141 +1,91 @@
 ---
 /**
- * About page, part 1: why Cariblanco Labs works the way it does, with the two
- * founders as formal portrait cards.
+ * About page, part 1: the founders, on the page header's dark ground, then
+ * in the light why they started the studio, with a cariblanco thinking it
+ * over on the section's edge.
  */
-import { site } from '@/data/site';
+import Cariblanco from '@/components/visuals/Cariblanco.astro';
 import FounderPortraits from '@/components/visuals/FounderPortraits.astro';
-import { HAND_PRINT, HAND_VIEWBOX } from '@/components/visuals/glyphs';
-import { interpolate, useI18n } from '@/i18n';
+import { useI18n } from '@/i18n';
 
 const { t } = useI18n(Astro);
 const about = t.about;
-/** "A", "A y B", "A, B y C". */
-const names = site.founders.map((person) => person.name);
-const founderNames =
-  names.length < 2 ? (names[0] ?? '') : `${names.slice(0, -1).join(', ')} ${about.and} ${names.at(-1) ?? ''}`;
 ---
 
-<section class="section section--page story" aria-labelledby="story-approach">
-  <div class="container story__approach">
-    <div class="story__plate reveal">
-      <FounderPortraits />
-    </div>
+<div class="founders">
+  <div class="container">
+    <FounderPortraits />
+  </div>
+</div>
 
-    <div class="story__copy reveal">
-      <h2 id="story-approach">{about.statementTitle}</h2>
-      <p class="story__lead">{about.statement}</p>
-      <p class="story__more">{about.statementMore}</p>
-      <p class="story__origin">
-        <span class="story__seal" aria-hidden="true">
-          <svg viewBox={HAND_VIEWBOX} set:html={HAND_PRINT} />
-        </span>
-        {interpolate(about.origin, { name: founderNames })}
-      </p>
+<section class="purpose" aria-labelledby="about-purpose">
+  <div class="container purpose__grid">
+    <div class="purpose__copy reveal">
+      <h2 id="about-purpose">{about.purposeTitle}</h2>
+      <p>{about.purpose}</p>
     </div>
+    <Cariblanco pose="sit" think class="purpose__monkey" />
   </div>
 </section>
 
 <style>
-  /* ---- Approach: the photo on a cut of growth rings ---- */
-  .story__approach {
+  .founders {
+    padding-bottom: var(--space-page);
+    background: var(--color-dark-bg);
+    color: var(--color-dark-text);
+  }
+
+  .purpose {
+    overflow: hidden;
+    padding-top: var(--space-page);
+  }
+
+  .purpose__grid {
     display: grid;
     grid-template-columns: repeat(12, 1fr);
-    column-gap: var(--col-gap);
-    row-gap: var(--space-6);
-    align-items: end;
+    gap: var(--space-stack) var(--col-gap);
   }
 
-  .story__plate {
-    grid-column: 1 / 6;
+  .purpose__copy {
+    grid-column: 1 / 9;
+    padding-bottom: var(--space-page);
   }
 
-  .story__copy {
-    grid-column: 8 / 13;
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-4);
-  }
-
-  .story__copy h2,
-  .story-terms h2 {
-    font-size: var(--text-3xl);
-    line-height: var(--leading-tight);
-  }
-
-  .story__copy h2,
-  .story-terms h2 {
+  .purpose h2 {
     max-width: 22ch;
+    font-size: clamp(2rem, 4.4vw, 3.9rem);
+    line-height: 1.1;
   }
 
-  .story__lead {
-    font-family: var(--font-display);
-    font-size: var(--text-xl);
-    font-weight: var(--weight-heading);
-    line-height: var(--leading-snug);
-    letter-spacing: var(--tracking-display);
-    color: var(--color-text);
-    max-width: 28ch;
-  }
-
-  .story__more {
-    max-width: 42ch;
-    font-size: var(--text-md);
+  .purpose p {
+    margin-top: var(--space-stack);
+    max-width: 44ch;
+    font-size: var(--text-lg);
+    line-height: var(--leading-lead);
     color: var(--color-text-soft);
   }
 
-  .story__origin {
-    display: flex;
-    align-items: center;
-    gap: var(--space-3);
-    margin-top: var(--space-2);
-    padding-top: var(--space-4);
-    border-top: 1px solid var(--color-rule);
-    font-size: var(--text-sm);
-    color: var(--color-text-muted);
+  /* Sits on the section's edge: the seat is 1.16 widths down its box, and
+     the section clips the tail below it. */
+  .purpose__grid :global(.purpose__monkey) {
+    --sit-w: clamp(7rem, 15vw, 13rem);
+    grid-column: 9 / 13;
+    align-self: end;
+    justify-self: center;
+    width: var(--sit-w);
+    margin-bottom: calc(var(--sit-w) * -0.42);
   }
 
-  .story__seal {
-    display: grid;
-    place-items: center;
-    flex: none;
-    width: 2.25rem;
-    height: 2.25rem;
-    border: 1px solid var(--color-rule-strong);
-    border-radius: var(--radius-pill);
-    color: var(--color-moss-800);
-  }
-
-  /* The founders' mark: a hand print, like the deed's stamp. */
-  .story__seal svg {
-    width: 0.9rem;
-    height: 0.9rem;
-    fill: currentColor;
-  }
-
-  /* Tablet: side by side still, in even halves. */
-  @media (max-width: 900px) {
-    .story__approach {
-      column-gap: var(--space-6);
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      align-items: center;
+  @media (max-width: 699px) {
+    .purpose__copy {
+      grid-column: 1 / -1;
+      padding-bottom: 0;
     }
 
-    .story__plate,
-    .story__copy {
-      grid-column: auto;
-    }
-  }
-
-  @media (max-width: 700px) {
-    .story__approach {
-      grid-template-columns: minmax(0, 1fr);
-      row-gap: var(--space-7);
-    }
-
-    /* The portraits right above say who they are. */
-    .story__origin {
-      display: none;
+    .purpose__grid :global(.purpose__monkey) {
+      grid-column: 1 / -1;
+      justify-self: end;
+      margin-right: var(--space-5);
     }
   }
 </style>
