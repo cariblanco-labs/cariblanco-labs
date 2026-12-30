@@ -1,7 +1,7 @@
 ---
 /**
- * About page, part 1: the founders, on the page header's dark ground, then
- * in the light why they started the studio, with a cariblanco thinking it
+ * About page, part 1: the founders and where they come from, on the page
+ * header's dark ground, then in the light why they started the studio, with a cariblanco thinking it
  * over on the section's edge.
  */
 import Cariblanco from '@/components/visuals/Cariblanco.astro';
@@ -15,6 +15,7 @@ const about = t.about;
 <div class="founders">
   <div class="container">
     <FounderPortraits />
+    <p class="founders__story">{about.founders}</p>
   </div>
 </div>
 
@@ -33,6 +34,16 @@ const about = t.about;
     padding-bottom: var(--space-page);
     background: var(--color-dark-bg);
     color: var(--color-dark-text);
+  }
+
+  .founders__story {
+    max-width: 52ch;
+    margin: var(--space-7) auto 0;
+    font-size: var(--text-lg);
+    line-height: var(--leading-lead);
+    color: var(--color-dark-text-muted);
+    text-align: center;
+    text-wrap: pretty;
   }
 
   .purpose {
@@ -77,6 +88,11 @@ const about = t.about;
   }
 
   @media (max-width: 699px) {
+    .founders__story {
+      margin-top: var(--space-6);
+      text-align: start;
+    }
+
     .purpose__copy {
       grid-column: 1 / -1;
       padding-bottom: 0;

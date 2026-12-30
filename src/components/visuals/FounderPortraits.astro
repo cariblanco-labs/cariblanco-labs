@@ -4,7 +4,7 @@
  * the name set large underneath. Both files are cropped to the same framing
  * (eyes on one line, shoulders in) in one monochrome tone on the band's own
  * colour, so two very different photos read as one set. The grid
- * grows with `getTeam`.
+ * grows with `getTeam`; on phones the portraits sit two to a row.
  */
 import { Image } from 'astro:assets';
 import { getTeam } from '@/data/team';
@@ -22,7 +22,7 @@ const { locale } = useI18n(Astro);
           src={photo}
           alt={name}
           widths={[320, 480, 640]}
-          sizes="(max-width: 699px) 86vw, 27rem"
+          sizes="(max-width: 699px) 45vw, 27rem"
           loading="eager"
         />
       )}
@@ -71,7 +71,24 @@ const { locale } = useI18n(Astro);
 
   @media (max-width: 699px) {
     .portraits {
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
       row-gap: var(--space-7);
+    }
+
+    /* A detail that wraps in the narrow column still reads as one item. */
+    .portrait figcaption {
+      row-gap: var(--space-2);
+      margin-top: calc(var(--space-5) * -1);
+    }
+
+    .portrait__name {
+      font-size: var(--text-xl);
+    }
+
+    .portrait__detail {
+      font-size: var(--text-sm);
+      line-height: var(--leading-snug);
+      text-wrap: balance;
     }
   }
 </style>
