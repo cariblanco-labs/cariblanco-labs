@@ -314,6 +314,8 @@ export const en = {
     },
   },
   about: {
+    founders:
+      'We both grew up in the countryside and have lived in Costa Rica most of our lives. We were standout students at the Tecnológico de Costa Rica, and Ernesto also spent a year at the Technical University of Munich (TUM), focusing on artificial intelligence and machine learning. We are passionate about technology, and we know the country’s digital infrastructure has plenty of room to grow.',
     purposeTitle: 'Digital tools should make your work easier.',
     purpose: 'That is why we prefer a few tools, well connected and made to last. Artificial intelligence is one of them: we use it where it truly helps.',
     cariblanco: {

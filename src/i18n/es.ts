@@ -316,6 +316,8 @@ export const es = {
     },
   },
   about: {
+    founders:
+      'Los dos crecimos en el campo y hemos vivido casi toda la vida en Costa Rica. Fuimos estudiantes destacados del Tecnológico de Costa Rica, y Ernesto estudió además un año en la Universidad Técnica de Múnich (TUM), con énfasis en inteligencia artificial y aprendizaje automático. Nos apasiona la tecnología, y sabemos que la infraestructura digital del país tiene mucho por crecer.',
     purposeTitle: 'Lo digital debería facilitarle el trabajo.',
     purpose: 'Por eso preferimos pocas herramientas, bien conectadas y hechas para durar. La inteligencia artificial es una de ellas: la usamos donde de verdad ayuda.',
     cariblanco: {
