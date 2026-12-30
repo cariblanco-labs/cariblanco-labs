@@ -12,7 +12,7 @@ Costa Rican Spanish lives at `/es/`; English at `/en/`. There is no database, CM
 | Runtime | Node.js 22.12 or newer (see `.nvmrc`) |
 | i18n | `es` (html `es-CR`) default, `en`. Default locale is prefixed. Slugs differ by language. |
 | Fonts | Fontsource at build time: Newsreader (serif: headings), Instrument Sans (sans: text, labels) |
-| Images | No photos ship today; the drawings are inline SVG built at compile time. `astro:assets` + sharp generate the Open Graph image. |
+| Images | The founders' portraits (`src/assets/images/founders/`, cropped and toned as a pair) go through `astro:assets`; the drawings are inline SVG built at compile time. `astro:assets` + sharp generate the Open Graph image. |
 | Tests | Vitest (`npm test`) for logic; `npm run verify` for the built site |
 | Deploy | Cloudflare Workers: static `dist/` plus `src/edge/worker.ts`. Wrangler is not a project dependency; use `npx wrangler`. |
 
@@ -95,7 +95,7 @@ scripts/verify-dist.mjs     checks on the built site
 public/                     favicon, webmanifests, `_headers` (caching, security)
 src/
   assets/images/            Open Graph source image
-  data/                     business facts, services, navigation, JSON-LD
+  data/                     business facts, services, navigation, JSON-LD, the people on the about page
   edge/dev-locale.ts        cookie redirects in `astro dev`
   edge/worker.ts            cookie redirects on Cloudflare
   i18n/                     locales, slugs, dictionaries, static paths
@@ -127,14 +127,12 @@ and posed by `Cariblanco.astro`:
 | `hang` (`swing`, `look`) | Under the hero's branch (two hold points), 404, About troop, the reservations drawing |
 | `leap` | Between the hero's two hold points, once as the page opens: wind-up, arc over the branch, catch and swing |
 | `walk` (`stride`) | Not placed on a page today |
-| `sit` (`hold`, `think`, `curious`) | The hero troop (mother and young, thinker, one with a stone), on the contact form, the troop on `CtaBand`'s liana, three service drawings, About traits |
+| `sit` (`hold`, `think`, `curious`) | The hero troop (mother and young, thinker, one with a stone), on the contact form, the troop on `CtaBand`'s liana, three service drawings, About traits and purpose |
 | `peek` | Footer, mobile menu, the e-commerce drawing's bag |
-| busts | Founder portraits (`FounderPortraits.astro`) |
 
 Supporting motifs: `Vine.astro` (a drape across a width, or the hero's
 branch) replaces plain connector lines and is what the monkeys hang from
-and sit on; `glyphs.ts` has the vine leaf (breadcrumb separator) and the
-hand print (founders' mark); the rule in `Plate.astro` section labels is a
+and sit on; `glyphs.ts` has the vine leaf (breadcrumb separator); the rule in `Plate.astro` section labels is a
 vine tendril.
 
 The cariblanco keeps its own colours on every ground: fur
@@ -155,7 +153,7 @@ drawing edge to edge, so the pictures lead and the copy stays short.
 
 The palette comes from the animal (see `src/styles/tokens.css`): fur for
 dark sections, hood cream for the page and its sheets, face blush as the
-soft warm note (founder portraits, the About commitments band, text
+soft warm note (the About commitments band, text
 selection), with the canopy around it: moss line work, leaf green as the
 accent on dark, poró for emphasis.
 

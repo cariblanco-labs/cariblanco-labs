@@ -71,10 +71,10 @@ export const en = {
     nosotros: {
       title: 'About Cariblanco Labs',
       description:
-        'Cariblanco Labs is an AI-native digital studio based in Costa Rica, founded by Erick Alpízar Prendas and Ernesto Pocasangre.',
+        'Cariblanco Labs is a digital studio based in Costa Rica, founded by Erick Alpízar Prendas and Ernesto Pocasangre.',
       eyebrow: 'About',
-      heading: "We look after your business's website.",
-      lede: 'An AI-native digital studio based in Costa Rica.',
+      heading: 'We founded a studio to improve the digital infrastructure of businesses in Costa Rica.',
+      lede: 'Cariblanco Labs is a digital studio for businesses and organizations of every kind.',
       closeTitle: "Let's talk about your business.",
     },
     contacto: {
@@ -314,12 +314,8 @@ export const en = {
     },
   },
   about: {
-    statementTitle: 'Work done closely.',
-    origin: 'Cariblanco Labs was founded by {name}, engineers who graduated from the Tecnológico de Costa Rica.',
-    and: 'and',
-    statement: 'We talk, we put the scope in writing, and you see real progress.',
-    statementMore:
-      'A few tools, well connected and made to last.',
+    purposeTitle: 'Digital tools should make your work easier.',
+    purpose: 'That is why we prefer a few tools, well connected and made to last. Artificial intelligence is one of them: we use it where it truly helps.',
     cariblanco: {
       label: 'The name',
       title: 'Why a cariblanco?',
@@ -339,20 +335,19 @@ export const en = {
         },
       ],
     },
-    principlesLabel: 'Commitments',
-    principlesTitle: 'This is the agreement.',
+    principlesTitle: 'What you can expect.',
     principles: [
       {
-        title: 'Technical work',
-        text: 'So people can find you, book, and pay.',
+        title: 'A written scope',
+        text: 'We talk first. If we continue, the proposal is in writing.',
+      },
+      {
+        title: 'Real progress',
+        text: 'You see the work as it moves forward.',
       },
       {
         title: 'Monthly care',
-        text: 'Hosting and maintenance included, month after month.',
-      },
-      {
-        title: 'Focused marketing',
-        text: 'Short videos and Google reviews. No influencers.',
+        text: 'We maintain and improve what we build, every month.',
       },
     ],
   },

@@ -1,29 +1,19 @@
 ---
 /**
- * About page, part 3: the commitments, as the clauses of one sheet.
+ * About page, part 3: the commitments, side by side on the face wash.
  */
-import LineGlyph, { type GlyphName } from '@/components/visuals/LineGlyph.astro';
 import { useI18n } from '@/i18n';
 
 const { t } = useI18n(Astro);
 const about = t.about;
-/** Same order as `about.principles`. */
-const principleGlyphs: GlyphName[] = ['square', 'ledger', 'megaphone'];
-const principles = about.principles.map((item, index) => ({
-  ...item,
-  glyph: principleGlyphs[index] ?? 'square',
-}));
 ---
 
-<section class="section section--page story-terms" aria-labelledby="story-terms-title">
+<section class="section terms" aria-labelledby="about-terms">
   <div class="container">
-    <p class="eyebrow">{about.principlesLabel}</p>
-    <h2 id="story-terms-title">{about.principlesTitle}</h2>
-
-    <ul class="story-terms__sheet">
-      {principles.map((item, index) => (
-        <li class="clause reveal" style={`--i:${index}`}>
-          <LineGlyph name={item.glyph} class="glyph--draw clause__glyph" delay={0.2} />
+    <h2 id="about-terms">{about.principlesTitle}</h2>
+    <ul class="terms__list">
+      {about.principles.map((item) => (
+        <li>
           <h3>{item.title}</h3>
           <p>{item.text}</p>
         </li>
@@ -33,71 +23,43 @@ const principles = about.principles.map((item, index) => ({
 </section>
 
 <style>
-  /* ---- Commitments: one agreement, one clause each ---- */
-  .story-terms {
-    padding-top: var(--space-section-gap);
-    /* The face wash: this band is about people and what they agree. */
-    background-color: var(--color-wash-face);
-    border-block: 1px solid var(--color-rule);
+  .terms {
+    padding-block: var(--space-page);
+    background: var(--color-wash-face);
   }
 
-  .story-terms .eyebrow {
-    margin-bottom: var(--space-4);
-  }
-
-  .story-terms h2 {
-    max-width: 22ch;
+  .terms h2 {
     font-size: var(--text-3xl);
     line-height: var(--leading-tight);
   }
 
-  .story-terms__sheet {
-    margin-top: var(--space-7);
-    padding-inline: var(--space-inset-lg);
-    background: var(--color-surface);
-    border: 1px solid var(--color-rule-strong);
-    border-radius: var(--radius-lg);
-  }
-
-  .clause {
+  .terms__list {
     display: grid;
-    grid-template-columns: 3rem minmax(0, 1fr) minmax(0, 1.4fr);
-    column-gap: var(--space-6);
-    align-items: center;
-    padding-block: var(--space-inset-lg);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-5) var(--col-gap);
+    margin-top: var(--space-7);
   }
 
-  .clause + .clause {
-    border-top: 1px solid var(--color-rule);
+  .terms li {
+    padding-top: var(--space-5);
+    border-top: 1px solid var(--color-rule-strong);
   }
 
-  .clause h3 {
+  .terms h3 {
     font-size: var(--text-xl);
     line-height: 1.15;
   }
 
-  .clause p {
-    max-width: 52ch;
+  .terms p {
+    margin-top: var(--space-2);
+    max-width: 34ch;
     color: var(--color-text-soft);
   }
 
-  /* Phones: the text goes under its title, beside the drawing. */
   @media (max-width: 699px) {
-    .story-terms__sheet {
+    .terms__list {
+      grid-template-columns: minmax(0, 1fr);
       margin-top: var(--space-6);
-    }
-
-    .clause {
-      grid-template-columns: 2.5rem minmax(0, 1fr);
-      gap: var(--space-2) var(--space-4);
-    }
-
-    .clause :global(.clause__glyph) {
-      --glyph-size: 2.5rem;
-    }
-
-    .clause p {
-      grid-column: 2;
     }
   }
 </style>

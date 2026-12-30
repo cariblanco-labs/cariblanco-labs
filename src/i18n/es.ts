@@ -71,10 +71,10 @@ export const es = {
     nosotros: {
       title: 'Sobre Cariblanco Labs',
       description:
-        'Cariblanco Labs es un estudio digital nativo en IA, con sede en Costa Rica, fundado por Erick Alpízar Prendas y Ernesto Pocasangre.',
+        'Cariblanco Labs es un estudio digital con sede en Costa Rica, fundado por Erick Alpízar Prendas y Ernesto Pocasangre.',
       eyebrow: 'Nosotros',
-      heading: 'Cuidamos el sitio de su negocio.',
-      lede: 'Un estudio digital nativo en IA, con sede en Costa Rica.',
+      heading: 'Fundamos un estudio para mejorar la infraestructura digital de los negocios en Costa Rica.',
+      lede: 'Cariblanco Labs es un estudio digital para empresas y organizaciones de todo tipo.',
       closeTitle: 'Conversemos sobre su negocio.',
     },
     contacto: {
@@ -316,12 +316,8 @@ export const es = {
     },
   },
   about: {
-    statementTitle: 'Un trabajo de cerca.',
-    origin: 'Cariblanco Labs fue fundada por {name}, ingenieros graduados del Tecnológico de Costa Rica.',
-    and: 'y',
-    statement: 'Conversamos, dejamos el alcance por escrito y usted ve avances reales.',
-    statementMore:
-      'Pocas herramientas, bien conectadas y hechas para durar.',
+    purposeTitle: 'Lo digital debería facilitarle el trabajo.',
+    purpose: 'Por eso preferimos pocas herramientas, bien conectadas y hechas para durar. La inteligencia artificial es una de ellas: la usamos donde de verdad ayuda.',
     cariblanco: {
       label: 'El nombre',
       title: '¿Por qué cariblanco?',
@@ -341,20 +337,19 @@ export const es = {
         },
       ],
     },
-    principlesLabel: 'Compromisos',
-    principlesTitle: 'Así queda el acuerdo.',
+    principlesTitle: 'Lo que puede esperar.',
     principles: [
       {
-        title: 'Trabajo técnico',
-        text: 'Que lo encuentren, que le reserven y que le puedan pagar.',
+        title: 'Alcance por escrito',
+        text: 'Primero conversamos. Si seguimos, la propuesta va por escrito.',
+      },
+      {
+        title: 'Avances reales',
+        text: 'Usted ve el trabajo mientras avanza.',
       },
       {
         title: 'Cuidado mensual',
-        text: 'Alojamiento y mantenimiento incluidos, mes a mes.',
-      },
-      {
-        title: 'Marketing concreto',
-        text: 'Videos cortos y reseñas en Google. Sin influencers.',
+        text: 'Mantenemos y mejoramos lo que construimos, cada mes.',
       },
     ],
   },
