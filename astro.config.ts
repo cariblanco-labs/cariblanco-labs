@@ -49,7 +49,7 @@ export default defineConfig({
   fonts: [
     {
       provider: fontProviders.fontsource(),
-      name: 'Newsreader',
+      name: 'Castoro',
       cssVariable: '--font-display',
       // Headings are set at 400 (`--weight-display`); heavier cuts were
       // never rendered on any page, so they are not downloaded.
@@ -60,7 +60,7 @@ export default defineConfig({
     },
     {
       provider: fontProviders.fontsource(),
-      name: 'Newsreader',
+      name: 'Castoro',
       cssVariable: '--font-display',
       weights: [400],
       styles: ['italic'],
@@ -69,9 +69,10 @@ export default defineConfig({
     },
     {
       provider: fontProviders.fontsource(),
-      name: 'Instrument Sans',
+      name: 'Chivo',
       cssVariable: '--font-sans',
-      weights: [400, 500, 600],
+      // Variable cut: one file covers 400, 500 and 600.
+      weights: ['400 600'],
       styles: ['normal'],
       subsets: ['latin'],
       fallbacks: ['system-ui', 'sans-serif'],
