@@ -45,14 +45,6 @@ const depths = ['far', 'mid', 'near'];
           <ul class="detail__includes" role="list">
             {service.includes.map((item) => <li>{item}</li>)}
           </ul>
-          {service.panel.length > 0 && (
-            <>
-              <h3 class="detail__label">{t.services.panelLabel}</h3>
-              <ul class="detail__includes" role="list">
-                {service.panel.map((item) => <li>{item}</li>)}
-              </ul>
-            </>
-          )}
           {service.separate.length > 0 && (
             <>
               <h3 class="detail__label">{t.services.separateLabel}</h3>
@@ -115,7 +107,7 @@ const depths = ['far', 'mid', 'near'];
   }
 
   .detail__purpose {
-    max-width: 26ch;
+    max-width: 28ch;
     font-family: var(--font-display);
     font-size: var(--text-xl);
     font-style: italic;

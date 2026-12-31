@@ -100,7 +100,7 @@ export const es = {
     /** One sentence in two parts: `titleEm` is the accent, on its own line. */
     title: 'Su negocio, listo para la',
     titleEm: 'era digital.',
-    lede: 'Hacemos su página web y la cuidamos cada mes. También ayudamos a que lo encuentren en Google y en la IA.',
+    lede: 'Le ayudamos a que más gente conozca su negocio. Y le damos herramientas que le facilitan el trabajo de todos los días.',
     /** The extra root in the hero diagram: SEO and GEO, part of every website. Short: it shares the diagram with the service names. */
     rootGeo: 'Google e IA',
     startConversation: 'Conversemos',
@@ -133,8 +133,8 @@ export const es = {
       marketing: 'Videos cortos cada mes para sus redes.',
     },
     setupLabel: 'Puesta en marcha',
-    setupTitle: 'Primero la hacemos. Luego la cuidamos.',
-    setupText: 'Cada mes mantenemos su página en línea y al día.',
+    setupTitle: 'Haga que su negocio destaque y trabaje mejor.',
+    setupText: 'Más gente lo conoce y usted tiene menos tareas encima. Cada mes cuidamos y mejoramos lo que hacemos por usted.',
   },
   positioning: {
     eyebrow: 'El punto de partida',
@@ -218,8 +218,6 @@ export const es = {
     soon: 'Próximamente',
     helpsLabel: '¿Cómo le ayuda?',
     includesLabel: '¿Qué incluye?',
-    /** The owner's own screen, for the services that have one. */
-    panelLabel: 'Lo que usted ve en su panel',
     separateLabel: 'Se paga aparte',
     faqLabel: 'Preguntas frecuentes',
     faqTitle: 'Lo que suelen preguntarnos.',
@@ -256,20 +254,18 @@ export const es = {
           'Un botón para escribirle por WhatsApp',
           'Ayuda para que lo encuentren en Google (SEO) y en la IA (GEO)',
         ],
-        panel: [],
         separate: [],
       },
       nfc: {
         name: 'Tarjetas NFC',
         summary: 'El cliente acerca el celular a la tarjeta y le deja una reseña en Google.',
-        purpose: 'Más reseñas, sin tener que explicar nada.',
+        purpose: 'La gente va a los lugares con buenas reseñas. Con más reseñas, más gente lo nota.',
         includes: [
           'Abre directo sus reseñas de Google',
           'Sin instalar una aplicación',
           'Código QR, por si el celular no lee la tarjeta',
           'También puede abrir su menú o su WhatsApp',
         ],
-        panel: [],
         separate: [],
       },
       lealtad: {
@@ -280,8 +276,8 @@ export const es = {
           'Con sus colores y su logo',
           'Para iPhone y Android',
           'Usted decide las reglas y los premios',
+          'Un panel para ver cómo va todo',
         ],
-        panel: ['Cuántos sellos y premios se han dado', 'Cómo va cada local', 'Avisos si algo se ve raro'],
         separate: [],
       },
       reservas: {
@@ -292,9 +288,9 @@ export const es = {
           'Con sus horarios y servicios',
           'Un enlace para su página, WhatsApp y redes',
           'Un recordatorio para su cliente el día antes',
+          'Un panel con las reservas de cada día',
         ],
-        panel: ['Las reservas de cada día', 'Quién llegó y quién no'],
-        separate: ['Lo que cobra WhatsApp por mensaje, si lo usa'],
+        separate: [],
       },
       tienda: {
         name: 'Tienda en línea',
@@ -306,7 +302,6 @@ export const es = {
           'Cobro en colones o dólares',
           'Todos los pedidos en un solo lugar',
         ],
-        panel: [],
         separate: [
           'Lo que cobra el banco o la plataforma de pago por venta',
           'El plan de Shopify, si la tienda va ahí',
@@ -318,7 +313,6 @@ export const es = {
         summary: 'Videos cortos cada mes para sus redes.',
         purpose: 'Más gente lo conoce y usted no pierde tiempo grabando.',
         includes: ['Videos cortos para sus redes', 'Su perfil de Google al día'],
-        panel: [],
         separate: [],
       },
     },
@@ -353,8 +347,8 @@ export const es = {
           text: 'La mejor para cada trabajo.',
         },
         {
-          title: 'Anda en tropa',
-          text: 'Trabajamos de cerca con usted y su equipo.',
+          title: 'Trabaja en equipo',
+          text: 'Estamos a su lado en cada paso.',
         },
       ],
     },

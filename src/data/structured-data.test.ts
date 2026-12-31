@@ -5,8 +5,8 @@ import { businessJsonLd, faqJsonLd, servicesJsonLd } from './structured-data';
 
 /** The whole offer, in the order the business presents it. */
 const offer = {
-  es: ['Páginas web', 'Tarjetas NFC', 'Tarjetas de lealtad', 'Sistema de reservas', 'Tienda en línea', 'Marketing'],
-  en: ['Websites', 'NFC cards', 'Loyalty cards', 'Booking system', 'Online store', 'Marketing'],
+  es: ['Páginas web', 'Tarjetas de lealtad', 'Sistema de reservas', 'Marketing', 'Tarjetas NFC', 'Tienda en línea'],
+  en: ['Websites', 'Loyalty cards', 'Booking system', 'Marketing', 'NFC cards', 'Online store'],
 };
 
 describe('businessJsonLd', () => {

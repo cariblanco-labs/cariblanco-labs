@@ -2,7 +2,7 @@ import { getMessages, type Locale } from '@/i18n';
 import { localizePath, routes } from '@/i18n/paths';
 
 /** Every service, in the order it is shown. Copy lives in `src/i18n`. */
-export const serviceIds = ['sitio', 'nfc', 'lealtad', 'reservas', 'tienda', 'marketing'] as const;
+export const serviceIds = ['sitio', 'lealtad', 'reservas', 'marketing', 'nfc', 'tienda'] as const;
 
 export type ServiceId = (typeof serviceIds)[number];
 
@@ -19,8 +19,6 @@ interface Service {
   /** How it helps the owner, in one line. */
   readonly purpose: string;
   readonly includes: readonly string[];
-  /** What the owner sees on their own screen; empty when there is none. */
-  readonly panel: readonly string[];
   /** Third-party costs, on top of our price. */
   readonly separate: readonly string[];
   readonly soon: boolean;

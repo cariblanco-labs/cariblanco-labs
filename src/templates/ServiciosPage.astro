@@ -8,6 +8,7 @@ import CtaBand from '@/components/CtaBand.astro';
 import ServiceDetails from '@/components/sections/ServiceDetails.astro';
 import ServiceFaq from '@/components/sections/ServiceFaq.astro';
 import PageHeader from '@/components/ui/PageHeader.astro';
+import Cariblanco from '@/components/visuals/Cariblanco.astro';
 import { getServices } from '@/data/services';
 import { breadcrumbJsonLd, faqJsonLd, servicesJsonLd } from '@/data/structured-data';
 import { routes, useI18n } from '@/i18n';
@@ -30,12 +31,13 @@ const services = getServices(locale);
     faqJsonLd(locale),
   ]}
 >
-  <PageHeader eyebrow={meta.eyebrow} title={meta.heading} lede={meta.lede}>
-    <nav slot="visual" aria-label={meta.eyebrow}>
-      <ul class="index">
+  <PageHeader class="services-header" eyebrow={meta.eyebrow} title={meta.heading} lede={meta.lede}>
+    <nav slot="visual" class="index" aria-label={meta.eyebrow}>
+      <Cariblanco pose="sit" curious onDark class="index__monkey" />
+      <ul role="list">
         {services.map((service) => (
           <li>
-            <a class="index__link" href={`#${service.id}`}>
+            <a class={`index__link index__link--${service.id}`} href={`#${service.id}`}>
               {service.name}
               <svg class="index__arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
                 <path d="M8 2.5 V13 M3.5 8.5 L8 13 L12.5 8.5" />
@@ -53,40 +55,72 @@ const services = getServices(locale);
 </BaseLayout>
 
 <style>
-  /* ---- The index: one line per service, down to its section ---- */
-  .index {
-    border-top: 1px solid var(--color-rule-strong);
+  /* A dark opening, so the services' own colours stand out on it. */
+  :global(.page-header.services-header) {
+    --color-text: var(--color-dark-text);
+    --color-text-soft: var(--color-dark-text-muted);
+    --color-text-muted: var(--color-dark-text-faint);
+    --color-moss-700: var(--color-dark-accent);
+    --color-lichen-100: transparent;
+    --color-focus: var(--color-dark-accent);
+    border-bottom: 0;
+    background: var(--color-dark-bg);
+    color: var(--color-dark-text);
   }
 
-  .index li {
-    border-bottom: 1px solid var(--color-rule-strong);
+  /* ---- The index: a tile per service, in the colour of its drawing, down to
+     its section. A cariblanco sits on top. ---- */
+  .index {
+    --sit: 3.75rem;
+    position: relative;
+    padding-top: calc(var(--sit) * 1.45); /* its seat is 1.45 widths down */
+  }
+
+  .index :global(.index__monkey) {
+    position: absolute;
+    top: 0;
+    left: calc(50% + 1rem); /* clear of the arrows; its tail hangs over an empty corner */
+    z-index: 1;
+    width: var(--sit);
+  }
+
+  .index ul {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-3);
   }
 
   .index__link {
     display: flex;
-    align-items: center;
+    flex-direction: column-reverse; /* the name low, under the tail */
     justify-content: space-between;
-    gap: var(--space-4);
-    min-height: 3rem;
-    padding-block: var(--space-2);
+    height: 100%;
+    min-height: 6.5rem;
+    padding: var(--space-4);
+    border-radius: var(--radius-lg);
+    background: var(--color-lichen-200);
+    color: var(--color-ink);
     font-family: var(--font-display);
     font-size: var(--text-lg);
-    line-height: 1.25;
-    transition: color var(--duration-fast) var(--ease-out);
+    line-height: 1.2;
   }
 
-  @media (hover: hover) {
-    .index__link:hover {
-      color: var(--color-moss-600);
-    }
+  .index__link--lealtad { background: var(--color-blush-200); }
+  .index__link--marketing { background: var(--color-blush-100); }
+  .index__link--nfc { background: var(--color-hood); }
+  .index__link--tienda { background: var(--color-lichen-300); }
+
+  .index__link--reservas {
+    background: var(--color-moss-600);
+    color: #fff;
   }
 
   .index__arrow {
-    flex: none;
-    width: 1rem;
-    height: 1rem;
+    align-self: end;
+    width: 1.15rem;
+    height: 1.15rem;
     fill: none;
-    stroke: var(--color-moss-600);
+    stroke: currentColor;
     stroke-width: 1.5;
     stroke-linecap: round;
     stroke-linejoin: round;
