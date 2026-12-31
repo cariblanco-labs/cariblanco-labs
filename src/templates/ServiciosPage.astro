@@ -1,6 +1,6 @@
 ---
 /**
- * The services page: an index of the services beside the title, each one in
+ * The services page: the title, an index of the services as drawings, each one in
  * full, the questions people ask, and the closing band.
  */
 import BaseLayout from '@/layouts/BaseLayout.astro';
@@ -8,7 +8,7 @@ import CtaBand from '@/components/CtaBand.astro';
 import ServiceDetails from '@/components/sections/ServiceDetails.astro';
 import ServiceFaq from '@/components/sections/ServiceFaq.astro';
 import PageHeader from '@/components/ui/PageHeader.astro';
-import Cariblanco from '@/components/visuals/Cariblanco.astro';
+import ServiceSketch from '@/components/visuals/ServiceSketch.astro';
 import { getServices } from '@/data/services';
 import { breadcrumbJsonLd, faqJsonLd, servicesJsonLd } from '@/data/structured-data';
 import { routes, useI18n } from '@/i18n';
@@ -32,16 +32,18 @@ const services = getServices(locale);
   ]}
 >
   <PageHeader class="services-header" eyebrow={meta.eyebrow} title={meta.heading} lede={meta.lede}>
-    <nav slot="visual" class="index" aria-label={meta.eyebrow}>
-      <Cariblanco pose="sit" curious onDark class="index__monkey" />
-      <ul role="list">
+    <nav slot="visual" aria-label={meta.eyebrow}>
+      <ul class="index" role="list">
         {services.map((service) => (
           <li>
-            <a class={`index__link index__link--${service.id}`} href={`#${service.id}`}>
-              {service.name}
-              <svg class="index__arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
-                <path d="M8 2.5 V13 M3.5 8.5 L8 13 L12.5 8.5" />
-              </svg>
+            <a class="index__link" href={`#${service.id}`}>
+              <ServiceSketch stage={service.id} />
+              <span class="index__name">
+                {service.name}
+                <svg class="index__arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+                  <path d="M8 2.5 V13 M3.5 8.5 L8 13 L12.5 8.5" />
+                </svg>
+              </span>
             </a>
           </li>
         ))}
@@ -55,85 +57,89 @@ const services = getServices(locale);
 </BaseLayout>
 
 <style>
-  /* A dark opening, so the services' own colours stand out on it. */
+  /* The words over the index, which takes the full width. */
   :global(.page-header.services-header) {
-    --color-text: var(--color-dark-text);
-    --color-text-soft: var(--color-dark-text-muted);
-    --color-text-muted: var(--color-dark-text-faint);
-    --color-moss-700: var(--color-dark-accent);
-    --color-lichen-100: transparent;
-    --color-focus: var(--color-dark-accent);
-    border-bottom: 0;
-    background: var(--color-dark-bg);
-    color: var(--color-dark-text);
+    background: var(--color-surface);
   }
 
-  /* ---- The index: a tile per service, in the colour of its drawing, down to
-     its section. A cariblanco sits on top. ---- */
+  :global(.services-header .page-header__title) {
+    grid-column: 1 / 8;
+  }
+
+  :global(.services-header .page-header__lede) {
+    grid-column: 8 / 13;
+    align-self: end;
+  }
+
+  :global(.services-header .page-header__visual) {
+    grid-column: 1 / -1;
+    grid-row: auto;
+  }
+
+  /* ---- The index: every service's drawing in a row, down to its section ---- */
   .index {
-    --sit: 3.75rem;
-    position: relative;
-    padding-top: calc(var(--sit) * 1.45); /* its seat is 1.45 widths down */
-  }
-
-  .index :global(.index__monkey) {
-    position: absolute;
-    top: 0;
-    left: calc(50% + 1rem); /* clear of the arrows; its tail hangs over an empty corner */
-    z-index: 1;
-    width: var(--sit);
-  }
-
-  .index ul {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--space-3);
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: var(--space-5) var(--space-4);
+    margin-top: var(--space-4);
   }
 
   .index__link {
-    display: flex;
-    flex-direction: column-reverse; /* the name low, under the tail */
-    justify-content: space-between;
-    height: 100%;
-    min-height: 6.5rem;
-    padding: var(--space-4);
+    display: block;
     border-radius: var(--radius-lg);
-    background: var(--color-lichen-200);
-    color: var(--color-ink);
-    font-family: var(--font-display);
-    font-size: var(--text-lg);
-    line-height: 1.2;
   }
 
-  .index__link--lealtad { background: var(--color-blush-200); }
-  .index__link--marketing { background: var(--color-blush-100); }
-  .index__link--nfc { background: var(--color-hood); }
-  .index__link--tienda { background: var(--color-lichen-300); }
-
-  .index__link--reservas {
-    background: var(--color-moss-600);
-    color: #fff;
-  }
-
-  .index__arrow {
-    align-self: end;
-    width: 1.15rem;
-    height: 1.15rem;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 1.5;
-    stroke-linecap: round;
-    stroke-linejoin: round;
+  .index__link :global(.sketch) {
+    border-radius: var(--radius-lg);
     transition: translate var(--duration-base) var(--ease-out);
   }
 
-  .index__link:focus-visible .index__arrow {
-    translate: 0 3px;
+  .index__name {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-2);
+    margin-top: var(--space-3);
+    font-family: var(--font-display);
+    font-size: var(--text-md);
+    line-height: 1.25;
+  }
+
+  .index__arrow {
+    flex: none;
+    width: 1rem;
+    height: 1rem;
+    margin-top: 0.15em;
+    fill: none;
+    stroke: var(--color-moss-600);
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .index__link:focus-visible :global(.sketch) {
+    translate: 0 -4px;
   }
 
   @media (hover: hover) {
-    .index__link:hover .index__arrow {
-      translate: 0 3px;
+    .index__link:hover :global(.sketch) {
+      translate: 0 -4px;
+    }
+  }
+
+  @media (max-width: 1000px) {
+    .index {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    :global(.services-header .page-header__title),
+    :global(.services-header .page-header__lede) {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (max-width: 500px) {
+    .index {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
 </style>

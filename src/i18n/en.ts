@@ -118,13 +118,14 @@ export const en = {
     promiseSub: 'We know what it takes to run a business.',
     points: ['Made to fit your business', 'One team for everything', 'People close to you'],
     packageTitle: 'Start with your website. Add\u00a0what\u00a0you\u00a0need.',
-    /** The website, and the search help that comes with it. */
-    coreLabel: 'To start',
-    core: 'A beautiful, fast website that is easy to use',
-    coreOptimizationLabel: 'Also included',
-    coreOptimization: ['Your business on Google Maps', 'Help being found on Google (SEO)', 'Help being found by AI, like ChatGPT (GEO)'],
+    /** The services come in two groups, one per promise. */
+    groups: {
+      known: 'More people know you',
+      easier: 'Your work gets easier',
+    },
     /** One short line each: their names come from `services.items`, their drawings from `ServiceSketch`. */
     modules: {
+      sitio: 'Beautiful, fast, and easy to find on Google (SEO) and with AI (GEO).',
       nfc: 'One tap with the phone and they leave a review.',
       lealtad: 'Your customers collect stamps and win rewards.',
       reservas: 'Your customers book on their own, at any hour.',

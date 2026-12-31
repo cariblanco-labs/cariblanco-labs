@@ -119,13 +119,14 @@ export const es = {
     promiseSub: 'Sabemos lo que cuesta tener un negocio.',
     points: ['Hecho a la medida de su negocio', 'Un solo equipo para todo', 'Personas cerca de usted'],
     packageTitle: 'Empiece con su página web. Sume\u00a0lo\u00a0que\u00a0necesite.',
-    /** The website, and the search help that comes with it. */
-    coreLabel: 'Para empezar',
-    core: 'Una página web bonita, rápida y fácil de usar',
-    coreOptimizationLabel: 'También incluye',
-    coreOptimization: ['Su negocio en Google Maps', 'Ayuda para que lo encuentren en Google (SEO)', 'Ayuda para que lo encuentre la IA, como ChatGPT (GEO)'],
+    /** The services come in two groups, one per promise. */
+    groups: {
+      known: 'Que más gente lo conozca',
+      easier: 'Que su trabajo sea más fácil',
+    },
     /** One short line each: their names come from `services.items`, their drawings from `ServiceSketch`. */
     modules: {
+      sitio: 'Bonita, rápida y fácil de encontrar en Google (SEO) y en la IA (GEO).',
       nfc: 'Un toque con el celular y le dejan una reseña.',
       lealtad: 'Sus clientes juntan sellos y ganan premios.',
       reservas: 'Sus clientes reservan solos, a cualquier hora.',
