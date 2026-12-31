@@ -18,7 +18,7 @@ function section(locale: Locale, origin: URL): string[] {
     t.pages.nosotros.description,
     '',
     link(t.nav.home, localizePath(routes.home, locale), t.meta.siteDescription),
-    ...getServices(locale).map((service) => link(service.name, service.href, service.summary)),
+    ...getServices(locale).map((service) => link(service.name, service.href, service.soon ? `${t.services.soon}. ${service.summary}` : service.summary)),
     link(t.nav.items.nosotros.label, localizePath(routes.nosotros, locale), t.nav.items.nosotros.summary),
     link(t.nav.items.contacto.label, localizePath(routes.contacto, locale), t.pages.contacto.description),
     link(t.footer.privacy, localizePath(routes.privacidad, locale), t.privacy.description),

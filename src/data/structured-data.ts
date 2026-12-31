@@ -88,7 +88,7 @@ export function servicesJsonLd(siteUrl: URL, locale: Locale): Record<string, unk
     itemListElement: getServices(locale).map((service, index) => ({
       '@type': 'Service',
       name: service.name,
-      description: service.summary,
+      description: service.soon ? `${t.services.soon}. ${service.summary}` : service.summary,
       url: new URL(service.href, siteUrl).href,
       position: index + 1,
       areaServed: { '@type': 'Country', name: 'Costa Rica' },

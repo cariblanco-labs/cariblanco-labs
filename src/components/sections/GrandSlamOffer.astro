@@ -3,7 +3,7 @@
  * The offer: what it does; the promise and its three reasons, on a paper card
  * with a vine draped along its top and a cariblanco hanging from it, looking
  * out (for customers); then the plan, drawn: the initial phase (the website
- * and its optimization), and the other services that add to it, each one a
+ * and its search help), and the other services that add to it, each one a
  * link to its details. On phones a liana grows down from the initial phase,
  * with a service on one side and then the other, to the launch: a seed, then
  * a leaf for every month of care.
@@ -21,10 +21,10 @@ import { ropePath, ropeY, type RopeShape } from '@/lib/vine';
 const { locale, t, path } = useI18n(Astro);
 const offer = t.grandSlam;
 /** The last word of each name is kept apart: the arrow stays with it. */
-const modules = getServices(locale).flatMap(({ id, name, href }) => {
+const modules = getServices(locale).flatMap(({ id, name, href, soon }) => {
   if (id === 'sitio') return [];
   const last = name.lastIndexOf(' ') + 1;
-  return [{ id, href, start: name.slice(0, last), end: name.slice(last), text: offer.modules[id] }];
+  return [{ id, href, soon, start: name.slice(0, last), end: name.slice(last), text: offer.modules[id] }];
 });
 
 /** One small line drawing per point, in order: a ruler, strands that join
@@ -110,6 +110,7 @@ const months = Array.from({ length: 12 }, (_, i) => {
               <li class="module">
                 <ServiceSketch stage={module.id} />
                 <div class="module__words">
+                  {module.soon && <p class="soon">{t.services.soon}</p>}
                   <h4>
                     <a href={module.href}>{module.start}<span class="module__end">{module.end}&nbsp;<span class="module__arrow" aria-hidden="true">→</span></span></a>
                   </h4>
@@ -375,7 +376,11 @@ const months = Array.from({ length: 12 }, (_, i) => {
     letter-spacing: var(--tracking-display);
   }
 
-  .module__words p {
+  .module__words .soon {
+    margin-bottom: var(--space-2);
+  }
+
+  .module__words p:not(.soon) {
     line-height: 1.45;
     color: var(--color-text-soft);
   }
@@ -464,6 +469,31 @@ const months = Array.from({ length: 12 }, (_, i) => {
   .offer__launch-body p {
     flex: 1;
     color: var(--color-dark-text-muted);
+  }
+
+  /* Desktop: two services over three, so five fill the block. */
+  @media (min-width: 901px) {
+    .offer__modules ul {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+
+    .module {
+      grid-column: span 2;
+    }
+
+    .module:nth-child(-n + 2) {
+      grid-column: span 3;
+    }
+  }
+
+  /* Tablet: the odd one out at the end lies across both columns. */
+  @media (min-width: 601px) and (max-width: 900px) {
+    .module:last-child:nth-child(odd) {
+      grid-column: 1 / -1;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: var(--col-gap);
+      align-items: center;
+    }
   }
 
   /* Desktop: the lime band stands at the right, as tall as the card, with the

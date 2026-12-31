@@ -1,7 +1,7 @@
 {
   "name": "Cariblanco Labs",
   "short_name": "Cariblanco Labs",
-  "description": "Páginas web, tarjetas de lealtad, reservas, e-commerce y marketing en Costa Rica.",
+  "description": "Páginas web, tarjetas NFC, tarjetas de lealtad, reservas, tienda en línea y marketing en Costa Rica.",
   "lang": "es-CR",
   "start_url": "/es/",
   "display": "browser",

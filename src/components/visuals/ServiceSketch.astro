@@ -4,6 +4,8 @@
  * cariblanco in it:
  *  - sitio:     a website in a browser and a Google map pin with stars; a
  *               cariblanco sits on top of the pin.
+ *  - nfc:       a card on a counter stand and the phone that taps it, with the
+ *               review page open; a cariblanco sits on the card.
  *  - lealtad:   a loyalty card coming out of the phone's wallet, stamped with
  *               leaves up to the reward; a cariblanco sits on it, holding up
  *               the stone it stamps with.
@@ -11,8 +13,8 @@
  *               going out; a cariblanco hangs beside it, on the lookout.
  *  - tienda:    a cariblanco peeking out of a shopping bag, between a parcel
  *               and a payment card.
- *  - marketing: a cariblanco in front of the camera for a short video, the
- *               tag that asks for a Google review, and the review it brings.
+ *  - marketing: a cariblanco in front of the camera for a short video, and
+ *               the likes it brings.
  *
  * Line work is drawn twice: a soft offset "emboss", then the ink, which
  * draws itself in three beats (first, later, last) when the sketch scrolls
@@ -85,6 +87,21 @@ const drawings: Record<ServiceId, { view: string; ground: [number, number, numbe
       { d: 'M239 145 A7 7 0 1 0 253 145 A7 7 0 1 0 239 145 Z', fill: 'paper', beat: 'later' },
     ],
   },
+  nfc: {
+    view: '28 16 276 207',
+    ground: [160, 208, 128, 12],
+    lines: [
+      // The card on its stand, with the waves it sends out: tap here.
+      { d: 'M56 204 H140 L132 190 H64 Z', fill: 'paper' },
+      { d: sheet(48, 82, 100, 112, 10), fill: 'leaf' },
+      { d: 'M86 108 A15 15 0 0 1 86 130 M97 101 A25 25 0 0 1 97 137 M108 94 A35 35 0 0 1 108 144', beat: 'last' },
+      // The phone that comes near it, with the review page open.
+      { d: sheet(196, 66, 74, 138, 12), fill: 'paper' },
+      { d: pill(224, 74, 18, 4), beat: 'later' },
+      { d: 'M212 130 H254 M212 142 H244', beat: 'later' },
+      { d: pill(210, 166, 46, 16), fill: 'leaf', beat: 'last' },
+    ],
+  },
   lealtad: {
     view: '32 18 268 201',
     ground: [164, 216, 126, 11],
@@ -151,12 +168,9 @@ const drawings: Record<ServiceId, { view: string; ground: [number, number, numbe
       { d: pill(152, 168, 16, 16), beat: 'later' },
       // The branch the star of the video sits on.
       { d: 'M108 140 C136 145 184 145 212 139', beat: 'later' },
-      // The tag for reviews, standing on the counter: tap here.
-      { d: sheet(30, 150, 54, 66, 7), fill: 'leaf' },
-      { d: 'M47 166 A9 9 0 0 1 47 178 M54 161 A16 16 0 0 1 54 183 M61 156 A23 23 0 0 1 61 188', beat: 'last' },
-      // The review it brings.
-      { d: 'M234 62 H298 A8 8 0 0 1 306 70 V96 A8 8 0 0 1 298 104 H250 L232 118 L236 104 H234 A8 8 0 0 1 226 96 V70 A8 8 0 0 1 234 62 Z', fill: 'paper' },
-      { d: 'M238 92 H286', beat: 'last' },
+      // The likes it brings.
+      { d: sheet(232, 62, 70, 40, 8), fill: 'paper' },
+      { d: 'M262 82 H290', beat: 'last' },
     ],
   },
 };
@@ -170,7 +184,7 @@ const [gx, gy, grx, gry] = art.ground;
     <ellipse class="plan__ground" cx={gx} cy={gy} rx={grx} ry={gry} />
 
     <g class="plan__emboss" stroke-linecap="round" stroke-linejoin="round">
-      {art.lines.map((line) => <path d={line.d} />)}
+      <path d={art.lines.map((line) => line.d).join('')} />
     </g>
 
     {/* In the bag: drawn before the ink, so the bag's front covers it. */}
@@ -207,6 +221,19 @@ const [gx, gy, grx, gry] = art.ground;
         {/* Sits on the pin's top (seat 116 of its 150-tall box). */}
         <g class="plan__monkey">
           <Cariblanco pose="sit" x={229} y={79} width={34} height={63.75} />
+        </g>
+      </>
+    )}
+
+    {stage === 'nfc' && (
+      <>
+        <g class="plan__bud plan__bud--clay">
+          {[0, 1, 2, 3, 4].map((i) => <path d={star(74 + i * 12, 168, 4.6)} />)}
+          {[0, 1, 2, 3, 4].map((i) => <path d={star(211 + i * 11, 108, 4.6)} />)}
+        </g>
+        {/* Sits on the card's top edge. */}
+        <g class="plan__monkey">
+          <Cariblanco pose="sit" curious x={80} y={28.3} width={37} height={69.4} />
         </g>
       </>
     )}
@@ -258,8 +285,7 @@ const [gx, gy, grx, gry] = art.ground;
         <g class="plan__bud plan__bud--clay">
           <circle cx="125" cy="30" r="3.4" />
           <circle cx="160" cy="176" r="4.4" />
-          <path d={star(57, 202, 5)} />
-          {[0, 1, 2, 3, 4].map((i) => <path d={star(241 + i * 12.5, 78, 5)} />)}
+          <path d="M248 90 C240 84 239 80 241 77 C243 74 246.5 75 248 78 C249.5 75 253 74 255 77 C257 80 256 84 248 90 Z" />
         </g>
         <g class="plan__bud plan__foliage">
           <use href={`#${LEAF_ID}`} transform="translate(122 142) rotate(52) scale(.8)" />
@@ -305,6 +331,10 @@ const [gx, gy, grx, gry] = art.ground;
     --sketch-bud: var(--color-poro-400);
     --sketch-paper: var(--color-moss-900);
     --sketch-ring: var(--color-fern-400);
+  }
+
+  .sketch--nfc {
+    --sketch-bg: var(--color-hood);
   }
 
   .sketch--tienda {
