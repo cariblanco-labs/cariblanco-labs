@@ -4,9 +4,9 @@
  */
 export const es = {
   meta: {
-    siteShortDescription: 'Páginas web, reservas y tiendas en línea en Costa Rica',
+    siteShortDescription: 'Páginas web, tarjetas NFC y reservas en Costa Rica',
     siteDescription:
-      'Hacemos y cuidamos la página web de su negocio. También tarjetas NFC, tarjetas de lealtad, reservas, tienda en línea con SINPE Móvil y videos. Para negocios en Costa Rica.',
+      'Hacemos y cuidamos la página web de su negocio. También tarjetas NFC, tarjetas de lealtad, reservas y videos. Muy pronto, tienda en línea con SINPE Móvil. Para negocios en Costa Rica.',
     ogImageAlt:
       'Ilustración de una tienda en línea en un marco de navegador: ejemplo de oficio, no el sitio de un cliente.',
     skipToContent: 'Saltar al contenido',
@@ -63,7 +63,7 @@ export const es = {
     servicios: {
       title: 'Servicios: páginas web, NFC, lealtad, reservas, tienda y marketing',
       description:
-        'Páginas web, tarjetas NFC, tarjetas de lealtad, reservas, tienda en línea con SINPE Móvil y marketing para negocios en Costa Rica.',
+        'Páginas web, tarjetas NFC, tarjetas de lealtad, reservas y marketing para negocios en Costa Rica. Muy pronto, tienda en línea con SINPE Móvil.',
       eyebrow: 'Servicios',
       heading: 'Lo que hacemos por su negocio.',
       lede: 'Elija uno o varios. Usted sabe desde el inicio qué recibe y cuánto cuesta.',
@@ -100,7 +100,7 @@ export const es = {
     /** One sentence in two parts: `titleEm` is the accent, on its own line. */
     title: 'Su negocio, listo para la',
     titleEm: 'era digital.',
-    lede: 'Hacemos su página web, ayudamos a que lo encuentren en Google y en la IA, y la cuidamos cada mes.',
+    lede: 'Hacemos su página web y la cuidamos cada mes. También ayudamos a que lo encuentren en Google y en la IA.',
     /** The extra root in the hero diagram: SEO and GEO, part of every website. Short: it shares the diagram with the service names. */
     rootGeo: 'Google e IA',
     startConversation: 'Conversemos',
@@ -119,7 +119,7 @@ export const es = {
     promiseSub: 'Sabemos lo que cuesta tener un negocio.',
     points: ['Hecho a la medida de su negocio', 'Un solo equipo para todo', 'Personas cerca de usted'],
     packageTitle: 'Empiece con su página web. Sume\u00a0lo\u00a0que\u00a0necesite.',
-    /** Where everyone starts: the website, and the search help that comes with it. */
+    /** The website, and the search help that comes with it. */
     coreLabel: 'Para empezar',
     core: 'Una página web bonita, rápida y fácil de usar',
     coreOptimizationLabel: 'También incluye',
@@ -226,7 +226,7 @@ export const es = {
     faq: [
       {
         q: '¿Cómo me van a encontrar en Google y en la IA?',
-        a: 'Preparamos su página para que Google la entienda y la muestre (SEO). También para que la inteligencia artificial, como ChatGPT, conozca su negocio (GEO). Las dos cosas vienen con su página. Eso sí: nadie puede prometer el primer lugar.',
+        a: 'Ayudamos a que Google entienda su página (SEO) y a que la inteligencia artificial, como ChatGPT, encuentre su negocio (GEO). Las dos cosas vienen con su página. Eso sí: nadie puede prometerle que va a salir de primero, ni que siempre va a salir.',
       },
       {
         q: '¿Cuánto cuesta?',
@@ -238,7 +238,7 @@ export const es = {
       },
       {
         q: '¿Puedo empezar con una parte?',
-        a: 'Sí. Puede empezar con su página web y sumar lo demás después.',
+        a: 'Sí. Puede empezar con un solo servicio y sumar otros después.',
       },
       {
         q: '¿Qué necesito tener listo?',
@@ -274,7 +274,7 @@ export const es = {
       },
       lealtad: {
         name: 'Tarjetas de lealtad',
-        summary: 'Una tarjeta de sellos en el celular. Su cliente no la pierde ni la olvida.',
+        summary: 'Una tarjeta de sellos que su cliente lleva en el celular.',
         purpose: 'Sus clientes tienen una razón para volver.',
         includes: [
           'Con sus colores y su logo',
@@ -327,7 +327,7 @@ export const es = {
     founders:
       'Los dos crecimos en el campo y hemos vivido casi toda la vida en Costa Rica. Fuimos estudiantes destacados del Tecnológico de Costa Rica. Ernesto también estudió inteligencia artificial un año en Alemania, en la Universidad Técnica de Múnich (TUM). Nos encanta la tecnología y queremos que ayude a más negocios del país.',
     purposeTitle: 'La tecnología debe hacerle la vida más fácil.',
-    purpose: 'Por eso usamos pocas herramientas, y que duren. Usamos inteligencia artificial solo donde de verdad ayuda.',
+    purpose: 'Por eso elegimos pocas herramientas, hechas para durar. Usamos inteligencia artificial solo donde de verdad ayuda.',
     cariblanco: {
       label: 'El nombre',
       title: '¿Por qué cariblanco?',

@@ -301,6 +301,29 @@ const depths = { far: 3, mid: 2, near: 2 };
         animation-range: entry 50% entry 90%;
       }
 
+      /* Low laptop screens: tighter, so the whole row fits while it holds. */
+      @media (max-height: 760px) {
+        .home-process__grid {
+          top: calc(var(--header-height) + 0.75rem);
+        }
+
+        .home-process__head :global(.plate) {
+          margin-bottom: var(--space-2);
+        }
+
+        .home-process__steps {
+          margin-top: var(--space-3);
+        }
+
+        .home-process__step {
+          --shape: 5.5rem;
+        }
+
+        .home-process__step > div {
+          padding-top: var(--space-3);
+        }
+      }
+
       .home-process__step:nth-child(2) { animation-range: contain 2% contain 28%; }
       .home-process__step:nth-child(3) { animation-range: contain 32% contain 58%; }
       .home-process__step:nth-child(4) { animation-range: contain 62% contain 88%; }

@@ -148,7 +148,7 @@ HTML inside the size budget.
 Each service has one drawing and one ground colour
 (`ServiceSketch.astro`), the same on the home page's plan and on the
 services page. On phones the plan is a liana that grows down from the
-initial phase with a service on each side, and each service opens with its
+website with a service on each side, and each service opens with its
 drawing edge to edge, so the pictures lead and the copy stays short.
 
 The palette comes from the animal (see `src/styles/tokens.css`): fur for

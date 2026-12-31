@@ -5,9 +5,9 @@ import type { es } from './es';
  */
 export const en = {
   meta: {
-    siteShortDescription: 'Websites, bookings, and online stores in Costa Rica',
+    siteShortDescription: 'Websites, NFC cards, and bookings in Costa Rica',
     siteDescription:
-      'We make and look after your business’s website. Also NFC cards, loyalty cards, bookings, an online store that takes SINPE Móvil, and videos. For businesses in Costa Rica.',
+      'We make and look after your business’s website. Also NFC cards, loyalty cards, bookings, and videos. Coming soon: an online store that takes SINPE Móvil. For businesses in Costa Rica.',
     ogImageAlt: 'Illustration of an online shop in a browser frame: an example of the craft, not a client site.',
     skipToContent: 'Skip to content',
     homeAria: '{name}, home',
@@ -63,7 +63,7 @@ export const en = {
     servicios: {
       title: 'Services: websites, NFC, loyalty, bookings, store, and marketing',
       description:
-        'Websites, NFC cards, loyalty cards, bookings, online stores with SINPE Móvil, and marketing for businesses in Costa Rica.',
+        'Websites, NFC cards, loyalty cards, bookings, and marketing for businesses in Costa Rica. Coming soon: online stores with SINPE Móvil.',
       eyebrow: 'Services',
       heading: 'What we do for your business.',
       lede: 'Pick one or several. You know from the start what you get and what it costs.',
@@ -100,7 +100,7 @@ export const en = {
     /** One sentence in two parts: `titleEm` is the accent, on its own line. */
     title: 'Your business, ready for the',
     titleEm: 'digital age.',
-    lede: 'We make your website, help people find it on Google and with AI, and look after it every month.',
+    lede: 'We make your website and look after it every month. We also help people find you on Google and with AI.',
     rootGeo: 'Google and AI',
     startConversation: "Let's talk",
     writeWhatsApp: "Let's talk",
@@ -118,7 +118,7 @@ export const en = {
     promiseSub: 'We know what it takes to run a business.',
     points: ['Made to fit your business', 'One team for everything', 'People close to you'],
     packageTitle: 'Start with your website. Add\u00a0what\u00a0you\u00a0need.',
-    /** Where everyone starts: the website, and the search help that comes with it. */
+    /** The website, and the search help that comes with it. */
     coreLabel: 'To start',
     core: 'A beautiful, fast website that is easy to use',
     coreOptimizationLabel: 'Also included',
@@ -224,7 +224,7 @@ export const en = {
     faq: [
       {
         q: 'How will people find me on Google and with AI?',
-        a: 'We set up your website so Google understands it and shows it (SEO). Also so artificial intelligence, like ChatGPT, knows your business (GEO). Both come with your website. To be clear: no one can promise first place.',
+        a: 'We help Google understand your website (SEO) and artificial intelligence, like ChatGPT, find your business (GEO). Both come with your website. To be clear: no one can promise that you will come first, or that you will always show up.',
       },
       {
         q: 'How much does it cost?',
@@ -236,7 +236,7 @@ export const en = {
       },
       {
         q: 'Can I start with one part?',
-        a: 'Yes. You can start with your website and add the rest later.',
+        a: 'Yes. You can start with one service and add others later.',
       },
       {
         q: 'What do I need to have ready?',
@@ -272,7 +272,7 @@ export const en = {
       },
       lealtad: {
         name: 'Loyalty cards',
-        summary: 'A stamp card on the phone. Your customers never lose it or forget it.',
+        summary: 'A stamp card your customers carry on their phone.',
         purpose: 'Your customers have a reason to come back.',
         includes: [
           'With your colors and your logo',
@@ -301,7 +301,7 @@ export const en = {
         includes: [
           'Photos and prices of your products',
           'Payment by card or SINPE Móvil',
-          'Prices in colones or dollars',
+          'Get paid in colones or dollars',
           'All your orders in one place',
         ],
         panel: [],
@@ -325,7 +325,7 @@ export const en = {
     founders:
       'We both grew up in the countryside and have lived in Costa Rica most of our lives. We were standout students at the Tecnológico de Costa Rica. Ernesto also studied artificial intelligence for a year in Germany, at the Technical University of Munich (TUM). We love technology and want it to help more businesses in the country.',
     purposeTitle: 'Technology should make your life easier.',
-    purpose: 'That is why we use few tools, and ones that last. We use artificial intelligence only where it truly helps.',
+    purpose: 'That is why we choose a few tools, made to last. We use artificial intelligence only where it truly helps.',
     cariblanco: {
       label: 'The name',
       title: 'Why a cariblanco?',

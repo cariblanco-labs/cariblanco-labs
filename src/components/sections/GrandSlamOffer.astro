@@ -2,9 +2,9 @@
 /**
  * The offer: what it does; the promise and its three reasons, on a paper card
  * with a vine draped along its top and a cariblanco hanging from it, looking
- * out (for customers); then the plan, drawn: the initial phase (the website
- * and its search help), and the other services that add to it, each one a
- * link to its details. On phones a liana grows down from the initial phase,
+ * out (for customers); then the plan, drawn: the website
+ * and its search help, and the other services that add to it, each one a
+ * link to its details. On phones a liana grows down from the website,
  * with a service on one side and then the other, to the launch: a seed, then
  * a leaf for every month of care.
  */
@@ -45,7 +45,7 @@ const lianaLeaves = Array.from({ length: 26 }, (_, i) => {
   return `translate(${x} ${ropeY(x / LIANA.span, LIANA).toFixed(1)}) rotate(${i % 2 === 0 ? 35 : 145}) scale(.9)`;
 });
 
-/** The first year: the initial phase is the seed, and each month of care a leaf. */
+/** The first year: the website is the seed, and each month of care a leaf. */
 const YEAR: RopeShape = { span: 300, top: 20, sag: 0, wave: 3, waves: 2, phase: 0 };
 const months = Array.from({ length: 12 }, (_, i) => {
   const x = 46 + i * 22;
@@ -557,7 +557,7 @@ const months = Array.from({ length: 12 }, (_, i) => {
     }
   }
 
-  /* Tablet: the initial phase lies across the top, its drawing beside its
+  /* Tablet: the website lies across the top, its drawing beside its
      words, and the services take two wide columns under it. */
   @media (max-width: 900px) {
     /* Each icon goes over its words, which then get the whole column. */
@@ -649,7 +649,7 @@ const months = Array.from({ length: 12 }, (_, i) => {
     }
   }
 
-  /* Phones: the initial phase stacks, and the liana leaves it and runs down
+  /* Phones: the website stacks, and the liana leaves it and runs down
      the middle, to the launch. */
   @media (max-width: 600px) {
     .offer__package {
