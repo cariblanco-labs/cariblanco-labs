@@ -11,7 +11,7 @@ import { site } from './site';
 
 interface TeamMember {
   readonly name: string;
-  /** Shown one per line: position, profession, university. */
+  /** Shown as bullets under the portrait. */
   readonly details: readonly string[];
   readonly photo: ImageMetadata | undefined;
 }
@@ -22,14 +22,11 @@ const photos: Record<string, ImageMetadata> = {
 };
 
 export function getTeam(locale: Locale): readonly TeamMember[] {
-  const { meta } = getMessages(locale);
+  const { about } = getMessages(locale);
 
-  return site.founders.map(({ name, alumniOf }, index) => ({
+  return site.founders.map(({ name }, index) => ({
     name,
-    details: [
-      ...(meta.founderJobTitles[index] ?? meta.founderJobTitle).split(' · '),
-      ...(alumniOf ? [alumniOf] : []),
-    ],
+    details: about.founderDetails[index] ?? [],
     photo: photos[name],
   }));
 }

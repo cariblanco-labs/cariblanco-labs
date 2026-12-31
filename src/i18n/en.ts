@@ -318,7 +318,16 @@ export const en = {
   },
   about: {
     founders:
-      'We both grew up in the countryside and have lived in Costa Rica most of our lives. We were standout students at the Tecnológico de Costa Rica. Ernesto also studied artificial intelligence for a year in Germany, at the Technical University of Munich (TUM). We love technology and want it to help more businesses in the country.',
+      'We both grew up in the countryside and have lived in Costa Rica most of our lives. We love technology and want it to help more businesses in the country.',
+    founderDetails: [
+      ['Co-founder', 'Software engineer, Tecnológico de Costa Rica'],
+      [
+        'Co-founder',
+        '5 years of experience in software',
+        'Mechatronics engineer, Tecnológico de Costa Rica',
+        'Studies in AI and automation in Munich, Germany',
+      ],
+    ],
     purposeTitle: 'Technology should make your life easier.',
     purpose: 'That is why we choose a few tools, made to last. We use artificial intelligence only where it truly helps.',
     statements: [

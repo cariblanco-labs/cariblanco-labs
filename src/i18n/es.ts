@@ -320,7 +320,17 @@ export const es = {
   },
   about: {
     founders:
-      'Los dos crecimos en el campo y hemos vivido casi toda la vida en Costa Rica. Fuimos estudiantes destacados del Tecnológico de Costa Rica. Ernesto también estudió inteligencia artificial un año en Alemania, en la Universidad Técnica de Múnich (TUM). Nos encanta la tecnología y queremos que ayude a más negocios del país.',
+      'Los dos crecimos en el campo y hemos vivido casi toda la vida en Costa Rica. Nos encanta la tecnología y queremos que ayude a más negocios del país.',
+    /** Under each portrait. Same order as `site.founders`. */
+    founderDetails: [
+      ['Cofundador', 'Ingeniero en software, Tecnológico de Costa Rica'],
+      [
+        'Cofundador',
+        '5 años de experiencia en software',
+        'Ingeniero en Mecatrónica, Tecnológico de Costa Rica',
+        'Estudios en IA y automatización en Múnich, Alemania',
+      ],
+    ],
     purposeTitle: 'La tecnología debe hacerle la vida más fácil.',
     purpose: 'Por eso elegimos pocas herramientas, hechas para durar. Usamos inteligencia artificial solo donde de verdad ayuda.',
     /** Vision, then mission, in the founders' words: keep them as written. */
