@@ -225,7 +225,7 @@ export const es = {
     faq: [
       {
         q: '¿Cómo me van a encontrar en Google y en la IA?',
-        a: 'Ayudamos a que Google entienda su página (SEO) y a que la inteligencia artificial, como ChatGPT, encuentre su negocio (GEO). Las dos cosas vienen con su página. Eso sí: nadie puede prometerle que va a salir de primero, ni que siempre va a salir.',
+        a: 'Ayudamos a que Google entienda su página (SEO) y a que la inteligencia artificial, como ChatGPT, encuentre su negocio (GEO). Las dos cosas vienen con su página.',
       },
       {
         q: '¿Cuánto cuesta?',
@@ -233,7 +233,7 @@ export const es = {
       },
       {
         q: '¿Cuánto tarda?',
-        a: 'Depende de lo que necesite. Le damos las fechas por escrito y usted ve cómo va quedando.',
+        a: 'Depende de lo que necesite. Por ejemplo: una página web, un sistema de reservas y tarjetas de lealtad pueden estar listos en 2 a 3 semanas. Le damos las fechas por escrito.',
       },
       {
         q: '¿Puedo empezar con una parte?',

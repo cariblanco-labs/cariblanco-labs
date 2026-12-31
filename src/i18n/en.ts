@@ -223,7 +223,7 @@ export const en = {
     faq: [
       {
         q: 'How will people find me on Google and with AI?',
-        a: 'We help Google understand your website (SEO) and artificial intelligence, like ChatGPT, find your business (GEO). Both come with your website. To be clear: no one can promise that you will come first, or that you will always show up.',
+        a: 'We help Google understand your website (SEO) and artificial intelligence, like ChatGPT, find your business (GEO). Both come with your website.',
       },
       {
         q: 'How much does it cost?',
@@ -231,7 +231,7 @@ export const en = {
       },
       {
         q: 'How long does it take?',
-        a: 'It depends on what you need. We give you the dates in writing, and you see how it is coming along.',
+        a: 'It depends on what you need. For example: a website, a booking system and loyalty cards can be ready in 2 to 3 weeks. We give you the dates in writing.',
       },
       {
         q: 'Can I start with one part?',
