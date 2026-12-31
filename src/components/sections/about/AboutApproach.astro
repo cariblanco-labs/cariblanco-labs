@@ -4,8 +4,8 @@
  * header's dark ground. On wide screens the story is a column of its own,
  * left of the portraits and level with their tops. Then in the light why
  * they started the studio, with a cariblanco thinking it over on the
- * section's edge, and the vision and the mission: one band each, the words
- * running the full width.
+ * section's edge, and the vision and the mission: one full-width band each,
+ * the title on the left and the words in italics on the right.
  */
 import Cariblanco from '@/components/visuals/Cariblanco.astro';
 import FounderPortraits from '@/components/visuals/FounderPortraits.astro';
@@ -128,12 +128,19 @@ const about = t.about;
   /* `clip`, not `hidden`: a scroll container here would capture `view()`. */
   .statement {
     overflow: clip;
-    padding-block: var(--space-section-gap);
+    padding-block: clamp(2.5rem, 4vw, 3.5rem);
     background: var(--color-surface);
   }
 
   .statement + .statement {
     background: var(--color-lichen-300);
+  }
+
+  .statement .container {
+    display: grid;
+    grid-template-columns: 3fr 9fr;
+    gap: var(--space-2) var(--col-gap);
+    align-items: baseline;
   }
 
   .statement h2 {
@@ -143,11 +150,11 @@ const about = t.about;
   }
 
   .statement p {
-    margin-top: var(--space-4);
+    max-width: 60ch;
     font-family: var(--font-display);
-    font-size: clamp(1.75rem, 3.7vw, 3.35rem);
-    line-height: 1.16;
-    letter-spacing: var(--tracking-display);
+    font-size: var(--text-lg);
+    font-style: italic;
+    line-height: 1.45;
     text-wrap: pretty;
   }
 
@@ -183,6 +190,10 @@ const about = t.about;
     .purpose__copy {
       grid-column: 1 / -1;
       padding-bottom: 0;
+    }
+
+    .statement .container {
+      grid-template-columns: minmax(0, 1fr);
     }
 
     .purpose__grid :global(.purpose__monkey) {
