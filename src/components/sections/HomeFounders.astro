@@ -1,0 +1,223 @@
+---
+/**
+ * Home: the founders, between how we work and the closing invitation, so the
+ * visitor meets the people before the conversation. An editorial split on
+ * the face-blush wash: the title and our shared story on one side; on the
+ * other, the portraits hang from one vine, the second a step lower, and
+ * swing once into place when they come into view. The vine is a CSS mask,
+ * so it costs the page no markup. People come from `getTeam`; the list
+ * wraps two to a row, so it grows when someone joins.
+ */
+import { Image } from 'astro:assets';
+import Button from '@/components/ui/Button.astro';
+import { getTeam } from '@/data/team';
+import { routes, useI18n } from '@/i18n';
+
+const { t, locale, path } = useI18n(Astro);
+const copy = t.homeFounders;
+---
+
+<section class="section home-founders" aria-labelledby="home-founders-title">
+  <div class="container home-founders__grid">
+    <div class="home-founders__copy">
+      <h2 id="home-founders-title">{copy.title}</h2>
+      <p class="home-founders__story">{copy.story}</p>
+      <Button href={path(routes.nosotros)} variant="text">{copy.more}</Button>
+    </div>
+
+    <ul class="home-founders__people" role="list">
+      {getTeam(locale).map(({ name, photo, details }) => (
+        <li class="home-founders__person reveal reveal--still">
+          {photo && (
+            <Image
+              class="home-founders__photo"
+              src={photo}
+              alt=""
+              widths={[240, 480]}
+              sizes="(max-width: 899px) 44vw, 17rem"
+              loading="lazy"
+            />
+          )}
+          <p class="home-founders__name">{name}</p>
+          {/* The job title, in its parts; the school is in the story. */}
+          <p class="home-founders__role">{details.slice(0, 2).map((part) => <span>{part}</span>)}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<!-- Global but every class is prefixed with home-founders: scoped styles
+     would stamp an attribute on each element, and the home page is close to
+     its HTML budget. -->
+<style is:global>
+  .home-founders {
+    overflow: hidden;
+    background: var(--color-wash-face);
+    border-top: 1px solid var(--color-rule);
+  }
+
+  .home-founders__grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: var(--space-7) var(--col-gap);
+    align-items: center;
+  }
+
+  .home-founders__copy {
+    grid-column: 1 / 6;
+  }
+
+  .home-founders__copy h2 {
+    font-size: clamp(2.25rem, 4.6vw, 4.25rem);
+    line-height: var(--leading-tight);
+  }
+
+  .home-founders__story {
+    max-width: 40ch;
+    margin-block: var(--space-stack) var(--space-6);
+    font-size: var(--text-md);
+    line-height: var(--leading-lead);
+    color: var(--color-text-soft);
+    text-wrap: pretty;
+  }
+
+  /* The vine runs across the top; each portrait hangs from it on a thread
+     tied where the vine sags (6.2% of the width down, the mask's knot line). */
+  .home-founders__people {
+    --stagger: clamp(2rem, 5vw, 4.5rem);
+    position: relative;
+    container-type: inline-size;
+    grid-column: 7 / 13;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: clamp(1.25rem, 3vw, 2.75rem);
+    padding: 0;
+    list-style: none;
+  }
+
+  .home-founders__people::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto;
+    aspect-ratio: 10 / 1;
+    background: var(--color-moss-600);
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -8 400 40'%3E%3Cpath d='M0 4C120 26 280 26 400 4' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round'/%3E%3Cpath d='M42 9c-2 -7 4 -12 10 -12c0 6 -4 11 -10 12z'/%3E%3Cpath d='M168 20c2 -7 -4 -12 -10 -12c0 6 4 11 10 12z'/%3E%3Cpath d='M236 20c-2 -7 4 -12 10 -12c0 6 -4 11 -10 12z'/%3E%3Cpath d='M356 10c2 -7 -4 -12 -10 -12c0 6 4 11 10 12z'/%3E%3C/svg%3E") center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -8 400 40'%3E%3Cpath d='M0 4C120 26 280 26 400 4' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round'/%3E%3Cpath d='M42 9c-2 -7 4 -12 10 -12c0 6 -4 11 -10 12z'/%3E%3Cpath d='M168 20c2 -7 -4 -12 -10 -12c0 6 4 11 10 12z'/%3E%3Cpath d='M236 20c-2 -7 4 -12 10 -12c0 6 -4 11 -10 12z'/%3E%3Cpath d='M356 10c2 -7 -4 -12 -10 -12c0 6 4 11 10 12z'/%3E%3C/svg%3E") center / contain no-repeat;
+    opacity: 0.85;
+  }
+
+  .home-founders__person {
+    --hang: 2.25rem;
+    position: relative;
+    margin-top: calc(6.2cqw + var(--hang));
+    transform-origin: 50% calc(-1 * var(--hang));
+  }
+
+  .home-founders__person:nth-child(even) {
+    --hang: calc(2.25rem + var(--stagger));
+  }
+
+  /* The thread, and the knot at its top. */
+  .home-founders__person::before,
+  .home-founders__person::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    bottom: 100%;
+    background: var(--color-moss-600);
+  }
+
+  .home-founders__person::before {
+    width: 1px;
+    height: var(--hang);
+    opacity: 0.6;
+  }
+
+  .home-founders__person::after {
+    width: 5px;
+    height: 5px;
+    margin: 0 0 calc(var(--hang) - 2.5px) -2px;
+    border-radius: var(--radius-pill);
+  }
+
+  .home-founders__photo {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    background: var(--color-dark-bg);
+    border-radius: var(--radius-lg);
+  }
+
+  .home-founders__name {
+    margin-top: var(--space-4);
+    font-family: var(--font-display);
+    font-size: var(--text-lg);
+    line-height: var(--leading-snug);
+    letter-spacing: var(--tracking-display);
+    text-wrap: balance;
+  }
+
+  .home-founders__role {
+    display: grid;
+    margin-top: var(--space-2);
+    font-size: var(--text-sm);
+    line-height: 1.5;
+    color: var(--color-text-muted);
+  }
+
+  /* One swing, then still: the second portrait a beat later. */
+  @keyframes home-founders-swing {
+    0% {
+      rotate: -2.4deg;
+    }
+    45% {
+      rotate: 1.1deg;
+    }
+    75% {
+      rotate: -0.4deg;
+    }
+    100% {
+      rotate: 0deg;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .home-founders__person.reveal--wait.is-in {
+      animation: home-founders-swing 1.6s var(--ease-out) both;
+    }
+
+    .home-founders__person.reveal--wait.is-in:nth-child(even) {
+      animation-delay: 0.15s;
+    }
+  }
+
+  @media (max-width: 899px) {
+    .home-founders__copy,
+    .home-founders__people {
+      grid-column: 1 / -1;
+    }
+
+    .home-founders__people {
+      --stagger: 2.5rem;
+    }
+
+    .home-founders__person {
+      --hang: 1.5rem;
+    }
+
+    .home-founders__person:nth-child(even) {
+      --hang: calc(1.5rem + var(--stagger));
+    }
+  }
+
+  @media (max-width: 699px) {
+    .home-founders__name {
+      margin-top: var(--space-3);
+    }
+
+    .home-founders__role {
+      font-size: var(--text-xs);
+    }
+  }
+</style>

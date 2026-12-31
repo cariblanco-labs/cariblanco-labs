@@ -179,6 +179,12 @@ export const en = {
       'One tap to message you on WhatsApp',
     ],
   },
+  homeFounders: {
+    title: 'Meet the founders',
+    story:
+      'We grew up in the countryside and have lived in Costa Rica most of our lives. We were standout students at the Tecnológico de Costa Rica. We are passionate about technology, and we know the country’s digital infrastructure has plenty of room to grow.',
+    more: 'Read our story',
+  },
   homeProcess: {
     label: 'How we work',
     title: 'Your business, step by step.',
