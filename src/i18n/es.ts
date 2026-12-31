@@ -181,6 +181,16 @@ export const es = {
       'Un toque para escribir por WhatsApp',
     ],
   },
+  homeFounders: {
+    title: 'Conoce a los fundadores',
+    intro: 'Crecimos en el campo, nos apasiona la tecnología y sabemos que la infraestructura digital del país tiene mucho por crecer.',
+    /** One line each, same order as `site.founders`. */
+    lines: [
+      'Fue estudiante destacado del Tecnológico de Costa Rica.',
+      'Estudiante destacado del Tec, con un año en la Universidad Técnica de Múnich.',
+    ],
+    more: 'Nuestra historia',
+  },
   homeProcess: {
     label: 'Cómo trabajamos',
     title: 'Su negocio, paso a paso.',
