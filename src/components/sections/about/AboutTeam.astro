@@ -4,7 +4,8 @@
  * One card each under a hairline, set apart from the founders' row: the
  * photo on the left, a little smaller than the founders' portraits, with the
  * name and details beside it. On wide screens it lines up with the portraits'
- * column; on phones the card stacks. The list grows with `getPartners`.
+ * column; on phones the photo is one founder's width. The list grows with
+ * `getPartners`.
  */
 import { Image } from 'astro:assets';
 import { getPartners } from '@/data/team';
@@ -24,7 +25,7 @@ const { locale } = useI18n(Astro);
               src={photo}
               alt={name}
               widths={[320, 480, 640]}
-              sizes="(max-width: 699px) 90vw, (max-width: 1099px) 40vw, 18rem"
+              sizes="(max-width: 699px) 45vw, (max-width: 1099px) 40vw, 18rem"
             />
           )}
           <div>
@@ -116,10 +117,11 @@ const { locale } = useI18n(Astro);
     }
   }
 
+  /* Two columns, like the founders' row on phones: the photo takes one
+     founder's width and the details sit beside it. */
   @media (max-width: 699px) {
     .member {
-      grid-template-columns: minmax(0, 1fr);
-      gap: var(--space-3);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       padding-top: var(--space-6);
     }
 
