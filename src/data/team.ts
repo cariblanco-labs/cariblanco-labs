@@ -8,7 +8,7 @@
 import type { ImageMetadata } from 'astro';
 import erick from '@/assets/images/founders/erick.webp';
 import ernesto from '@/assets/images/founders/ernesto.webp';
-import jack from '@/assets/images/founders/jack-sam-cheang.webp';
+import jack from '@/assets/images/founders/jack-sam-cheang-v2.webp';
 import { getMessages, type Locale } from '@/i18n';
 import { site } from './site';
 
