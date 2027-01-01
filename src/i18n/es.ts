@@ -335,6 +335,16 @@ export const es = {
         'Estudios en IA y automatización en Múnich, Alemania',
       ],
     ],
+    /** The team block below the founders. */
+    teamTitle: 'Equipo',
+    /** Under each team card. Same order as `partners` in `data/team.ts`. */
+    partnerDetails: [
+      [
+        'Socio desarrollador',
+        '5+ años de experiencia en empresas medianas y grandes',
+        'Estudios en Ciencias de la Computación e Ingeniería de Software, Universidad de Costa Rica',
+      ],
+    ],
     purposeTitle: 'La tecnología debe hacerle la vida más fácil.',
     purpose: 'Por eso elegimos pocas herramientas, hechas para durar. Usamos inteligencia artificial solo donde de verdad ayuda.',
     /** Vision, then mission, in the founders' words: keep them as written. */

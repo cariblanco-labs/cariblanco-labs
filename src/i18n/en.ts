@@ -332,6 +332,14 @@ export const en = {
         'Studies in AI and automation in Munich, Germany',
       ],
     ],
+    teamTitle: 'Team',
+    partnerDetails: [
+      [
+        'Developer partner',
+        '5+ years of experience at medium and large companies',
+        'Studied Computer Science and Software Engineering, Universidad de Costa Rica',
+      ],
+    ],
     purposeTitle: 'Technology should make your life easier.',
     purpose: 'That is why we choose a few tools, made to last. We use artificial intelligence only where it truly helps.',
     statements: [
