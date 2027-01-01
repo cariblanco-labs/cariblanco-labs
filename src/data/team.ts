@@ -3,7 +3,7 @@
  * live in `site.founders`. When someone joins, append them to the list
  * `getTeam` returns: the portrait grid makes room for any number.
  * Partners are not founders: they stay out of `site.founders` and its
- * structured data, and show in their own team block from `getPartners`.
+ * structured data, and show in their own cards below them from `getPartners`.
  */
 import type { ImageMetadata } from 'astro';
 import erick from '@/assets/images/founders/erick.webp';

@@ -1,72 +1,66 @@
 ---
 /**
- * About page: the team beyond the founders, on the same dark ground just
- * below them. Smaller cards than the founders' portraits, so the block reads
- * as secondary: a small 4:5 photo with the name and details beside it. On
- * wide screens it lines up with the portraits' column. The list grows with
- * `getPartners`.
+ * About page: the partners, on the same dark ground just below the founders.
+ * One card each under a hairline, set apart from the founders' row: the
+ * photo on the left, a little smaller than the founders' portraits, with the
+ * name and details beside it. On wide screens it lines up with the portraits'
+ * column; on phones the card stacks. The list grows with `getPartners`.
  */
 import { Image } from 'astro:assets';
 import { getPartners } from '@/data/team';
 import { useI18n } from '@/i18n';
 
-const { locale, t } = useI18n(Astro);
+const { locale } = useI18n(Astro);
 ---
 
-<section class="team" aria-labelledby="about-team">
+<div class="team">
   <div class="container team__grid">
-    <div class="team__body">
-      <h2 id="about-team" class="team__title">{t.about.teamTitle}</h2>
-      <ul class="team__list">
-        {getPartners(locale).map(({ name, photo, details }) => (
-          <li class="member">
-            {photo && (
-              <Image class="member__photo" src={photo} alt={name} widths={[160, 320]} sizes="8rem" />
-            )}
-            <div>
-              <p class="member__name">{name}</p>
-              <ul class="member__details">
-                {details.map((detail) => <li>{detail}</li>)}
-              </ul>
-            </div>
-          </li>
-        ))}
-      </ul>
-    </div>
+    <ul class="team__list">
+      {getPartners(locale).map(({ name, photo, details }) => (
+        <li class="member">
+          {photo && (
+            <Image
+              class="member__photo"
+              src={photo}
+              alt={name}
+              widths={[320, 480, 640]}
+              sizes="(max-width: 699px) 90vw, (max-width: 1099px) 40vw, 18rem"
+            />
+          )}
+          <div>
+            <p class="member__name">{name}</p>
+            <ul class="member__details">
+              {details.map((detail) => <li>{detail}</li>)}
+            </ul>
+          </div>
+        </li>
+      ))}
+    </ul>
   </div>
-</section>
+</div>
 
 <style>
+  /* The founders' band already ends in a page-sized gap; take it back to a
+     section gap so the card reads as part of the same opening. */
   .team {
+    margin-top: calc(var(--space-section-gap) - var(--space-page));
     padding-bottom: var(--space-page);
     background: var(--color-dark-bg);
     color: var(--color-dark-text);
   }
 
-  .team__body {
-    padding-top: var(--space-5);
-    border-top: 1px solid var(--color-dark-rule);
-  }
-
-  .team__title {
-    font-size: var(--text-sm);
-    font-weight: var(--weight-medium);
-    line-height: 1.4;
-    color: var(--color-dark-text-muted);
-  }
-
   .team__list {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
-    gap: var(--space-5) var(--col-gap);
-    margin-top: var(--space-4);
+    gap: var(--space-7);
   }
 
   .member {
     display: grid;
-    grid-template-columns: 8rem minmax(0, 1fr);
-    gap: var(--space-4);
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    gap: var(--col-gap);
     align-items: start;
+    padding-top: var(--space-7);
+    border-top: 1px solid var(--color-dark-rule);
   }
 
   .member__photo {
@@ -74,21 +68,21 @@ const { locale, t } = useI18n(Astro);
     aspect-ratio: 4 / 5;
     object-fit: cover;
     border: 1px solid var(--color-dark-rule);
-    border-radius: var(--radius-md);
+    border-radius: var(--radius-lg);
   }
 
   .member__name {
     margin-bottom: var(--space-2);
     font-family: var(--font-display);
-    font-size: var(--text-lg);
+    font-size: var(--text-xl);
     line-height: var(--leading-tight);
     letter-spacing: var(--tracking-display);
+    text-wrap: balance;
   }
 
   .member__details {
     display: grid;
     gap: var(--space-2);
-    font-size: var(--text-sm);
   }
 
   .member__details li {
@@ -117,14 +111,24 @@ const { locale, t } = useI18n(Astro);
       gap: var(--col-gap);
     }
 
-    .team__body {
+    .team__list {
       grid-column: 6 / 13;
     }
   }
 
   @media (max-width: 699px) {
     .member {
-      grid-template-columns: 6.5rem minmax(0, 1fr);
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-3);
+      padding-top: var(--space-6);
+    }
+
+    .member__name {
+      font-size: var(--text-lg);
+    }
+
+    .member__details {
+      font-size: var(--text-sm);
     }
   }
 </style>

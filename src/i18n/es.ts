@@ -335,9 +335,7 @@ export const es = {
         'Estudios en IA y automatización en Múnich, Alemania',
       ],
     ],
-    /** The team block below the founders. */
-    teamTitle: 'Equipo',
-    /** Under each team card. Same order as `partners` in `data/team.ts`. */
+    /** Beside each partner's photo, below the founders. Same order as `partners` in `data/team.ts`. */
     partnerDetails: [
       [
         'Socio desarrollador',

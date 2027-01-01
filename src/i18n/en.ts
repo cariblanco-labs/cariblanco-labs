@@ -332,7 +332,6 @@ export const en = {
         'Studies in AI and automation in Munich, Germany',
       ],
     ],
-    teamTitle: 'Team',
     partnerDetails: [
       [
         'Developer partner',
