@@ -3,8 +3,8 @@
  * About page, part 1: the founders and where they come from, on the page
  * header's dark ground. On wide screens the story is a column of its own,
  * left of the portraits and level with their tops. Then in the light why
- * they started the studio, with a cariblanco thinking it over on the
- * section's edge.
+ * they started the studio, its vision and mission, with a cariblanco
+ * thinking it over on the section's edge.
  */
 import Cariblanco from '@/components/visuals/Cariblanco.astro';
 import FounderPortraits from '@/components/visuals/FounderPortraits.astro';
@@ -28,6 +28,14 @@ const about = t.about;
     <div class="purpose__copy reveal">
       <h2 id="about-purpose">{about.purposeTitle}</h2>
       <p>{about.purpose}</p>
+      <ul class="purpose__statements">
+        {about.statements.map((item) => (
+          <li>
+            <h3>{item.title}</h3>
+            <p>{item.text}</p>
+          </li>
+        ))}
+      </ul>
     </div>
     <Cariblanco pose="sit" think class="purpose__monkey" />
   </div>
@@ -103,6 +111,38 @@ const about = t.about;
     color: var(--color-text-soft);
   }
 
+  /* Vision and mission side by side under the why, ruled like the terms. */
+  .purpose__statements {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-6) var(--col-gap);
+    margin-top: var(--space-8);
+  }
+
+  .purpose__statements li {
+    padding-top: var(--space-5);
+    border-top: 1px solid var(--color-rule-strong);
+  }
+
+  .purpose__statements h3 {
+    font-family: var(--font-sans);
+    font-size: var(--text-sm);
+    font-weight: var(--weight-medium);
+    line-height: 1.4;
+    letter-spacing: normal;
+    color: var(--color-text-muted);
+  }
+
+  .purpose .purpose__statements p {
+    margin-top: var(--space-3);
+    max-width: 30ch;
+    font-family: var(--font-display);
+    font-size: var(--text-xl);
+    line-height: var(--leading-snug);
+    color: var(--color-text);
+    text-wrap: pretty;
+  }
+
   /* Sits on the section's edge: the seat is 1.16 widths down its box, and
      the section clips the tail below it. */
   .purpose__grid :global(.purpose__monkey) {
@@ -123,6 +163,11 @@ const about = t.about;
     .purpose__copy {
       grid-column: 1 / -1;
       padding-bottom: 0;
+    }
+
+    .purpose__statements {
+      grid-template-columns: minmax(0, 1fr);
+      margin-top: var(--space-7);
     }
 
     .purpose__grid :global(.purpose__monkey) {

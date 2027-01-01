@@ -320,6 +320,17 @@ export const es = {
       'Los dos crecimos en el campo y hemos vivido casi toda la vida en Costa Rica. Fuimos estudiantes destacados del Tecnológico de Costa Rica, y Ernesto estudió además un año en la Universidad Técnica de Múnich (TUM), con énfasis en inteligencia artificial y aprendizaje automático. Nos apasiona la tecnología, y sabemos que la infraestructura digital del país tiene mucho por crecer.',
     purposeTitle: 'Lo digital debería facilitarle el trabajo.',
     purpose: 'Por eso preferimos pocas herramientas, bien conectadas y hechas para durar. La inteligencia artificial es una de ellas: la usamos donde de verdad ayuda.',
+    /** Vision, then mission, in the founders' words: keep them as written. */
+    statements: [
+      {
+        title: 'Visión',
+        text: 'Una Costa Rica donde los negocios desde el campo a la ciudad, tengan a su alcance herramientas digitales sencillas, elegantes y confiables.',
+      },
+      {
+        title: 'Misión',
+        text: 'Somos un estudio digital que prepara y acompaña a negocios para hacerse visibles, adaptarse y que destaquen en la nueva era de la inteligencia artificial.',
+      },
+    ],
     cariblanco: {
       label: 'El nombre',
       title: '¿Por qué cariblanco?',
