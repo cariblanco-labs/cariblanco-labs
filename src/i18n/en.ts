@@ -99,7 +99,7 @@ export const en = {
     place: 'Costa Rica',
     /** One sentence in two parts: `titleEm` is the accent, on its own line. */
     title: 'Your business, ready for the',
-    titleEm: 'digital age.',
+    titleEm: 'age of artificial intelligence.',
     lede: 'We help more people discover your business. And we give you tools that make everyday work easier.',
     rootGeo: 'Google and AI',
     startConversation: "Let's talk",

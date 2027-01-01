@@ -99,7 +99,7 @@ export const es = {
     place: 'Costa Rica',
     /** One sentence in two parts: `titleEm` is the accent, on its own line. */
     title: 'Su negocio, listo para la',
-    titleEm: 'era digital.',
+    titleEm: 'era de inteligencia artificial.',
     lede: 'Le ayudamos a que más gente conozca su negocio. Y le damos herramientas que le facilitan el trabajo de todos los días.',
     /** The extra root in the hero diagram: SEO and GEO, part of every website. Short: it shares the diagram with the service names. */
     rootGeo: 'Google e IA',
