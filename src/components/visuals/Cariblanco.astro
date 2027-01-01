@@ -21,7 +21,8 @@
  *
  * Colours: `color` (fur), `--cb-hood`, `--cb-face`, `--cb-ring` (outline),
  * `--cb-vine` and `--cb-leaf`. Decorative: aria-hidden. It moves for a few
- * seconds and then sits still; nothing moves under reduced motion.
+ * seconds and then sits still; nothing moves under reduced motion, nor
+ * with `still`.
  */
 import { body, core, head, headAt, limb } from './cariblanco-parts';
 
@@ -36,6 +37,8 @@ interface Props {
   vine?: boolean;
   swing?: boolean;
   stride?: boolean;
+  /** Holds still, without even a blink (the header wordmark). */
+  still?: boolean;
   class?: string;
   /** Placement when nested inside another SVG drawing (user units). */
   x?: number;
@@ -54,6 +57,7 @@ const {
   vine = true,
   swing = false,
   stride = false,
+  still = false,
   class: className,
   x,
   y,
@@ -132,7 +136,7 @@ const viewBox = {
   class:list={[
     'cariblanco',
     `cariblanco--${pose}`,
-    { 'cariblanco--on-dark': onDark, 'cariblanco--swing': swing, 'cariblanco--stride': stride, 'cariblanco--curious': curious },
+    { 'cariblanco--on-dark': onDark, 'cariblanco--swing': swing, 'cariblanco--stride': stride, 'cariblanco--curious': curious, 'cariblanco--still': still },
     className,
   ]}
   viewBox={viewBox}
@@ -188,7 +192,7 @@ const viewBox = {
      (WCAG 2.2.2). */
   @media (prefers-reduced-motion: no-preference) {
     /* Two blinks. */
-    .cariblanco :global(.cb__eyes) {
+    .cariblanco:not(.cariblanco--still) :global(.cb__eyes) {
       transform-box: fill-box;
       transform-origin: center;
       animation: cb-blink 2.2s ease-in-out 2;

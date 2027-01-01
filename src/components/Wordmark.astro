@@ -9,18 +9,20 @@ import { interpolate, routes, useI18n, type Locale } from '@/i18n';
 interface Props {
   onDark?: boolean;
   locale?: Locale;
+  /** No blink and no tilt: the mark holds still (the site header). */
+  still?: boolean;
 }
 
-const { onDark = false, locale: localeProp } = Astro.props;
+const { onDark = false, locale: localeProp, still = false } = Astro.props;
 const { t, path } = useI18n(Astro, localeProp);
 ---
 
 <a
-  class:list={['wordmark', { 'wordmark--on-dark': onDark }]}
+  class:list={['wordmark', { 'wordmark--on-dark': onDark, 'wordmark--still': still }]}
   href={path(routes.home)}
   aria-label={interpolate(t.meta.homeAria, { name: site.name })}
 >
-  <Cariblanco pose="head" class="wordmark__mark" />
+  <Cariblanco pose="head" still={still} class="wordmark__mark" />
   {site.name}
 </a>
 
@@ -45,12 +47,15 @@ const { t, path } = useI18n(Astro, localeProp);
     margin-top: -0.1em;
     --cb-hood: var(--color-paper);
     --cb-edge: var(--color-fur);
-    transition: rotate var(--duration-base) var(--ease-out);
   }
 
   /* A tilt of the head when you point at the name. */
+  .wordmark:not(.wordmark--still) :global(.wordmark__mark) {
+    transition: rotate var(--duration-base) var(--ease-out);
+  }
+
   @media (hover: hover) {
-    .wordmark:hover :global(.wordmark__mark) {
+    .wordmark:not(.wordmark--still):hover :global(.wordmark__mark) {
       rotate: -12deg;
     }
   }
