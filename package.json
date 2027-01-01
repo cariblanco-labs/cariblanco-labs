@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Sitio web de Cariblanco Labs: páginas web, tarjetas de lealtad, reservas, e-commerce y marketing en Costa Rica.",
+  "description": "Sitio web de Cariblanco Labs: páginas web, tarjetas NFC, tarjetas de lealtad, reservas, tienda en línea y marketing en Costa Rica.",
   "engines": {
     "node": ">=22.12.0"
   },

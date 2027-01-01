@@ -1,16 +1,19 @@
 ---
 /**
- * The services page: an index of the services beside the title, each one in
- * full, the questions people ask, and the closing band.
+ * The services page: the title, an index of the services as signs hanging from
+ * a liana with a cariblanco sitting on it, each one in full, the questions people ask, and the closing band.
  */
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import CtaBand from '@/components/CtaBand.astro';
 import ServiceDetails from '@/components/sections/ServiceDetails.astro';
 import ServiceFaq from '@/components/sections/ServiceFaq.astro';
 import PageHeader from '@/components/ui/PageHeader.astro';
+import Cariblanco from '@/components/visuals/Cariblanco.astro';
+import Vine from '@/components/visuals/Vine.astro';
 import { getServices } from '@/data/services';
 import { breadcrumbJsonLd, faqJsonLd, servicesJsonLd } from '@/data/structured-data';
 import { routes, useI18n } from '@/i18n';
+import { ropeY } from '@/lib/vine';
 
 if (!Astro.site) {
   throw new Error('`site` must be set in astro.config.ts to build canonical URLs.');
@@ -19,6 +22,16 @@ if (!Astro.site) {
 const { locale, t, path } = useI18n(Astro);
 const meta = t.pages.servicios;
 const services = getServices(locale);
+
+/** The liana is wider than the page's column (2 times, 4 on narrow screens) and centred on it. */
+const rope = { span: 2400, top: 14, sag: 0, wave: 5, waves: 7, phase: 0 };
+/** Height of the rope at a fraction of the column, in hundredths of the column's width. */
+const ropeAt = (x: number, times: number): string => {
+  const y = ropeY(((times - 1) / 2 + x) / times, rope);
+  return `${((y / rope.span) * times * 100).toFixed(2)}cqw`;
+};
+/** How far each sign hangs under the rope. */
+const drops = ['1.75rem', '2.75rem', '3.5rem', '3.5rem', '2.75rem', '1.75rem'];
 ---
 
 <BaseLayout
@@ -30,14 +43,17 @@ const services = getServices(locale);
     faqJsonLd(locale),
   ]}
 >
-  <PageHeader eyebrow={meta.eyebrow} title={meta.heading} lede={meta.lede}>
-    <nav slot="visual" aria-label={meta.eyebrow}>
-      <ul class="index">
-        {services.map((service) => (
-          <li>
-            <a class="index__link" href={`#${service.id}`}>
+  <PageHeader class="services-header" eyebrow={meta.eyebrow} title={meta.heading} lede={meta.lede}>
+    <nav slot="visual" class="signs" aria-label={meta.eyebrow} style={`--seat:${ropeAt(5 / 6, 2)};--seat-narrow:${ropeAt(0.5, 4)}`}>
+      <Vine kind="bough" shape={rope} leaves={30} reveal={false} class="signs__vine" />
+      <Cariblanco pose="sit" hold="leaf" class="signs__monkey" />
+      <ul role="list">
+        {services.map((service, index) => (
+          <li style={`--drop:${drops[index]};--rope:${ropeAt((index + 0.5) / 6, 2)};--rope-narrow:${ropeAt(index % 2 === 0 ? 0.25 : 0.75, 4)}`}>
+            <a href={`#${service.id}`}>
               {service.name}
-              <svg class="index__arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+              {service.soon && <span class="soon">{t.services.soon}</span>}
+              <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
                 <path d="M8 2.5 V13 M3.5 8.5 L8 13 L12.5 8.5" />
               </svg>
             </a>
@@ -53,53 +69,150 @@ const services = getServices(locale);
 </BaseLayout>
 
 <style>
-  /* ---- The index: one line per service, down to its section ---- */
-  .index {
-    border-top: 1px solid var(--color-rule-strong);
+  :global(.page-header.services-header) {
+    background: var(--color-blush-100);
   }
 
-  .index li {
-    border-bottom: 1px solid var(--color-rule-strong);
+  /* The words over the signs, which take the full width. */
+  :global(.services-header .page-header__visual) {
+    grid-column: 1 / -1;
+    grid-row: auto;
   }
 
-  .index__link {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
+  .signs {
+    position: relative;
+    container-type: inline-size;
+    margin-top: var(--space-5);
+  }
+
+  .signs :global(.signs__vine) {
+    position: absolute;
+    z-index: 1;
+    top: 0;
+    left: -50%;
+    width: 200%;
+    max-width: none;
+    pointer-events: none;
+    --vine-leaf: var(--color-lichen-300);
+  }
+
+  /* Seated between the last two signs: the seat is 1.45 widths down its box. */
+  .signs :global(.signs__monkey) {
+    --sit-w: clamp(5rem, 8cqw, 6.5rem);
+    position: absolute;
+    z-index: 2;
+    top: calc(var(--seat) - var(--sit-w) * 1.45);
+    left: calc(100% * 5 / 6 - var(--sit-w) / 2);
+    width: var(--sit-w);
+    pointer-events: none;
+  }
+
+  .signs ul {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
     gap: var(--space-4);
-    min-height: 3rem;
-    padding-block: var(--space-2);
+  }
+
+  .signs li {
+    position: relative;
+    padding-top: calc(var(--rope) + var(--drop));
+  }
+
+  /* The string. */
+  .signs li::before {
+    content: '';
+    position: absolute;
+    top: var(--rope);
+    left: 50%;
+    height: var(--drop);
+    border-left: 1.5px solid var(--color-moss-700);
+  }
+
+  .signs a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-3);
+    min-height: 8.5rem;
+    padding: var(--space-4) var(--space-2);
+    border-radius: var(--radius-lg);
+    background: var(--color-moss-800);
+    color: var(--color-dark-text);
     font-family: var(--font-display);
-    font-size: var(--text-lg);
-    line-height: 1.25;
-    transition: color var(--duration-fast) var(--ease-out);
+    font-size: clamp(1.125rem, 1.6vw, 1.375rem);
+    line-height: 1.15;
+    text-align: center;
+    transition: background-color var(--duration-fast);
+  }
+
+  .signs a:focus-visible {
+    background: var(--color-moss-700);
   }
 
   @media (hover: hover) {
-    .index__link:hover {
-      color: var(--color-moss-600);
+    .signs a:hover {
+      background: var(--color-moss-700);
     }
   }
 
-  .index__arrow {
-    flex: none;
+  .signs .soon {
+    background: var(--color-lichen-300);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: var(--text-xs);
+  }
+
+  .signs a svg {
     width: 1rem;
     height: 1rem;
     fill: none;
-    stroke: var(--color-moss-600);
+    stroke: var(--color-dark-accent);
     stroke-width: 1.5;
     stroke-linecap: round;
     stroke-linejoin: round;
-    transition: translate var(--duration-base) var(--ease-out);
   }
 
-  .index__link:focus-visible .index__arrow {
-    translate: 0 3px;
-  }
+  /* Two to a row: only the first row hangs. */
+  @media (max-width: 899px) {
+    .signs {
+      margin-top: var(--space-8);
+    }
 
-  @media (hover: hover) {
-    .index__link:hover .index__arrow {
-      translate: 0 3px;
+    .signs :global(.signs__vine) {
+      left: -150%;
+      width: 400%;
+    }
+
+    .signs :global(.signs__monkey) {
+      --sit-w: 3.75rem;
+      top: calc(var(--seat-narrow) - var(--sit-w) * 1.45);
+      left: calc(50% - var(--sit-w) / 2);
+    }
+
+    .signs ul {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .signs li {
+      --drop: 1.75rem !important;
+      padding-top: calc(var(--rope-narrow) + var(--drop));
+    }
+
+    .signs li::before {
+      top: var(--rope-narrow);
+    }
+
+    .signs li:nth-child(n + 3) {
+      padding-top: 0;
+    }
+
+    .signs li:nth-child(n + 3)::before {
+      content: none;
+    }
+
+    .signs a {
+      min-height: 6.75rem;
     }
   }
 </style>

@@ -1,11 +1,11 @@
 ---
 /**
- * How we work, in four steps down a path through the forest. Foliage at
- * three depths drifts past as the page scrolls: pale and slow far away,
- * dark and quick up close. Each step has a window with what comes out of it,
- * and the site's cariblanco at work on top: it moves for a few seconds when
- * the step comes into view, or is pointed at. The closing band after it has
- * the call to action.
+ * How we work, in four steps. On desktop the section holds still and the
+ * steps rise into one row, one by one, as the page scrolls; foliage at three
+ * depths drifts behind them. Each step has a window with what comes out of
+ * it, and the site's cariblanco at work on top: it moves for a few seconds
+ * when the step comes into view, or is pointed at. The closing band after it
+ * has the call to action.
  */
 import Plate from '@/components/ui/Plate.astro';
 import { body, headAt, limb } from '@/components/visuals/cariblanco-parts';
@@ -91,7 +91,6 @@ const depths = { far: 3, mid: 2, near: 2 };
     </ol>
   </div>
 </section>
-
 <script>
   /* The cariblanco moves once each time a step comes into view or is pointed at. */
   const steps = document.querySelectorAll('.home-process__step');
@@ -151,17 +150,17 @@ const depths = { far: 3, mid: 2, near: 2 };
   }
 
   .home-process__depth--far {
-    --drift: -11rem;
+    --drift: -5rem;
     color: #ebefdf; /* between the paper and the mist */
   }
 
   .home-process__depth--mid {
-    --drift: 5rem;
+    --drift: 2rem;
     color: var(--color-lichen-200);
   }
 
   .home-process__depth--near {
-    --drift: 17rem;
+    --drift: 5rem;
     color: var(--color-moss-800);
   }
 
@@ -190,7 +189,6 @@ const depths = { far: 3, mid: 2, near: 2 };
   }
 
   .home-process__head h2 {
-    max-width: 11ch;
     font-size: clamp(2rem, 4.8vw, 4.5rem);
     line-height: var(--leading-tight);
   }
@@ -198,28 +196,22 @@ const depths = { far: 3, mid: 2, near: 2 };
   .home-process__steps {
     grid-column: 1 / -1;
     display: grid;
-    margin-top: var(--space-6);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-6) var(--col-gap);
+    margin-top: var(--space-5);
   }
 
-  /* The path crosses from side to side: the window and the cariblanco on it,
-     then the words, against one edge and then the other. */
+  /* The cariblanco on its window, and the words under both. */
   .home-process__step {
-    --shape: clamp(8rem, 12vw, 10rem);
+    --shape: clamp(6.5rem, 9.5vw, 8.5rem);
     display: grid;
-    grid-template: 'shape words' auto 'mock words' auto / minmax(0, 10fr) minmax(0, 11fr);
-    align-items: center;
-    column-gap: clamp(2rem, 5vw, 4.5rem);
-    width: 80%;
-  }
-
-  .home-process__step:nth-child(even) {
-    grid-template: 'words shape' auto 'words mock' auto / minmax(0, 11fr) minmax(0, 10fr);
-    justify-self: end;
+    grid-template: 'shape' auto 'mock' auto 'words' auto / minmax(0, 1fr);
+    align-content: start;
   }
 
   .home-process__step > div {
     grid-area: words;
-    padding-top: var(--shape); /* centred on the window */
+    padding-top: var(--space-5);
   }
 
   .home-process__mock {
@@ -256,14 +248,9 @@ const depths = { far: 3, mid: 2, near: 2 };
     --cb-edge: var(--color-fern-400);
   }
 
-  .home-process__step:nth-child(even) .home-process__shape {
-    justify-self: start;
-    margin: 0 0 0 8%;
-  }
-
   .home-process__step h3 {
     margin-bottom: var(--space-2);
-    font-size: var(--text-2xl);
+    font-size: var(--text-xl);
     line-height: var(--leading-snug);
   }
 
@@ -281,6 +268,65 @@ const depths = { far: 3, mid: 2, near: 2 };
 
     .home-process__mock {
       border-radius: var(--radius-lg);
+    }
+
+    .home-process__steps {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    /* It would pass behind the words. */
+    .home-process__depth--near svg:nth-child(1) {
+      display: none;
+    }
+  }
+
+  /* Desktop: the section holds still while the steps rise into it one by one.
+     Without scroll timelines, or in a low window, all four are just there. */
+  @media (prefers-reduced-motion: no-preference) and (min-width: 901px) and (min-height: 620px) {
+    @supports (animation-timeline: view()) {
+      .home-process {
+        min-height: 230vh;
+      }
+
+      .home-process__grid {
+        position: sticky;
+        top: max(calc(var(--header-height) + 1.5rem), calc(50svh - 15rem));
+      }
+
+      .home-process__step {
+        animation-name: how-rise;
+        animation-timing-function: var(--ease-out);
+        animation-fill-mode: both;
+        animation-timeline: --how;
+        animation-range: entry 50% entry 90%;
+      }
+
+      /* Low laptop screens: tighter, so the whole row fits while it holds. */
+      @media (max-height: 760px) {
+        .home-process__grid {
+          top: calc(var(--header-height) + 0.75rem);
+        }
+
+        .home-process__head :global(.plate) {
+          margin-bottom: var(--space-2);
+        }
+
+        .home-process__steps {
+          margin-top: var(--space-3);
+        }
+
+        .home-process__step {
+          --shape: 5.5rem;
+        }
+
+        .home-process__step > div {
+          padding-top: var(--space-3);
+        }
+      }
+
+      .home-process__step:nth-child(2) { animation-range: contain 2% contain 28%; }
+      .home-process__step:nth-child(3) { animation-range: contain 32% contain 58%; }
+      .home-process__step:nth-child(4) { animation-range: contain 62% contain 88%; }
     }
   }
 
@@ -344,6 +390,10 @@ const depths = { far: 3, mid: 2, near: 2 };
   @keyframes how-drift {
     from { transform: translateY(var(--drift)); }
     to { transform: translateY(calc(var(--drift) * -1)); }
+  }
+
+  @keyframes how-rise {
+    from { opacity: 0; transform: translateY(70vh); }
   }
 
   @keyframes how-look {
@@ -412,6 +462,7 @@ const depths = { far: 3, mid: 2, near: 2 };
     }
 
     .home-process__steps {
+      grid-template-columns: minmax(0, 1fr);
       gap: var(--space-7);
     }
 
@@ -442,10 +493,6 @@ const depths = { far: 3, mid: 2, near: 2 };
 
     .home-process__step .home-process__shape:nth-child(n) {
       margin: 0;
-    }
-
-    .home-process__step h3 {
-      font-size: var(--text-xl);
     }
   }
 </style>

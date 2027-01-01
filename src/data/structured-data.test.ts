@@ -5,8 +5,8 @@ import { businessJsonLd, faqJsonLd, servicesJsonLd } from './structured-data';
 
 /** The whole offer, in the order the business presents it. */
 const offer = {
-  es: ['Páginas web', 'Tarjetas de lealtad', 'Sistema de reservas', 'E-commerce', 'Marketing'],
-  en: ['Webpage', 'Loyalty Cards', 'Reservation system', 'E-commerce', 'Marketing'],
+  es: ['Páginas web', 'Tarjetas de lealtad', 'Sistema de reservas', 'Marketing', 'Tarjetas NFC', 'Tienda en línea'],
+  en: ['Websites', 'Loyalty cards', 'Booking system', 'Marketing', 'NFC cards', 'Online store'],
 };
 
 describe('businessJsonLd', () => {
@@ -35,7 +35,13 @@ describe('servicesJsonLd', () => {
 
     it(`lists exactly the services offered, in order (${locale})`, () => {
       assert.deepEqual(items.map((item) => item['name']), offer[locale]);
-      assert.deepEqual(items.map((item) => item['position']), [1, 2, 3, 4, 5]);
+      assert.deepEqual(items.map((item) => item['position']), [1, 2, 3, 4, 5, 6]);
+    });
+
+    it(`says which services are not ready yet (${locale})`, () => {
+      const soon = getMessages(locale).services.soon;
+      const marked = items.filter((item) => (item['description'] as string).startsWith(soon));
+      assert.deepEqual(marked.map((item) => item['name']), [getMessages(locale).services.items.tienda.name]);
     });
 
     it(`links each service to its section, without a price (${locale})`, () => {

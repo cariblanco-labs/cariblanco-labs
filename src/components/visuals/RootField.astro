@@ -37,6 +37,7 @@ const SEED = { x: 188, y: 236 };
 
 const roots: Record<ServiceId | 'geo', Root> = {
   sitio: { x: 108, y: 118, bend: '164 196 134 158', delay: 1.8, time: 1.6 },
+  nfc: { x: 236, y: 22, bend: '196 176 246 112', delay: 2, time: 1.7 },
   lealtad: { x: 404, y: 78, bend: '236 178 318 116', delay: 2.7, time: 2.1, inbound: true },
   reservas: { x: 470, y: 218, bend: '270 198 376 196', below: true, delay: 2.1, time: 2.1 },
   tienda: { x: 392, y: 352, bend: '206 296 286 344', below: true, delay: 3, time: 1.9, inbound: true },
@@ -64,7 +65,6 @@ const percent = (part: number, whole: number): string => `${((part / whole) * 10
       <path class="root-field__path" style={`--i:${index}`} pathLength="100" d={node.d} stroke="currentColor" stroke-width="1.35" stroke-linecap="round" />
     ))}
     <path class="root-field__hair" pathLength="100" d="M149 177 C 120 164 98 174 72 160" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" />
-    <path class="root-field__hair" pathLength="100" d="M250 175 C 246 152 238 132 228 114" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" />
     <path class="root-field__hair" pathLength="100" d="M246 314 C 247 334 240 352 228 370" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" />
     <circle cx={SEED.x} cy={SEED.y} r="11" fill="none" stroke="currentColor" stroke-width="1" opacity="0.4" />
     <circle cx={SEED.x} cy={SEED.y} r="4.5" fill="currentColor" />

@@ -36,9 +36,11 @@ const depths = ['far', 'mid', 'near'];
     <article class="detail" id={service.id} aria-labelledby={`${service.id}-title`}>
       <div class="container detail__layout">
         <div class="detail__words">
+          {service.soon && <p class="soon">{t.services.soon}</p>}
           <h2 class="detail__name" id={`${service.id}-title`}>{service.name}</h2>
+          <p class="detail__what">{service.summary}</p>
+          <h3 class="detail__label">{t.services.helpsLabel}</h3>
           <p class="detail__purpose">{service.purpose}</p>
-          <p class="detail__what">{`${service.summary} ${service.support}`}</p>
           <h3 class="detail__label">{t.services.includesLabel}</h3>
           <ul class="detail__includes" role="list">
             {service.includes.map((item) => <li>{item}</li>)}
@@ -105,8 +107,7 @@ const depths = ['far', 'mid', 'near'];
   }
 
   .detail__purpose {
-    max-width: 26ch;
-    margin-top: var(--space-3);
+    max-width: 28ch;
     font-family: var(--font-display);
     font-size: var(--text-xl);
     font-style: italic;
@@ -160,6 +161,10 @@ const depths = ['far', 'mid', 'near'];
     content: '+';
     font-weight: var(--weight-semibold);
     color: var(--color-moss-700);
+  }
+
+  .detail__words .soon {
+    margin-bottom: var(--space-3);
   }
 
   .detail__words :global(.detail__cta) {
@@ -219,7 +224,7 @@ const depths = ['far', 'mid', 'near'];
   }
 
   /* In front of the night drawing, a frond that shows on it. */
-  .detail:nth-of-type(3) .detail__frond--near {
+  #reservas .detail__frond--near {
     color: var(--color-moss-600);
   }
 

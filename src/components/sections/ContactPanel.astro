@@ -11,7 +11,7 @@ import { emailUrl, formatWhatsapp, site, whatsappUrl } from '@/data/site';
 import { useI18n } from '@/i18n';
 
 const { locale, t } = useI18n(Astro);
-const interests = [...getServices(locale).map((service) => service.name), t.contact.interestUnsure];
+const interests = [...getServices(locale).map(({ name, soon }) => (soon ? `${name} (${t.services.soon})` : name)), t.contact.interestUnsure];
 const whatsapp = whatsappUrl(t.meta.whatsappMessage);
 const email = emailUrl(t.meta.emailSubject);
 const formAction = site.contact.whatsappNumber !== null ? `https://wa.me/${site.contact.whatsappNumber}` : null;

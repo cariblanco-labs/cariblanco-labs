@@ -1,7 +1,7 @@
 ---
 /**
  * The founders on the dark ground, each in a plain 4:5 plate with the name
- * and details flush left underneath. Both files are cropped to the same framing
+ * and a short list of details flush left underneath. Both files are cropped to the same framing
  * (eyes on one line, shoulders in) and set in their own colour on the band's
  * ground, so two very different photos read as one set. The grid
  * grows with `getTeam`; on phones the portraits sit two to a row.
@@ -28,7 +28,9 @@ const { locale } = useI18n(Astro);
       )}
       <figcaption>
         <span class="portrait__name">{name}</span>
-        {details.map((detail) => <span class="portrait__detail">{detail}</span>)}
+        <ul class="portrait__details">
+          {details.map((detail) => <li>{detail}</li>)}
+        </ul>
       </figcaption>
     </figure>
   ))}
@@ -65,10 +67,27 @@ const { locale } = useI18n(Astro);
     text-wrap: balance;
   }
 
-  .portrait__detail {
-    font-size: var(--text-sm);
-    line-height: 1.6;
+  .portrait__details {
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  .portrait__details li {
+    position: relative;
+    padding-left: 1.1em;
+    line-height: 1.45;
     color: var(--color-dark-text-muted);
+  }
+
+  .portrait__details li::before {
+    content: '';
+    position: absolute;
+    top: 0.55em;
+    left: 0;
+    width: 0.4em;
+    height: 0.4em;
+    border-radius: 50%;
+    background: var(--color-dark-accent);
   }
 
   @media (max-width: 699px) {
@@ -76,21 +95,16 @@ const { locale } = useI18n(Astro);
       grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
     }
 
-    /* A detail that wraps in the narrow column still reads as one item. */
     .portrait figcaption {
-      row-gap: var(--space-1);
       margin-top: var(--space-3);
     }
 
     .portrait__name {
-      margin-bottom: var(--space-1);
       font-size: var(--text-lg);
     }
 
-    .portrait__detail {
+    .portrait__details {
       font-size: var(--text-sm);
-      line-height: var(--leading-snug);
-      text-wrap: balance;
     }
   }
 </style>

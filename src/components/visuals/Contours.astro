@@ -56,17 +56,30 @@ const lines = contourLines(preset);
     opacity: calc(var(--contour-opacity, 0.22) * 1.6);
   }
 
+  /*
+   * With non-scaling-stroke, Chromium sizes the dash from pathLength in
+   * SVG units but lays it along the path in screen pixels, so a dash of
+   * 1 only covers 1/scale of each ring once the SVG is scaled up (wide
+   * screens). A dash of 2 still draws the whole ring at common sizes,
+   * and the last frame drops the dash so every ring ends fully drawn,
+   * exactly as with reduced motion.
+   */
   @media (prefers-reduced-motion: no-preference) {
     .contours__line {
-      stroke-dasharray: 1;
-      stroke-dashoffset: 1;
+      stroke-dasharray: 2;
+      stroke-dashoffset: 2;
       animation: contour-draw 2.4s var(--ease-out) var(--delay, 0s) forwards;
     }
   }
 
   @keyframes contour-draw {
+    99% {
+      stroke-dasharray: 2;
+    }
+
     to {
       stroke-dashoffset: 0;
+      stroke-dasharray: none;
     }
   }
 </style>

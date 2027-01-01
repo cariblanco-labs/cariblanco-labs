@@ -1,6 +1,6 @@
 # Cariblanco Labs website
 
-Static marketing site for Cariblanco Labs, a Costa Rica studio that offers webpages, loyalty cards, reservation systems, e-commerce and marketing to businesses and organizations. Built with [Astro](https://astro.build) 7 and strict TypeScript.
+Static marketing site for Cariblanco Labs, a Costa Rica studio that offers webpages, NFC cards, loyalty cards, reservation systems, online stores and marketing to businesses and organizations. Built with [Astro](https://astro.build) 7 and strict TypeScript.
 
 Costa Rican Spanish lives at `/es/`; English at `/en/`. There is no database, CMS, authentication, or server-side rendering.
 
@@ -127,8 +127,8 @@ and posed by `Cariblanco.astro`:
 | `hang` (`swing`, `look`) | Under the hero's branch (two hold points), 404, About troop, the reservations drawing |
 | `leap` | Between the hero's two hold points, once as the page opens: wind-up, arc over the branch, catch and swing |
 | `walk` (`stride`) | Not placed on a page today |
-| `sit` (`hold`, `think`, `curious`) | The hero troop (mother and young, thinker, one with a stone), on the contact form, the troop on `CtaBand`'s liana, three service drawings, About traits and purpose |
-| `peek` | Footer, mobile menu, the e-commerce drawing's bag |
+| `sit` (`hold`, `think`, `curious`) | The hero troop (mother and young, thinker, one with a stone), on the contact form, the troop on `CtaBand`'s liana, four service drawings, About traits and purpose |
+| `peek` | Footer, mobile menu, the online store drawing's bag |
 
 Supporting motifs: `Vine.astro` (a drape across a width, or the hero's
 branch) replaces plain connector lines and is what the monkeys hang from
@@ -147,9 +147,8 @@ HTML inside the size budget.
 
 Each service has one drawing and one ground colour
 (`ServiceSketch.astro`), the same on the home page's plan and on the
-services page. On phones the plan is a liana that grows down from the
-initial phase with a service on each side, and each service opens with its
-drawing edge to edge, so the pictures lead and the copy stays short.
+services page. The plan has two groups, what gets a business known and
+what makes its work easier, so there is less to take in at once.
 
 The palette comes from the animal (see `src/styles/tokens.css`): fur for
 dark sections, hood cream for the page and its sheets, face blush as the
@@ -176,7 +175,7 @@ Anything the business has not confirmed is `null` in `src/data/site.ts` (or the 
 - **Legal name** (`legalName`): the "Legal name" line on the privacy page.
 - **Ley 8968 note** (`privacy.lawNote` in both i18n dictionaries): the Costa Rica data-protection line on the privacy page.
 
-The services are listed once, in order, in `src/data/services.ts` (`serviceIds`); their copy is under `services.items` in each dictionary. The services page, home hero, mobile menu, footer, contact form and JSON-LD all read that list. No prices are published.
+The services are listed once, in order, in `src/data/services.ts` (`serviceIds`); their copy is under `services.items` in each dictionary. The services page, home hero, mobile menu, footer, contact form and JSON-LD all read that list. A service in `comingSoon` (same file) is shown with a "Próximamente" label. No prices are published.
 
 `ContactPanel.astro` logs a console warning in dev and builds when neither WhatsApp nor email is set.
 

@@ -288,6 +288,18 @@ main > .section--page:first-of-type {
   color: var(--color-text-muted);
 }
 
+/* Marks a service that is announced but not ready yet. */
+.soon {
+  width: fit-content;
+  padding: 0.15rem 0.6rem;
+  border-radius: var(--radius-sm);
+  background: var(--color-moss-800);
+  color: var(--color-dark-text);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  line-height: 1.4;
+}
+
 /* Disclosure. Starts closed at every width; the summary opens it. */
 .fold > summary {
   display: flex;

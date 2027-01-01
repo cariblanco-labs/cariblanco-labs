@@ -2,12 +2,15 @@
 /**
  * About page, part 1: the founders and where they come from, on the page
  * header's dark ground. On wide screens the story is a column of its own,
- * left of the portraits and level with their tops. Then in the light why
- * they started the studio, its vision and mission, with a cariblanco
- * thinking it over on the section's edge.
+ * left of the portraits and level with their tops. Under them, a card for
+ * each partner (`AboutTeam`). Then in the light why
+ * they started the studio, with a cariblanco thinking it over on the
+ * section's edge, and the vision and the mission: one full-width band each,
+ * the title on the left and the words in italics on the right.
  */
 import Cariblanco from '@/components/visuals/Cariblanco.astro';
 import FounderPortraits from '@/components/visuals/FounderPortraits.astro';
+import AboutTeam from './AboutTeam.astro';
 import { useI18n } from '@/i18n';
 
 const { t } = useI18n(Astro);
@@ -23,23 +26,26 @@ const about = t.about;
   </div>
 </div>
 
+<AboutTeam />
+
 <section class="purpose" aria-labelledby="about-purpose">
   <div class="container purpose__grid">
     <div class="purpose__copy reveal">
       <h2 id="about-purpose">{about.purposeTitle}</h2>
       <p>{about.purpose}</p>
-      <ul class="purpose__statements">
-        {about.statements.map((item) => (
-          <li>
-            <h3>{item.title}</h3>
-            <p>{item.text}</p>
-          </li>
-        ))}
-      </ul>
     </div>
     <Cariblanco pose="sit" think class="purpose__monkey" />
   </div>
 </section>
+
+{about.statements.map((item, index) => (
+  <section class="statement" aria-labelledby={`about-statement-${index}`}>
+    <div class="container">
+      <h2 id={`about-statement-${index}`}>{item.title}</h2>
+      <p>{item.text}</p>
+    </div>
+  </section>
+))}
 
 <style>
   .founders {
@@ -49,10 +55,11 @@ const about = t.about;
   }
 
   .founders__story {
-    max-width: 42ch;
+    max-width: 30ch;
     margin-top: var(--space-7);
-    font-size: var(--text-md);
-    line-height: var(--leading-body);
+    font-family: var(--font-display);
+    font-size: var(--text-xl);
+    line-height: 1.25;
     color: var(--color-dark-text);
     text-wrap: pretty;
   }
@@ -111,38 +118,6 @@ const about = t.about;
     color: var(--color-text-soft);
   }
 
-  /* Vision and mission side by side under the why, ruled like the terms. */
-  .purpose__statements {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--space-6) var(--col-gap);
-    margin-top: var(--space-8);
-  }
-
-  .purpose__statements li {
-    padding-top: var(--space-5);
-    border-top: 1px solid var(--color-rule-strong);
-  }
-
-  .purpose__statements h3 {
-    font-family: var(--font-sans);
-    font-size: var(--text-sm);
-    font-weight: var(--weight-medium);
-    line-height: 1.4;
-    letter-spacing: normal;
-    color: var(--color-text-muted);
-  }
-
-  .purpose .purpose__statements p {
-    margin-top: var(--space-3);
-    max-width: 30ch;
-    font-family: var(--font-display);
-    font-size: var(--text-xl);
-    line-height: var(--leading-snug);
-    color: var(--color-text);
-    text-wrap: pretty;
-  }
-
   /* Sits on the section's edge: the seat is 1.16 widths down its box, and
      the section clips the tail below it. */
   .purpose__grid :global(.purpose__monkey) {
@@ -154,10 +129,66 @@ const about = t.about;
     margin-bottom: calc(var(--sit-w) * -0.42);
   }
 
+  /* `clip`, not `hidden`: a scroll container here would capture `view()`. */
+  .statement {
+    overflow: clip;
+    padding-block: clamp(2.5rem, 4vw, 3.5rem);
+    background: var(--color-surface);
+  }
+
+  .statement + .statement {
+    background: var(--color-lichen-300);
+  }
+
+  .statement .container {
+    display: grid;
+    grid-template-columns: 3fr 9fr;
+    gap: var(--space-2) var(--col-gap);
+    align-items: baseline;
+  }
+
+  .statement h2 {
+    font-size: var(--text-xl);
+    line-height: var(--leading-tight);
+    color: var(--color-line);
+  }
+
+  .statement p {
+    max-width: 60ch;
+    font-family: var(--font-display);
+    font-size: var(--text-lg);
+    font-style: italic;
+    line-height: 1.45;
+    text-wrap: pretty;
+  }
+
+  /* The vision comes in from the left and the mission from the right. */
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .statement p {
+        --from: -35%;
+        /* Longhands: the build folds a timeline into the `animation` shorthand,
+           which browsers then drop. */
+        animation-name: statement-cross;
+        animation-timing-function: var(--ease-out);
+        animation-fill-mode: both;
+        animation-timeline: view();
+        animation-range: entry 0% cover 35%;
+      }
+
+      .statement + .statement p {
+        --from: 35%;
+      }
+    }
+  }
+
+  @keyframes statement-cross {
+    from { opacity: 0; transform: translateX(var(--from)); }
+  }
+
   @media (max-width: 699px) {
     .founders__story {
       margin-top: var(--space-6);
-      line-height: var(--leading-lead);
     }
 
     .purpose__copy {
@@ -165,9 +196,8 @@ const about = t.about;
       padding-bottom: 0;
     }
 
-    .purpose__statements {
+    .statement .container {
       grid-template-columns: minmax(0, 1fr);
-      margin-top: var(--space-7);
     }
 
     .purpose__grid :global(.purpose__monkey) {

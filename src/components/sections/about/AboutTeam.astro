@@ -1,0 +1,136 @@
+---
+/**
+ * About page: the partners, on the same dark ground just below the founders.
+ * One card each under a hairline, set apart from the founders' row: the
+ * photo on the left, a little smaller than the founders' portraits, with the
+ * name and details beside it. On wide screens it lines up with the portraits'
+ * column; on phones the photo is one founder's width. The list grows with
+ * `getPartners`.
+ */
+import { Image } from 'astro:assets';
+import { getPartners } from '@/data/team';
+import { useI18n } from '@/i18n';
+
+const { locale } = useI18n(Astro);
+---
+
+<div class="team">
+  <div class="container team__grid">
+    <ul class="team__list">
+      {getPartners(locale).map(({ name, photo, details }) => (
+        <li class="member">
+          {photo && (
+            <Image
+              class="member__photo"
+              src={photo}
+              alt={name}
+              widths={[320, 480, 640]}
+              sizes="(max-width: 699px) 45vw, (max-width: 1099px) 40vw, 18rem"
+            />
+          )}
+          <div>
+            <p class="member__name">{name}</p>
+            <ul class="member__details">
+              {details.map((detail) => <li>{detail}</li>)}
+            </ul>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</div>
+
+<style>
+  /* The founders' band already ends in a page-sized gap; take it back to a
+     section gap so the card reads as part of the same opening. */
+  .team {
+    margin-top: calc(var(--space-section-gap) - var(--space-page));
+    padding-bottom: var(--space-page);
+    background: var(--color-dark-bg);
+    color: var(--color-dark-text);
+  }
+
+  .team__list {
+    display: grid;
+    gap: var(--space-7);
+  }
+
+  .member {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    gap: var(--col-gap);
+    align-items: start;
+    padding-top: var(--space-7);
+    border-top: 1px solid var(--color-dark-rule);
+  }
+
+  .member__photo {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    border: 1px solid var(--color-dark-rule);
+    border-radius: var(--radius-lg);
+  }
+
+  .member__name {
+    margin-bottom: var(--space-2);
+    font-family: var(--font-display);
+    font-size: var(--text-xl);
+    line-height: var(--leading-tight);
+    letter-spacing: var(--tracking-display);
+    text-wrap: balance;
+  }
+
+  .member__details {
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  .member__details li {
+    position: relative;
+    padding-left: 1.1em;
+    line-height: 1.45;
+    color: var(--color-dark-text-muted);
+  }
+
+  .member__details li::before {
+    content: '';
+    position: absolute;
+    top: 0.55em;
+    left: 0;
+    width: 0.4em;
+    height: 0.4em;
+    border-radius: 50%;
+    background: var(--color-dark-accent);
+  }
+
+  /* Same column as the founders' portraits above. */
+  @media (min-width: 1100px) {
+    .team__grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: var(--col-gap);
+    }
+
+    .team__list {
+      grid-column: 6 / 13;
+    }
+  }
+
+  /* Two columns, like the founders' row on phones: the photo takes one
+     founder's width and the details sit beside it. */
+  @media (max-width: 699px) {
+    .member {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      padding-top: var(--space-6);
+    }
+
+    .member__name {
+      font-size: var(--text-lg);
+    }
+
+    .member__details {
+      font-size: var(--text-sm);
+    }
+  }
+</style>
