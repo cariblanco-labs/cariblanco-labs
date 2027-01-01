@@ -181,6 +181,11 @@ export const en = {
       'One tap to message you on WhatsApp',
     ],
   },
+  homeFounders: {
+    title: 'Meet the founders',
+    text: 'Engineers from the Tecnológico de Costa Rica, passionate about technology.',
+    more: 'Our story',
+  },
   homeProcess: {
     label: 'How we work',
     title: 'Your business, step by step.',

@@ -1,0 +1,157 @@
+---
+/**
+ * Home: the founders, as one quiet strip right under the client logos, so
+ * who trusts us and who we are read together before the offer. Small round
+ * portraits with name and role in a row that wraps, so it grows with
+ * `getTeam`, and a link to the full story on the about page.
+ */
+import { Image } from 'astro:assets';
+import Button from '@/components/ui/Button.astro';
+import { getTeam } from '@/data/team';
+import { routes, useI18n } from '@/i18n';
+
+const { t, locale, path } = useI18n(Astro);
+const copy = t.homeFounders;
+---
+
+<section class="home-founders" aria-labelledby="home-founders-title">
+  <div class="container home-founders__row">
+    <div class="home-founders__intro">
+      <h2 id="home-founders-title">{copy.title}</h2>
+      <p>{copy.text}</p>
+      <Button href={path(routes.nosotros)} variant="text" class="home-founders__more">{copy.more}</Button>
+    </div>
+
+    <ul class="home-founders__people" role="list">
+      {getTeam(locale).map(({ name, photo, details }) => (
+        <li class="home-founders__person">
+          {photo && <Image class="home-founders__photo" src={photo} alt="" width={144} loading="lazy" />}
+          <span class="home-founders__name">{name}</span>
+          {/* The job title, in its parts; the school is in the line above. */}
+          <span class="home-founders__role">{details.slice(0, 2).join(' · ')}</span>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<!-- Global but every class is prefixed with home-founders: scoped styles
+     would stamp an attribute on each element, and the home page is close to
+     its HTML budget. -->
+<style is:global>
+  .home-founders {
+    padding-block: var(--space-7);
+    border-bottom: 1px solid var(--color-rule);
+  }
+
+  .home-founders__row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: var(--space-5) var(--col-gap);
+    align-items: center;
+  }
+
+  .home-founders__intro h2 {
+    font-size: var(--text-xl);
+    line-height: var(--leading-tight);
+  }
+
+  .home-founders__intro p {
+    max-width: 34ch;
+    margin-top: var(--space-2);
+    font-size: var(--text-sm);
+    line-height: 1.55;
+    color: var(--color-text-muted);
+    text-wrap: pretty;
+  }
+
+  .home-founders__more {
+    margin-top: var(--space-4);
+  }
+
+  .home-founders__people {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: var(--space-5) var(--space-7);
+    padding: 0;
+    list-style: none;
+  }
+
+  /* Portrait left, name over role beside it. */
+  .home-founders__person {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    column-gap: var(--space-4);
+    align-content: center;
+  }
+
+  /* The photo's dark ground is the disc; a hairline ring in moss sets it
+     off the mist. The crop centres the face, which sits high in the frame. */
+  .home-founders__photo {
+    grid-row: 1 / 3;
+    align-self: center;
+    width: 4.5rem;
+    height: 4.5rem;
+    object-fit: cover;
+    object-position: 50% 28%;
+    background: var(--color-dark-bg);
+    border-radius: var(--radius-pill);
+    box-shadow:
+      0 0 0 3px var(--color-bg),
+      0 0 0 4px var(--color-moss-600);
+  }
+
+  .home-founders__name {
+    align-self: end;
+    font-family: var(--font-display);
+    font-size: var(--text-md);
+    line-height: var(--leading-snug);
+    letter-spacing: var(--tracking-display);
+  }
+
+  .home-founders__role {
+    align-self: start;
+    margin-top: var(--space-1);
+    font-size: var(--text-sm);
+    line-height: 1.4;
+    color: var(--color-text-muted);
+  }
+
+  /* One column: the intro opens up so the link can come last, after the
+     people it leads on from. */
+  @media (max-width: 1099px) {
+    .home-founders__row {
+      grid-template-columns: minmax(0, 1fr);
+      row-gap: 0;
+    }
+
+    .home-founders__intro {
+      display: contents;
+    }
+
+    .home-founders__people {
+      justify-content: flex-start;
+      margin-top: var(--space-5);
+    }
+
+    .home-founders__more {
+      order: 1;
+      justify-self: start;
+      margin-top: var(--space-5);
+    }
+  }
+
+  @media (max-width: 699px) {
+    .home-founders__people {
+      flex-direction: column;
+      gap: var(--space-4);
+    }
+
+    .home-founders__photo {
+      width: 3.75rem;
+      height: 3.75rem;
+    }
+  }
+</style>

@@ -183,6 +183,11 @@ export const es = {
       'Un toque para escribir por WhatsApp',
     ],
   },
+  homeFounders: {
+    title: 'Conoce a los fundadores',
+    text: 'Ingenieros del Tecnológico de Costa Rica, apasionados por la tecnología.',
+    more: 'Nuestra historia',
+  },
   homeProcess: {
     label: 'Cómo trabajamos',
     title: 'Su negocio, paso a paso.',
