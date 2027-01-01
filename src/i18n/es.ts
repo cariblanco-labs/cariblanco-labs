@@ -323,7 +323,11 @@ export const es = {
       'Los dos crecimos en el campo y hemos vivido casi toda la vida en Costa Rica. Nos encanta la tecnología y queremos que ayude a más negocios del país.',
     /** Under each portrait. Same order as `site.founders`. */
     founderDetails: [
-      ['Cofundador', 'Ingeniero en software, Tecnológico de Costa Rica'],
+      [
+        'Cofundador',
+        'Más de 6 años de experiencia construyendo software',
+        'Ingeniero en software, Tecnológico de Costa Rica',
+      ],
       [
         'Cofundador',
         '5 años de experiencia en software',

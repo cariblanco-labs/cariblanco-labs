@@ -320,7 +320,11 @@ export const en = {
     founders:
       'We both grew up in the countryside and have lived in Costa Rica most of our lives. We love technology and want it to help more businesses in the country.',
     founderDetails: [
-      ['Co-founder', 'Software engineer, Tecnológico de Costa Rica'],
+      [
+        'Co-founder',
+        '6+ years of experience building software',
+        'Software engineer, Tecnológico de Costa Rica',
+      ],
       [
         'Co-founder',
         '5 years of experience in software',
