@@ -183,6 +183,12 @@ export const es = {
       'Un toque para escribir por WhatsApp',
     ],
   },
+  homeFounders: {
+    title: 'Conoce a los fundadores',
+    story:
+      'Crecimos en el campo y hemos vivido casi toda la vida en Costa Rica. Fuimos estudiantes destacados del Tecnológico de Costa Rica. Nos apasiona la tecnología, y sabemos que la infraestructura digital del país tiene mucho por crecer.',
+    more: 'Lea nuestra historia',
+  },
   homeProcess: {
     label: 'Cómo trabajamos',
     title: 'Su negocio, paso a paso.',
