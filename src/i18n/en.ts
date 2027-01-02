@@ -181,6 +181,16 @@ export const en = {
       'One tap to message you on WhatsApp',
     ],
   },
+  homeFounders: {
+    title: 'Meet the founders',
+    intro: 'We grew up in the countryside, we are passionate about technology, and we know the country’s digital infrastructure has plenty of room to grow.',
+    /** One line each, same order as `site.founders`. */
+    lines: [
+      'A standout student at the Tecnológico de Costa Rica.',
+      'A standout student at the Tec, with a year at the Technical University of Munich.',
+    ],
+    more: 'Our story',
+  },
   homeProcess: {
     label: 'How we work',
     title: 'Your business, step by step.',
